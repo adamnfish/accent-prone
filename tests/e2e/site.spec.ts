@@ -13,7 +13,7 @@ const test = base.extend<{ noErrors: void }>({
   }, { auto: true }],
 })
 
-const PAGES = ['#/', '#/accent/rp', '#/accent/leeds', '#/accent/california', '#/accent/leeds?from=rp', '#/accent/california?from=leeds', '#/accent/rp?from=california', '#/nope']
+const PAGES = ['#/', '#/accent/rp', '#/accent/leeds', '#/accent/california', '#/accent/leeds?from=rp', '#/accent/liverpool', '#/accent/liverpool?from=rp', '#/accent/california?from=leeds', '#/accent/rp?from=california', '#/nope']
 const h1 = (page: Page) => page.getByRole('heading', { level: 1 })
 
 test('choose an accent, then set a starting accent @smoke', async ({ page }) => {
@@ -42,8 +42,8 @@ test('starting accent chosen on the home page carries through', async ({ page })
 
 test('upcoming accents are listed but not linked', async ({ page }) => {
   await page.goto('./')
-  await expect(page.getByText(/Liverpool, Manchester, Birmingham/)).toBeVisible()
-  await expect(page.getByRole('link', { name: /Liverpool/ })).toHaveCount(0)
+  await expect(page.getByText(/East London, Manchester, Birmingham/)).toBeVisible()
+  await expect(page.getByRole('link', { name: /Manchester/ })).toHaveCount(0)
 })
 
 test('vowel details open and explain the shift', async ({ page }) => {

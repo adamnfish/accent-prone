@@ -24,7 +24,7 @@ export function parseLexicon(source: string): Map<string, string> {
 interface Phone { vowel?: LexicalSet; raw: string; ipa: string; respell: string; stress: string; word: number }
 
 const RESPELL: Record<string, string> = {
-  θ: 'th', ð: 'dh', ʃ: 'sh', ʒ: 'zh', ʧ: 'ch', ʤ: 'j', ŋ: 'ng', j: 'y', ɾ: 'd', ʔ: '’', r: 'r',
+  θ: 'th', ð: 'dh', ʃ: 'sh', ʒ: 'zh', ʧ: 'ch', ʤ: 'j', ŋ: 'ng', j: 'y', ɾ: 'd', ʔ: '’', x: 'kh', 'θ̠': 'tss', r: 'r',
 }
 const IPA: Record<string, string> = { r: 'ɹ', g: 'ɡ', ʧ: 'tʃ', ʤ: 'dʒ' }
 const VOICELESS = new Set([...'ptkfθsʃʧʔ'])
@@ -69,7 +69,9 @@ function applyRules(input: Phone[], { vowels, rules }: Accent): Phone[] {
   }
   const out: Phone[] = []
   input.forEach((p, i) => {
-    const prev = input[i - 1]
+    // A silent R doesn't separate a consonant from its vowel: "work" behaves like "walk".
+    const silentR = !rules.pronouncedR && input[i - 1]?.raw === 'r' && input[i - 2]?.vowel !== undefined && !p.vowel
+    const prev = input[silentR ? i - 2 : i - 1]
     const next = input[i + 1]
     const sameWord = next?.word === p.word
     if (p.vowel) {
@@ -96,6 +98,12 @@ function applyRules(input: Phone[], { vowels, rules }: Accent): Phone[] {
     }
     if (raw === 'd' && rules.tFlapping && prev?.vowel && next?.vowel && next.stress === '' && sameWord) raw = 'ɾ'
     if (raw === 'ŋ' && rules.gDropping && !sameWord && prev?.vowel === 'KIT' && prev.stress === '') raw = 'n'
+    if (rules.softStops && (raw === 'k' || raw === 't') && prev?.vowel && prev.word === p.word && prev.stress !== ''
+      && (!sameWord || (next?.vowel !== undefined && next.stress === ''))) raw = raw === 'k' ? 'x' : 'θ̠'
+    if (raw === 'ŋ' && rules.hardNG && !sameWord) {
+      out.push({ ...p, raw, ipa: 'ŋ', respell: 'ng' }, { ...p, raw: 'g', ipa: 'ɡ', respell: 'g' })
+      return
+    }
     if (rules.thFronting) {
       if (raw === 'θ') raw = 'f'
       if (raw === 'ð' && prev?.word === p.word) raw = 'v'
@@ -109,7 +117,7 @@ function applyRules(input: Phone[], { vowels, rules }: Accent): Phone[] {
   return out
 }
 
-const ONSETS = new Set(('p b t d k ɡ g f v θ ð s z ʃ ʒ ʧ ʤ m n l r w j h ɾ ʔ pr br tr dr kr gr fr θr ʃr pl bl kl gl fl sl sp st sk sm sn sw tw dw kw gw θw '
+const ONSETS = new Set(('p b t d k ɡ g f v θ ð s z ʃ ʒ ʧ ʤ m n l r w j h ɾ ʔ x θ̠ pr br tr dr kr gr fr θr ʃr pl bl kl gl fl sl sp st sk sm sn sw tw dw kw gw θw '
   + 'pj bj tj dj kj gj fj vj mj nj hj sj lj spr str skr spl skw stj spj skj').split(' '))
 
 /** Splits a word into syllables, giving each vowel as many preceding consonants as English allows. */

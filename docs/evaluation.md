@@ -38,3 +38,9 @@
 **Round 3**
 - "Strut" was drawn at the back of the mouth but described as central. The chart now agrees with the text.
 - Removed jargon capitals ("the same as LOT") from the mouth-shape notes.
+
+## Liverpool
+
+- Added softened K and T, and the hard G in "long", as rules any pack can use.
+- K and T after a silent R ("work", "shirt") were treated as if they didn't follow a vowel. This also affected the final T in Leeds.
+- Least certain: the "cure" vowel, the mouth-position cues, and how often T softens. The guides soften it everywhere the rule allows, but real speakers vary.

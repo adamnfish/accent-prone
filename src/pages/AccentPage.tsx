@@ -168,7 +168,7 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
         </fieldset>
         <details className="key">
           <summary>How to read the simple guide</summary>
-          <p>Capitals mark the stressed part of a longer word. "dh" is the soft TH in "this", and "th" is the one in "think". "zh" is the middle of "measure". A ’ is a catch in the throat. Vowels are always spelt the same way:</p>
+          <p>Capitals mark the stressed part of a longer word. "dh" is the soft TH in "this", and "th" is the one in "think". "zh" is the middle of "measure". A ’ is a catch in the throat.{pack.rules.softStops && ' "kh" is a raspy K, as in Scottish "loch", and "tss" is a soft, hissing T.'} Vowels are always spelt the same way:</p>
           <ul className="respell-key">{key.map(([r, s]) => <li key={r}><strong>{r}</strong> as in {pack.vowels[s].examples[0]}</li>)}</ul>
           <p>These words are as {pack.name} speakers say them, which may not match how you do.</p>
         </details>

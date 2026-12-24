@@ -1,0 +1,71 @@
+id: liverpool
+name: Liverpool
+region: UK
+place: Liverpool and Merseyside
+status: draft
+tagline: Scouse, with a soft, raspy K and one vowel for "fur" and "fair"
+summary:
+  - Scouse is unlike its northern neighbours, partly through the city's Irish links. This page describes a modern city accent, stronger than the one you hear in old Beatles interviews.
+  - Vowels alone won't get you there. The softened K and T, and a melody that often rises, matter just as much.
+anchor:
+  text: The nurse in the purple shirt went back to work.
+  why: It has the fronted vowel of "nurse", "purple", "shirt" and "work", then the raspy K of "back" and "work".
+posture:
+  placement: Aim for the back of the mouth and the nose, as if you had a slight cold.
+  jaw: Fairly closed, with small movements.
+  lips: A little spread, and quick to move.
+  tongue: The body is lifted towards the soft palate, ready to let air rasp through on K.
+signature: [NURSE, STRUT, GOAT, BATH, GOOSE]
+vowels:
+  KIT: { ipa: ɪ, respell: i, shape: "Tongue high and forward but loose. Short.", examples: [kit, ship, listen] }
+  DRESS: { ipa: ɛ, respell: e, shape: "Tongue forward, jaw half open. Short.", examples: [dress, bed, many] }
+  TRAP: { ipa: a, narrow: ä, respell: a, shape: "Tongue low, jaw open, mouth wide. Short.", examples: [trap, hand, back] }
+  LOT: { ipa: ɒ, respell: o, shape: "Low and back, jaw open, lips lightly rounded. Short.", examples: [lot, stop, want] }
+  STRUT: { ipa: ʊ, respell: uu, shape: "Tongue high and slightly back, lips softly rounded. Exactly the vowel of \"put\".", examples: [strut, cup, love], tip: "\"Luck\" and \"put\" share a vowel." }
+  FOOT: { ipa: ʊ, respell: uu, shape: "Tongue high and slightly back, lips softly rounded. Short.", examples: [foot, put, good], tip: "In broader and older speech, \"book\", \"cook\" and \"look\" take the long vowel of \"goose\"." }
+  BATH: { ipa: a, narrow: ä, respell: a, shape: "The same short, open vowel as \"trap\".", examples: [bath, dance, laugh], tip: "\"Father\", \"half\" and \"can't\" are usually still long." }
+  CLOTH: { ipa: ɒ, respell: o, shape: "The same as \"lot\". Short and lightly rounded.", examples: [cloth, off, coffee] }
+  NURSE: { ipa: eː, respell: ehh, shape: "Bring the tongue forward, spread the lips slightly, and hold it steady. No R.", examples: [nurse, bird, work], tip: "\"Fur\" and \"fair\" sound the same. Middle-class speakers may keep them apart, as in RP." }
+  FLEECE: { ipa: iː, respell: ee, shape: "Tongue high and forward, lips spread. Long.", examples: [fleece, see, people], tip: "At the end of a word it can start with a small slide up from the middle of the mouth." }
+  FACE: { ipa: eɪ, respell: ay, shape: "Start mid and forward, then glide the tongue up.", examples: [face, day, great], tip: "This glides, unlike the steady vowel of Leeds." }
+  PALM: { ipa: aː, narrow: äː, respell: ahh, shape: "The open vowel of \"trap\", held long.", examples: [palm, father, half], tip: "Some speakers make this further back." }
+  THOUGHT: { ipa: ɔː, respell: aww, shape: "Tongue back at middle height, lips rounded. Long.", examples: [thought, law, water] }
+  GOAT: { ipa: ɛʉ, respell: ehoo, shape: "Start forward, near the vowel of \"dress\", then glide up as the lips round.", examples: [goat, home, know], tip: "This varies a lot. Many speakers start nearer the middle of the mouth." }
+  GOOSE: { ipa: uː, narrow: ʉː, respell: oo, shape: "Tongue high and well forward of RP's older \"oo\", lips rounded. Long.", examples: [goose, food, blue] }
+  PRICE: { ipa: aɪ, respell: eye, shape: "Start low and open, then glide up and forward.", examples: [price, my, high] }
+  CHOICE: { ipa: ɔɪ, respell: oy, shape: "Start back with rounded lips, then glide forward.", examples: [choice, boy, noise] }
+  MOUTH: { ipa: aʊ, respell: ow, shape: "Start low and open, then glide up and back as the lips round.", examples: [mouth, now, house] }
+  NEAR: { ipa: iɛ, respell: eeyeh, shape: "Start high and forward, then open to the vowel of \"dress\". No R.", examples: [near, here, beer] }
+  SQUARE: { ipa: eː, respell: ehh, shape: "The same as \"nurse\": forward, lips slightly spread, held steady. No R.", examples: [square, hair, where] }
+  START: { ipa: aː, narrow: äː, respell: ahh, shape: "The open vowel of \"trap\", held long, with no R.", examples: [start, car, heart] }
+  NORTH: { ipa: ɔː, respell: aww, shape: "Back of the tongue at middle height, lips rounded. Long, with no R.", examples: [north, short, warm] }
+  FORCE: { ipa: ɔː, respell: aww, shape: "The same as \"north\" for most speakers today.", examples: [force, four, door] }
+  CURE: { ipa: ɔː, respell: aww, shape: "The same as \"north\" for many speakers.", examples: [cure, tour, sure], tip: "This one is uncertain. Some speakers glide from the vowel of \"goose\" instead." }
+  happY: { ipa: i, respell: ee, shape: "A clear, tense \"ee\". Not the loose ending you hear in Leeds.", examples: [happy, city, coffee] }
+  lettER: { ipa: ə, respell: uh, shape: "Relaxed, tongue in the middle, with no R.", examples: [letter, sugar, doctor] }
+  commA: { ipa: ə, respell: uh, shape: "Relaxed and very short.", examples: [comma, about, sofa] }
+rules: { softStops: true, hardNG: true, gDropping: true }
+exceptions: { half: PALM, calf: PALM, can't: PALM, aunt: PALM, shan't: PALM }
+consonants:
+  - { name: Raspy K, detail: "After a vowel, don't fully close K. Let the air scrape through, like the end of Scottish \"loch\". Keep K crisp at the start of a word.", examples: [back, work, like] }
+  - { name: Hissing T, detail: "After a vowel, T can leak air and turn into a soft hiss. It's lighter and shorter than an S.", examples: [right, water, out] }
+  - { name: "T that turns into R", detail: "Between two short words, T is often a quick R-like tap. Our guides don't show this.", examples: [get off, "shut up", "what about"] }
+  - { name: "Hard G in \"ng\"", detail: "Finish \"ng\" with a real G. Casual \"-ing\" endings usually become \"in\" or \"un\" instead.", examples: [long, singer] }
+  - { name: Tapped R, detail: "R can be a single quick tap of the tongue between vowels.", examples: [very, mirror] }
+  - { name: Dropped H, detail: "Common in casual speech, but it varies. Our guides keep the H.", examples: [house, high] }
+melody:
+  - Statements often rise at the end, or rise and then stay up, where RP would fall.
+  - The pitch moves quickly and often. Keep the energy going through to the last word.
+sentences:
+  - { id: nurse, text: "Her first nurse wore a fur coat and had fair hair.", focus: [NURSE, SQUARE, GOAT], note: "\"Her\", \"first\", \"nurse\", \"fur\", \"fair\" and \"hair\" all share one vowel." }
+  - { id: back, text: "Look at the black clock at the back.", focus: [TRAP, LOT, FOOT], note: "Let every final K rasp." }
+  - { id: home, text: "Don't go home on your own, love.", focus: [GOAT, STRUT] }
+  - { id: food, text: "There's good food in the new place too.", focus: [GOOSE, FACE] }
+  - { id: bath, text: "We had a laugh dancing on the grass.", focus: [BATH] }
+  - { id: long, text: "It's a long way to bring a thing like that.", focus: [LOT, KIT, FACE], note: "Say the G in \"long\", \"bring\" and \"thing\"." }
+listening:
+  - { title: "IDEA: a lifelong Merseyside speaker", url: "https://www.dialectsarchive.com/england-16" }
+  - { title: "IDEA: a younger Liverpool speaker", url: "https://www.dialectsarchive.com/england-98" }
+sources:
+  - { title: "Wikipedia: Scouse", url: "https://en.wikipedia.org/wiki/Scouse" }
+  - { title: "Watson (2007), Liverpool English (cited by the article above)", url: "https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/liverpool-english/992DEF3999B0F2F20952870B188A77A5" }

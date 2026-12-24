@@ -30,6 +30,8 @@ Switches under `rules`, all off unless you set them:
 | `weakVowelMerger` | "wanted" ends in "uhd" |
 | `tFlapping` | "water" with a tapped T |
 | `glottalT` | `none`, `final` ("late") or `widespread` (also "water") |
+| `softStops` | K in "back" rasps and T in "right" hisses |
+| `hardNG` | "long" ends in a real G |
 | `hDropping`, `gDropping`, `thFronting`, `lVocalisation` | "'ouse", "goin'", "fink", "miwk" |
 
 Use `exceptions` to move single words to another group, such as `half: PALM` in Leeds. Use a sentence's `overrides` for anything the rules can't produce.

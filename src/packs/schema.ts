@@ -29,6 +29,10 @@ export const rulesSchema = z.strictObject({
   weakVowelMerger: z.boolean().default(false),
   tFlapping: z.boolean().default(false),
   glottalT: z.enum(['none', 'final', 'widespread']).default('none'),
+  /** K and T after a stressed vowel let air through, as in Liverpool. */
+  softStops: z.boolean().default(false),
+  /** "long" ends in a real G. */
+  hardNG: z.boolean().default(false),
   hDropping: z.boolean().default(false),
   gDropping: z.boolean().default(false),
   thFronting: z.boolean().default(false),

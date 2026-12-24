@@ -2,14 +2,15 @@ import { describe, expect, it } from 'vitest'
 import { buildLexicon } from '../../scripts/build-lexicon.ts'
 import { loadPacks } from '../../scripts/load-packs.ts'
 import type { Pack } from '../../src/packs/schema.ts'
-import { SET_OF, isVowelCode } from '../../src/phonetics/sets.ts'
+import { SETS, SET_OF, isVowelCode } from '../../src/phonetics/sets.ts'
 import { transcribe, type Word } from '../../src/phonetics/transcribe.ts'
-import { describeShift, familiarWord, mainChanges, shiftsBetween } from '../../src/phonetics/vowels.ts'
+import { comparable, describeShift, familiarWord, mainChanges, shiftsBetween } from '../../src/phonetics/vowels.ts'
 
 const lexicon = buildLexicon()
 const byId = Object.fromEntries(loadPacks().map((p) => [p.pack.id, p.pack])) as Record<string, Pack>
 const rp = byId.rp!
 const leeds = byId.leeds!
+const liverpool = byId.liverpool!
 const cali = byId.california!
 const words = (text: string, pack: Pack) => transcribe(text, pack, lexicon).filter((t): t is Word => t.kind === 'word')
 const ipa = (text: string, pack: Pack) => words(text, pack).map((w) => w.ipa).join(' ')
@@ -32,7 +33,10 @@ describe('transcribe', () => {
     [rp, 'I have new water.', 'aɪ hæv njuː ˈwɔːtə'],
     [leeds, 'Come on, love, have another cup.', 'kʊm ɒn lʊv hav əˈnʊðə kʊp'],
     [leeds, 'It was a late bath.', 'ɪʔ wəz ə leːʔ baθ'],
+    [leeds, 'My heart, my shirt.', 'maɪ haːʔ maɪ ʃɜːʔ'],
     [leeds, 'Half past.', 'haːf past'],
+    [liverpool, 'Her hair is back at work.', 'heː heːɹ ɪz bax ət weːx'],
+    [liverpool, 'A cool long night, walking in water.', 'ə kuːl lɒŋɡ naɪθ̠ ˈwɔːxɪn ɪn ˈwɔːθ̠ə'],
     [cali, 'New water in the car.', 'nu ˈwɑɾɚ ɪn ðə kɑɹ'],
     [cali, 'My hand and bad back.', 'maɪ hɛənd ənd bæd bæk'],
     [cali, 'A very happy hurry.', 'ə ˈvɛɹi ˈhæpi ˈhɝi'],
@@ -85,6 +89,19 @@ describe('shifts', () => {
     const moves = [...shiftsBetween(leeds, cali), ...shiftsBetween(cali, rp)].flatMap((s) => s.moves)
     expect(moves.filter((m) => /shorter|longer/.test(m))).toEqual([])
     expect(shiftsBetween(leeds, cali).map((s) => s.set)).not.toContain('FLEECE')
+  })
+  it('merges "nurse" and "square" in Liverpool', () => {
+    expect(ipa('fur', liverpool)).toBe(ipa('fair', liverpool))
+    expect(ipa('fur', leeds)).not.toBe(ipa('fair', leeds))
+  })
+  it('writes a vowel the same way in any two accents that share it', () => {
+    for (const a of Object.values(byId)) for (const b of Object.values(byId)) {
+      const level = comparable(a, b)
+      const shifted = new Set(shiftsBetween(a, b).map((s) => s.set))
+      for (const set of SETS) {
+        if (!shifted.has(set)) expect(level(a.vowels[set].ipa), `${set}: ${a.id} and ${b.id}`).toBe(level(b.vowels[set].ipa))
+      }
+    }
   })
   it('reverses direction', () => {
     expect(describeShift('ʌ', 'ʊ')).toContain('round the lips')
