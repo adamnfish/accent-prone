@@ -1,0 +1,81 @@
+id: california
+name: California
+region: US
+place: Coastal cities, from San Diego to the Bay Area
+status: draft
+tagline: Relaxed, forward vowels and one sound for "cot" and "caught"
+summary:
+  - This is the everyday accent of younger speakers in California's coastal cities. It isn't the only one, as the Central Valley and many communities have their own.
+  - It sits close to general American. What marks it out is a "goose" vowel made further forward, a lowered "trap", and the same vowel in "cot" and "caught".
+anchor:
+  text: Dude, I totally thought we got better food.
+  why: It has the forward "oo" of "dude" and "food", the shared vowel of "thought" and "got", and the quick tapped T of "better".
+posture:
+  placement: Let the sound ring through the middle of the mouth and into the nose a little.
+  jaw: Loose and easy, dropping low for "trap" and "lot".
+  lips: Relaxed and a little spread. Rounding is light, even for "goose".
+  tongue: The body of the tongue rides forward, and bunches or curls for every R.
+signature: [GOOSE, TRAP, THOUGHT, GOAT, NURSE]
+vowels:
+  KIT: { ipa: ɪ, narrow: ɪ̞, respell: i, shape: "Tongue high and forward but loose, with the jaw slightly lower than you'd expect. Short.", examples: [kit, ship, listen] }
+  DRESS: { ipa: ɛ, narrow: ɛ̞, respell: e, shape: "Tongue forward, jaw half open and dropping a little. Short.", examples: [dress, bed, many] }
+  TRAP:
+    ipa: æ
+    narrow: æ̠
+    respell: a
+    shape: "Drop the jaw and let the tongue sit low, pulled slightly back from the teeth."
+    examples: [trap, back, bad]
+    tip: "Avoid a tight, nasal A. Think of a lazy, open sound."
+    variants:
+      - { before: nasal, ipa: ɛə, respell: ehuh, note: "Before N or M, as in \"hand\", raise the tongue and let the vowel break into two parts." }
+  LOT: { ipa: ɑ, respell: ah, shape: "Tongue low and back, jaw open, lips completely unrounded.", examples: [lot, stop, hot] }
+  STRUT: { ipa: ʌ, narrow: ɐ, respell: u, shape: "Tongue central, jaw relaxed, lips neutral. Short.", examples: [strut, cup, what] }
+  FOOT: { ipa: ʊ, respell: uu, shape: "Tongue high and fairly central, with very light rounding. Short.", examples: [foot, put, good] }
+  BATH:
+    ipa: æ
+    narrow: æ̠
+    respell: a
+    shape: "The same as \"trap\": jaw low, tongue forward of centre."
+    examples: [bath, laugh, class]
+    variants:
+      - { before: nasal, ipa: ɛə, respell: ehuh, note: "Before N or M, as in \"dance\", raise the tongue and let the vowel break into two parts." }
+  CLOTH: { ipa: ɑ, respell: ah, shape: "The same as \"lot\": open and unrounded.", examples: [cloth, off, coffee] }
+  NURSE: { ipa: ɝ, respell: er, shape: "Bunch or curl the tongue in the middle of the mouth and hold it. The whole vowel is an R.", examples: [nurse, bird, work] }
+  FLEECE: { ipa: i, respell: ee, shape: "Tongue high and forward, lips spread.", examples: [fleece, see, people] }
+  FACE: { ipa: eɪ, respell: ay, shape: "Start mid and forward, then glide up as the jaw closes.", examples: [face, day, great] }
+  PALM: { ipa: ɑ, respell: ah, shape: "The same as \"lot\": low, back and unrounded.", examples: [palm, father, calm] }
+  THOUGHT: { ipa: ɑ, respell: ah, shape: "The same as \"lot\". Don't round the lips.", examples: [thought, law, caught], tip: "\"Cot\" and \"caught\" should sound identical." }
+  GOAT: { ipa: oʊ, narrow: ɵʊ, respell: oh, shape: "Start near the middle of the mouth with light rounding, then glide up and back.", examples: [goat, home, know], tip: "Younger speakers start this furthest forward." }
+  GOOSE: { ipa: u, narrow: ʉ, respell: oo, shape: "Push the body of the tongue forward, nearly to \"ee\", with the lips only lightly rounded.", examples: [goose, food, dude], tip: "Before L, as in \"cool\", it stays further back." }
+  PRICE: { ipa: aɪ, respell: eye, shape: "Start low with the jaw open, then glide up and forward.", examples: [price, my, high] }
+  CHOICE: { ipa: ɔɪ, respell: oy, shape: "Start back with rounded lips, then glide forward.", examples: [choice, boy, noise] }
+  MOUTH: { ipa: aʊ, respell: ow, shape: "Start low and open, then glide up and back as the lips round.", examples: [mouth, now, house] }
+  NEAR: { ipa: ɪɹ, respell: eer, shape: "Start high and forward, then pull the tongue into an R.", examples: [near, here, beer] }
+  SQUARE: { ipa: ɛɹ, respell: air, shape: "Start forward with the jaw half open, then pull into an R.", examples: [square, hair, very], tip: "\"Mary\", \"marry\" and \"merry\" all sound the same." }
+  START: { ipa: ɑɹ, respell: ar, shape: "Start low and open, then pull into a strong R.", examples: [start, car, heart] }
+  NORTH: { ipa: ɔɹ, respell: or, shape: "Round the lips at the back, then pull into an R.", examples: [north, short, orange] }
+  FORCE: { ipa: ɔɹ, respell: or, shape: "The same as \"north\".", examples: [force, four, door] }
+  CURE: { ipa: ʊɹ, respell: oor, shape: "Start high and slightly back, then pull into an R.", examples: [cure, tour, pure], tip: "\"Sure\" often sounds like \"shirt\" without the T." }
+  happY: { ipa: i, respell: ee, shape: "A short, light \"ee\".", examples: [happy, city, coffee] }
+  lettER: { ipa: ɚ, respell: er, shape: "A very short, relaxed version of the vowel in \"nurse\", with the R kept.", examples: [letter, sugar, doctor] }
+  commA: { ipa: ə, respell: uh, shape: "Completely relaxed. Barely open the mouth.", examples: [comma, about, sofa] }
+rules: { pronouncedR: true, americanWords: true, yodDropping: true, weakVowelMerger: true, tFlapping: true }
+consonants:
+  - { name: Strong R, detail: "Say every R that's written, including at the end of a word.", examples: [car, nurse, better] }
+  - { name: Tapped T, detail: "Between vowels, T becomes a quick tap of the tongue, close to a light D. The phonetic symbol is ɾ.", examples: [water, better, city] }
+  - { name: "No \"y\" before \"oo\"", detail: "Leave out the small Y after N, T and D.", examples: [new, tune, duty] }
+melody:
+  - Statements often stay level or rise at the end, especially when telling a story. Use this lightly.
+  - Pace is easy, and important words are stretched instead of hit harder.
+sentences:
+  - { id: dude, text: "The new school food is super cool.", focus: [GOOSE] }
+  - { id: caught, text: "I thought I saw a lot of dogs on the lawn.", focus: [THOUGHT, LOT, CLOTH], note: "Every one of these vowels is the same." }
+  - { id: trap, text: "That bad cat sat back on my backpack.", focus: [TRAP] }
+  - { id: hand, text: "My aunt and I can't stand dancing.", focus: [BATH], note: "The vowel rises before every N." }
+  - { id: water, text: "I better get a little water for my daughter.", focus: [lettER, KIT], note: "Tap each T in the middle of a word." }
+  - { id: nurse, text: "Her first word was heard over the car radio.", focus: [NURSE, START, lettER] }
+  - { id: home, text: "Oh no, I totally left my phone at home.", focus: [GOAT] }
+listening:
+  - { title: "IDEA: recordings of speakers from California", url: "https://www.dialectsarchive.com/california" }
+sources:
+  - { title: "Wikipedia: California English", url: "https://en.wikipedia.org/wiki/California_English" }

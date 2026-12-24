@@ -1,0 +1,65 @@
+id: rp
+name: RP
+region: UK
+place: Southern England, but not tied to one place
+status: draft
+tagline: The "standard" British accent of newsreaders and period drama
+summary:
+  - Received Pronunciation is linked with education and class more than with a town. This page describes a modern, neutral version, not the clipped RP of 1940s films.
+  - Its hallmarks are a long, open vowel in "bath" and "dance", a silent R in "car" and "nurse", and a clear difference between "put" and "putt".
+anchor:
+  text: Oh no, I can't dance after half past four.
+  why: It packs in the gliding "oh", the long vowel of "can't", "dance" and "half", and the silent R of "four".
+posture:
+  placement: Aim the sound at the front of the mouth, just behind the top teeth.
+  jaw: Loose, dropping freely for "ah".
+  lips: Fairly relaxed, rounding neatly for "aw" but never pushing far forward.
+  tongue: The tip is light and busy. The back stays low, leaving space in the mouth.
+signature: [BATH, GOAT, STRUT, NURSE, LOT]
+vowels:
+  KIT: { ipa: ɪ, respell: i, shape: "Tongue high and forward but loose. Lips slightly spread. Keep it short.", examples: [kit, ship, listen] }
+  DRESS: { ipa: ɛ, respell: e, shape: "Tongue forward at middle height, jaw a little open. Short.", examples: [dress, bed, many] }
+  TRAP: { ipa: æ, respell: a, shape: "Tongue low and forward, jaw well open. Short and bright.", examples: [trap, hand, back] }
+  LOT: { ipa: ɒ, respell: o, shape: "Tongue low and back, jaw open, lips lightly rounded. Short.", examples: [lot, stop, want], tip: "Americans: the light lip rounding is what makes this sound British." }
+  STRUT: { ipa: ʌ, narrow: ɐ, respell: u, shape: "Tongue low and central, jaw relaxed and half open, lips neutral. Short.", examples: [strut, cup, money], tip: "If you're from the north of England, drop the jaw and stop your lips rounding." }
+  FOOT: { ipa: ʊ, respell: uu, shape: "Tongue high and slightly back, lips softly rounded. Short.", examples: [foot, put, good] }
+  BATH: { ipa: ɑː, respell: ahh, shape: "Tongue low and back, jaw dropped, lips neutral. Hold it, as if a doctor were checking your throat.", examples: [bath, dance, laugh], tip: "Not every A changes. \"Dance\" is long, but \"romance\" and \"ant\" are short. Learn these words as a list." }
+  CLOTH: { ipa: ɒ, respell: o, shape: "The same as \"lot\": low, back, short and lightly rounded.", examples: [cloth, off, coffee] }
+  NURSE: { ipa: ɜː, respell: uhh, shape: "Tongue resting in the middle of the mouth, lips neutral. Hold it steady and don't curl the tongue.", examples: [nurse, bird, work] }
+  FLEECE: { ipa: iː, respell: ee, shape: "Tongue high and forward, lips spread. Long.", examples: [fleece, see, people] }
+  FACE: { ipa: eɪ, respell: ay, shape: "Start mid and forward, then glide the tongue up as the jaw closes.", examples: [face, day, great] }
+  PALM: { ipa: ɑː, respell: ahh, shape: "Low and back, jaw dropped, lips neutral. Long.", examples: [palm, father, calm] }
+  THOUGHT: { ipa: ɔː, respell: aww, shape: "Tongue back at middle height, lips rounded into a small oval. Long and steady.", examples: [thought, law, water] }
+  GOAT: { ipa: əʊ, respell: oh, shape: "Start in the middle of the mouth with neutral lips, then glide up and back as the lips round.", examples: [goat, home, know], tip: "Start with the \"a\" of \"about\". Starting with rounded lips sounds American or northern." }
+  GOOSE: { ipa: uː, narrow: ʉː, respell: oo, shape: "Tongue high and nearer the centre than you might expect, lips lightly rounded. Long.", examples: [goose, food, blue] }
+  PRICE: { ipa: aɪ, respell: eye, shape: "Start low with the jaw open, then glide up and forward.", examples: [price, my, high] }
+  CHOICE: { ipa: ɔɪ, respell: oy, shape: "Start back with rounded lips, then glide forward as the lips spread.", examples: [choice, boy, noise] }
+  MOUTH: { ipa: aʊ, respell: ow, shape: "Start low and open, then glide up and back as the lips round.", examples: [mouth, now, house] }
+  NEAR: { ipa: ɪə, respell: eeuh, shape: "Start high and forward, then relax to the middle. No R.", examples: [near, here, beer], tip: "Many younger speakers hold one long vowel instead of gliding." }
+  SQUARE: { ipa: ɛː, respell: ehh, shape: "Tongue forward, jaw half open. Hold it steady. No R.", examples: [square, hair, where], tip: "Older recordings often glide to \"uh\" at the end." }
+  START: { ipa: ɑː, respell: ahh, shape: "Low and back, jaw dropped. Long, with no R.", examples: [start, car, heart] }
+  NORTH: { ipa: ɔː, respell: aww, shape: "Back of the tongue at middle height, lips rounded. Long, with no R.", examples: [north, short, warm] }
+  FORCE: { ipa: ɔː, respell: aww, shape: "The same as \"north\": rounded, long and with no R.", examples: [force, four, door] }
+  CURE: { ipa: ɔː, respell: aww, shape: "Most modern speakers use the same vowel as \"force\".", examples: [cure, tour, sure], tip: "For an older character, glide from the vowel of \"foot\" to \"uh\"." }
+  happY: { ipa: i, respell: ee, shape: "A short, light \"ee\" with the lips slightly spread.", examples: [happy, city, coffee] }
+  lettER: { ipa: ə, respell: uh, shape: "Everything relaxed, tongue in the middle. Very short, with no R.", examples: [letter, sugar, doctor] }
+  commA: { ipa: ə, respell: uh, shape: "The most relaxed vowel in English. Barely open the mouth.", examples: [comma, about, sofa] }
+rules: {}
+consonants:
+  - { name: Silent R, detail: "Say R only when a vowel comes next. It returns to link words together, as in \"far away\".", examples: [car, nurse, far away] }
+  - { name: Clear T, detail: "Say T with a crisp tongue tip between vowels. At the end of a word it can be softer in fast speech.", examples: [water, better, city] }
+  - { name: "\"Y\" before \"oo\"", detail: "Keep a small Y after N, T and D.", examples: [new, tune, duty] }
+melody:
+  - Statements usually start fairly high, step down and finish with a clear fall.
+  - Contrast matters. Stressed syllables are clear, and the ones between them are quick and reduced to "uh".
+sentences:
+  - { id: dance, text: "I can't dance after half past four.", focus: [BATH, FORCE] }
+  - { id: home, text: "Oh no, I don't know if Tony drove home.", focus: [GOAT] }
+  - { id: butter, text: "Some butter would be lovely for my supper.", focus: [STRUT, FOOT, lettER] }
+  - { id: nurse, text: "The nurse heard the first bird at work.", focus: [NURSE], note: "Five long, steady vowels and not one R." }
+  - { id: water, text: "Her daughter bought hot water and a pot of coffee.", focus: [THOUGHT, LOT, CLOTH] }
+  - { id: far, text: "The car is far away, near the old square.", focus: [START, NEAR, SQUARE], note: "Link the R in \"car is\" and \"far away\", but not in \"near the\"." }
+listening:
+  - { title: "IDEA: recordings of speakers from England", url: "https://www.dialectsarchive.com/england" }
+sources:
+  - { title: "Wikipedia: Received Pronunciation", url: "https://en.wikipedia.org/wiki/Received_Pronunciation" }

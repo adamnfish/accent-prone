@@ -1,0 +1,40 @@
+# Evaluation
+
+## Checked automatically
+
+`npm run check`, and GitHub Actions on every push:
+
+- Every pack is complete, and its example words and sentences really contain the vowels it says they do
+- Vowel groups, connected speech and accent rules, against fixed expected transcriptions
+- The main journeys, at desktop and phone sizes, plus one using only a keyboard
+- Accessibility (axe), sideways scrolling and console errors on every page
+- After each deploy, the main journeys again on the live site
+
+## Not checked
+
+- **Whether the accents are right.** Packs were drafted from published descriptions, mostly Wikipedia. The mouth-position cues are the least certain part, because coaches describe the same accent in different ways. A native speaker or dialect coach should review each pack.
+- **Whether the exercises help.** That needs an actor to try them.
+- **Real devices and screen readers.** Tests run in desktop Chromium, including at phone size.
+
+## Known limits
+
+- About 20% of dictionary words appear only in the American source and have a vowel group we had to guess. These are marked "check" in custom scripts.
+- Words with two pronunciations ("read", "live") are flagged, not worked out from context.
+- Word stress follows American usage where the dictionaries differ.
+- Chart positions come from phonetic symbols, not recordings.
+
+## Review rounds
+
+**Round 1**
+- Chart labels were phonetic symbols only. Added keywords, and separated labels that collided.
+- "What to work on first" led with rare vowels. It now leads with each accent's signature vowels and merges identical moves.
+- Leeds had a short vowel in "half" and "can't". Packs can now move single words between groups.
+
+**Round 2**
+- British to American shifts said "make it shorter" because American transcriptions omit length marks. Length is now compared only when both accents mark it.
+- RP and Leeds used different symbols for the same "dress" vowel, which showed up as a false shift.
+- The anchor line had no pronunciation guide.
+
+**Round 3**
+- "Strut" was drawn at the back of the mouth but described as central. The chart now agrees with the text.
+- Removed jargon capitals ("the same as LOT") from the mouth-shape notes.

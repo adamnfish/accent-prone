@@ -1,0 +1,115 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test as base, type Page } from '@playwright/test'
+
+/** Every test also fails on console errors and failed requests. */
+const test = base.extend<{ noErrors: void }>({
+  noErrors: [async ({ page }, use) => {
+    const problems: string[] = []
+    page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()) })
+    page.on('pageerror', (e) => problems.push(e.message))
+    page.on('requestfailed', (r) => problems.push(r.url()))
+    await use()
+    expect(problems).toEqual([])
+  }, { auto: true }],
+})
+
+const PAGES = ['#/', '#/accent/rp', '#/accent/leeds', '#/accent/california', '#/accent/leeds?from=rp', '#/accent/california?from=leeds', '#/accent/rp?from=california', '#/nope']
+const h1 = (page: Page) => page.getByRole('heading', { level: 1 })
+
+test('choose an accent, then set a starting accent @smoke', async ({ page }) => {
+  await page.goto('./')
+  await expect(h1(page)).toHaveText(/Learn an accent/)
+  await page.getByRole('link', { name: /Yorkshire \(Leeds\)/ }).click()
+  await expect(h1(page)).toHaveText('Yorkshire (Leeds)')
+  await expect(page).toHaveTitle(/Yorkshire/)
+  await expect(page.getByRole('heading', { name: 'Start with these vowels' })).toBeVisible()
+  await page.getByLabel(/My own accent/).selectOption('rp')
+  await expect(page).toHaveURL(/from=rp/)
+  await expect(page.getByRole('heading', { name: 'What to work on first' })).toBeVisible()
+  await expect(page.locator('.vowels summary', { hasText: 'strut' })).toContainText('changes')
+  await expect(page.locator('.vowels summary', { hasText: 'nurse' })).toContainText('same as yours')
+  await expect(page.locator('.sentences mark').first()).toBeVisible()
+})
+
+test('starting accent chosen on the home page carries through', async ({ page }) => {
+  await page.goto('./')
+  await page.getByLabel(/My own accent/).selectOption('california')
+  await page.getByRole('link', { name: /^RP/ }).click()
+  await expect(page.getByLabel(/My own accent/)).toHaveValue('california')
+  await page.goBack()
+  await expect(page.getByLabel(/My own accent/)).toHaveValue('california')
+})
+
+test('upcoming accents are listed but not linked', async ({ page }) => {
+  await page.goto('./')
+  await expect(page.getByText(/Liverpool, Manchester, Birmingham/)).toBeVisible()
+  await expect(page.getByRole('link', { name: /Liverpool/ })).toHaveCount(0)
+})
+
+test('vowel details open and explain the shift', async ({ page }) => {
+  await page.goto('./#/accent/leeds?from=rp')
+  await page.locator('.vowels summary', { hasText: 'strut' }).click()
+  const row = page.locator('.vowels li', { hasText: 'strut' }).first()
+  await expect(row.getByText('Mouth shape')).toBeVisible()
+  await expect(row.getByText('It\'s the vowel in your word "foot".')).toBeVisible()
+})
+
+test('transcribes a pasted script and flags problems @smoke', async ({ page }) => {
+  await page.goto('./#/accent/leeds')
+  await page.getByLabel('Your lines').fill('Don’t go home, love.\nI read about Zxqvle.')
+  await page.getByRole('button', { name: 'Show pronunciation' }).click()
+  const result = page.getByRole('region', { name: 'Your lines with pronunciation' })
+  await expect(result.getByText('hoːm')).toBeVisible()
+  await expect(result.getByText('hohhm')).toBeVisible()
+  await expect(result.locator('.guide')).toHaveCount(2)
+  await expect(page.getByRole('status')).toContainText('Zxqvle')
+  await expect(result.getByRole('listitem').filter({ hasText: 'read: can be said two ways' })).toBeVisible()
+})
+
+test('says so when the dictionary fails, and recovers', async ({ page }) => {
+  await page.goto('./#/accent/rp')
+  await page.evaluate(() => { const real = window.fetch; let first = true; window.fetch = (...a) => { if (first) { first = false; return Promise.reject(new Error('offline')) } return real(...a) } })
+  await page.getByLabel('Your lines').fill('Hello')
+  await page.getByRole('button', { name: 'Show pronunciation' }).click()
+  await expect(page.getByText(/The dictionary didn't load/)).toBeVisible()
+  await page.getByRole('button', { name: 'Show pronunciation' }).click()
+  await expect(page.getByText('hɛˈləʊ')).toBeVisible()
+})
+
+test('guide can show one notation at a time', async ({ page }) => {
+  await page.goto('./#/accent/rp')
+  await page.getByLabel('Simple', { exact: true }).check()
+  await expect(page.locator('.sentences .ipa')).toHaveCount(0)
+  await page.getByLabel(/Phonetic/).check()
+  await expect(page.locator('.sentences .simple')).toHaveCount(0)
+})
+
+test('works with a keyboard alone', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'keyboard journey is for desktop')
+  await page.goto('./')
+  await expect(h1(page)).toBeVisible()
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Skip to content' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/accent/)
+  await page.getByRole('button', { name: 'Vowel sounds' }).press('Enter')
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.vowels details').first()).toHaveAttribute('open', '')
+})
+
+for (const path of PAGES) {
+  test(`quality: ${path}`, async ({ page }, info) => {
+    await page.goto(`./${path}`)
+    await expect(h1(page)).toBeVisible()
+    if (path.includes('accent')) await page.locator('.vowels summary').first().click()
+    const { violations } = await new AxeBuilder({ page }).analyze()
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([])
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    expect(overflow).toBeLessThanOrEqual(0)
+    await expect(page.getByRole('button', { name: /^Listen to/ })).toHaveCount(0) // no clips yet, so no broken players
+    await page.screenshot({ path: `screenshots/${info.project.name}${path.replace(/[^a-z]+/g, '-')}.png`, fullPage: true })
+  })
+}

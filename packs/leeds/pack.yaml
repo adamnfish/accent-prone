@@ -1,0 +1,70 @@
+id: leeds
+name: Yorkshire (Leeds)
+region: UK
+place: Leeds, West Yorkshire
+status: draft
+tagline: Steady, open vowels and a short A in "bath"
+summary:
+  - This is an urban West Yorkshire accent. Accents vary a lot across Yorkshire, so Leeds won't sound like Hull or Sheffield.
+  - Two things carry most of the accent. "Face" and "goat" are held as single steady vowels, and "cup" uses the same vowel as "put".
+anchor:
+  text: Don't go home, love, stay for a bath.
+  why: It has the steady vowels of "don't", "go", "home" and "stay", then the vowel of "love", then the short A of "bath".
+posture:
+  placement: Let the sound sit further back and lower than in RP, with a solid, chesty feel.
+  jaw: Fairly still. Vowels hold their position instead of travelling.
+  lips: Firm but not busy. They round for "goat" and stay there.
+  tongue: The body of the tongue stays level and moves less than in RP.
+signature: [GOAT, FACE, STRUT, BATH, happY]
+vowels:
+  KIT: { ipa: ɪ, respell: i, shape: "Tongue high and forward but loose. Short.", examples: [kit, ship, listen] }
+  DRESS: { ipa: ɛ, respell: e, shape: "Tongue forward, jaw half open, a touch more open than RP. Short.", examples: [dress, bed, many] }
+  TRAP: { ipa: a, narrow: ä, respell: a, shape: "Tongue low and forward, jaw open, mouth wide. Short.", examples: [trap, hand, back] }
+  LOT: { ipa: ɒ, respell: o, shape: "Low and back, jaw open, lips lightly rounded. Short.", examples: [lot, stop, want] }
+  STRUT: { ipa: ʊ, respell: uu, shape: "Tongue high and slightly back, lips softly rounded. Exactly the vowel of \"put\".", examples: [strut, cup, love], tip: "\"Putt\" and \"put\" sound the same. Don't overdo the rounding, as some speakers sit nearer \"uh\"." }
+  FOOT: { ipa: ʊ, respell: uu, shape: "Tongue high and slightly back, lips softly rounded. Short.", examples: [foot, put, good] }
+  BATH: { ipa: a, narrow: ä, respell: a, shape: "The same short, open vowel as \"trap\".", examples: [bath, dance, laugh], tip: "\"Father\", \"half\" and \"can't\" are usually still long." }
+  CLOTH: { ipa: ɒ, respell: o, shape: "The same as \"lot\". Short and lightly rounded.", examples: [cloth, off, coffee] }
+  NURSE: { ipa: ɜː, respell: uhh, shape: "Tongue in the middle, lips neutral. Hold it, with no R.", examples: [nurse, bird, work], tip: "The \"nairse\" sound belongs to Hull and the coast, not Leeds." }
+  FLEECE: { ipa: iː, respell: ee, shape: "Tongue high and forward, lips spread. Long.", examples: [fleece, see, people] }
+  FACE: { ipa: eː, respell: ayy, shape: "Put the tongue forward at middle height and hold it still. No glide up at the end.", examples: [face, day, late], tip: "Hold the vowel for three seconds. If your jaw closes, you're gliding. Words spelt with \"eigh\", like \"weight\", often do glide." }
+  PALM: { ipa: aː, narrow: äː, respell: ahh, shape: "The open vowel of \"trap\", held long. Further forward than RP.", examples: [palm, father, half] }
+  THOUGHT: { ipa: ɔː, respell: aww, shape: "Tongue back at middle height, lips rounded, jaw a little open. Long.", examples: [thought, law, water] }
+  GOAT: { ipa: oː, respell: ohh, shape: "Round the lips, set the tongue back at middle height, and hold it still.", examples: [goat, home, know], tip: "Some younger speakers, especially women, say this further forward, closer to \"er\" with rounded lips." }
+  GOOSE: { ipa: uː, narrow: ʉː, respell: oo, shape: "Tongue high and near the centre, lips rounded. Long.", examples: [goose, food, blue] }
+  PRICE: { ipa: aɪ, respell: eye, shape: "Start low and open, then make a short glide up.", examples: [price, my, high] }
+  CHOICE: { ipa: ɔɪ, respell: oy, shape: "Start back with rounded lips, then glide forward.", examples: [choice, boy, noise] }
+  MOUTH: { ipa: aʊ, respell: ow, shape: "Start low and open, then glide up and back as the lips round.", examples: [mouth, now, house] }
+  NEAR: { ipa: ɪə, respell: eeuh, shape: "Start high and forward, then relax to the middle. No R.", examples: [near, here, beer] }
+  SQUARE: { ipa: ɛː, respell: ehh, shape: "Tongue forward, jaw half open. More open than \"face\". Hold it.", examples: [square, hair, where] }
+  START: { ipa: aː, narrow: äː, respell: ahh, shape: "The open vowel of \"trap\", held long, with no R.", examples: [start, car, heart] }
+  NORTH: { ipa: ɔː, respell: aww, shape: "Back of the tongue at middle height, lips rounded. Long, with no R.", examples: [north, short, warm] }
+  FORCE: { ipa: ɔː, respell: aww, shape: "The same as \"north\" for most speakers today.", examples: [force, four, door] }
+  CURE: { ipa: ʊə, respell: ooer, shape: "Start with the vowel of \"put\", then relax to the middle. No R.", examples: [cure, tour, pure] }
+  happY: { ipa: ɪ, respell: i, shape: "Use the short vowel of \"kit\", not \"ee\". Keep the tongue loose.", examples: [happy, city, coffee], tip: "This varies. Many younger speakers now use \"ee\"." }
+  lettER: { ipa: ə, respell: uh, shape: "Relaxed, tongue in the middle, with no R.", examples: [letter, sugar, doctor] }
+  commA: { ipa: ə, respell: uh, shape: "Relaxed and very short.", examples: [comma, about, sofa] }
+rules: { glottalT: final, gDropping: true }
+exceptions: { half: PALM, calf: PALM, can't: PALM, aunt: PALM, shan't: PALM }
+consonants:
+  - { name: Caught T, detail: "At the end of a word, stop the breath in your throat instead of tapping T with the tongue.", examples: [late, what, put] }
+  - { name: "\"In\" for \"ing\"", detail: "Casual speech often ends in N. More careful speech keeps the full sound.", examples: [going, walking, nothing] }
+  - { name: "Shortened \"the\"", detail: "In broad speech, \"the\" can shrink to a tiny catch in the throat, not a clear T sound. Use it sparingly: it is the quickest route to parody.", examples: [down the pub, in the house] }
+  - { name: Hardened endings, detail: "A voiced sound can lose its buzz before a voiceless one, so the D in \"Bradford\" turns into a T or a catch in the throat.", examples: [Bradford, absolute] }
+  - { name: Dropped H, detail: "Common in broad, casual speech, but it varies from person to person. Our guides keep the H.", examples: [house, happy] }
+melody:
+  - Keep the pitch range narrower than RP. Sentences tend to run fairly level and then fall.
+  - Because vowels are held without gliding, stressed words feel weighty and unhurried.
+sentences:
+  - { id: home, text: "Don't go home alone in the snow.", focus: [GOAT], note: "Hold every \"oh\" completely still." }
+  - { id: late, text: "They came late and stayed all day.", focus: [FACE] }
+  - { id: cup, text: "Come on, love, have another cup.", focus: [STRUT] }
+  - { id: bath, text: "She laughed at the grass on the bath mat.", focus: [BATH, TRAP], note: "Every A here is the same short vowel." }
+  - { id: city, text: "It's a pretty city, but the coffee is nothing special.", focus: [happY, KIT] }
+  - { id: car, text: "Park the car in the yard, father.", focus: [START, PALM] }
+listening:
+  - { title: "IDEA: a speaker born and raised in Leeds", url: "https://www.dialectsarchive.com/england-117" }
+  - { title: "Speech Accent Archive: Leeds", url: "https://accent.gmu.edu/places/leeds/" }
+sources:
+  - { title: "Wikipedia: Yorkshire dialect", url: "https://en.wikipedia.org/wiki/Yorkshire_dialect" }
+  - { title: "Wikipedia: English language in Northern England", url: "https://en.wikipedia.org/wiki/English_language_in_Northern_England" }

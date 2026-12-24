@@ -1,0 +1,178 @@
+import type { Pack } from '../packs/schema.ts'
+import { CODE, R_SETS, SET_OF, SOFT_YOD, WEAK_KIT, WHAT, isVowelCode, type LexicalSet } from './sets.ts'
+
+export type Lexicon = ReadonlyMap<string, string>
+export type Accent = Pick<Pack, 'vowels' | 'rules' | 'exceptions'>
+export type Status = 'known' | 'approximate' | 'unknown'
+export interface Word { kind: 'word'; text: string; ipa: string; respell: string; status: Status; why?: string }
+export interface Gap { kind: 'gap'; text: string }
+export type Overrides = Pack['sentences'][number]['overrides']
+
+/** Unstressed forms used when these words aren't last in the sentence. */
+const WEAK_FORMS: Record<string, string> = {
+  the: 'ð2', a: '2', an: '2n', and: '2nd', of: '2v', to: 't2', for: 'fZr', from: 'fr2m',
+  at: '2t', as: '2z', was: 'w2z', than: 'ð2n', them: 'ð2m', some: 's2m', are: 'Zr', were: 'wZr',
+  can: 'k2n', but: 'b2t',
+}
+const WEAK_BEFORE_VOWEL: Record<string, string> = { the: 'ðY', to: 'tO' }
+const TWO_WAYS = new Set('read lead live wind tear bow row close use record present object minute wound tears lives bass sow content desert refuse produce project'.split(' '))
+
+export function parseLexicon(source: string): Map<string, string> {
+  return new Map(source.split('\n').map((l) => l.split('\t') as [string, string]))
+}
+
+interface Phone { vowel?: LexicalSet; raw: string; ipa: string; respell: string; stress: string; word: number }
+
+const RESPELL: Record<string, string> = {
+  θ: 'th', ð: 'dh', ʃ: 'sh', ʒ: 'zh', ʧ: 'ch', ʤ: 'j', ŋ: 'ng', j: 'y', ɾ: 'd', ʔ: '’', r: 'r',
+}
+const IPA: Record<string, string> = { r: 'ɹ', g: 'ɡ', ʧ: 'tʃ', ʤ: 'dʒ' }
+const VOICELESS = new Set([...'ptkfθsʃʧʔ'])
+
+function lookUp(word: string, lexicon: Lexicon): string | undefined {
+  const direct = lexicon.get(word)
+  if (direct !== undefined) return direct
+  if (word.endsWith("in'")) return lexicon.get(word.slice(0, -1) + 'g')
+  const possessive = word.match(/^(.+)'s?$/)?.[1]
+  const base = possessive && lexicon.get(possessive)
+  if (!base) return undefined
+  if (!word.endsWith('s')) return base
+  return base + (/[szʃʒʧʤ]$/.test(base) ? WEAK_KIT + 'z' : /[ptkfθ]$/.test(base) ? 's' : 'z')
+}
+
+function toPhones(code: string, word: number, { rules }: Accent): Phone[] {
+  const out: Phone[] = []
+  let stress = ''
+  for (const c of code) {
+    if (c === "'" || c === ',') { stress = c; continue }
+    if (c === SOFT_YOD) {
+      if (!rules.yodDropping) out.push({ raw: 'j', ipa: '', respell: '', stress: '', word })
+      continue
+    }
+    if (!isVowelCode(c)) { out.push({ raw: c, ipa: '', respell: '', stress: '', word }); continue }
+    const vowel: LexicalSet = c === WEAK_KIT ? (rules.weakVowelMerger ? 'commA' : 'KIT')
+      : c === WHAT ? (rules.americanWords ? 'STRUT' : 'LOT') : SET_OF[c]!
+    out.push({ vowel, raw: c, ipa: '', respell: '', stress, word })
+    stress = ''
+  }
+  return out
+}
+
+function applyRules(input: Phone[], { vowels, rules }: Accent): Phone[] {
+  // American vowels before R + vowel: hurry → NURSE, orange → NORTH, marry/very → SQUARE.
+  if (rules.americanWords) {
+    input.forEach((p, i) => {
+      if (!p.vowel || input[i + 1]?.raw !== 'r' || input[i + 1]?.word !== p.word) return
+      const merged: Partial<Record<LexicalSet, LexicalSet>> = { STRUT: 'NURSE', CLOTH: 'NORTH', DRESS: 'SQUARE', TRAP: 'SQUARE', KIT: 'NEAR' }
+      p.vowel = merged[p.vowel] ?? p.vowel
+    })
+  }
+  const out: Phone[] = []
+  input.forEach((p, i) => {
+    const prev = input[i - 1]
+    const next = input[i + 1]
+    const sameWord = next?.word === p.word
+    if (p.vowel) {
+      const v = vowels[p.vowel]
+      const variant = v.variants.find(({ before }) => sameWord && next !== undefined && (
+        before === 'nasal' ? next.raw === 'm' || next.raw === 'n' : before === 'voiceless' ? VOICELESS.has(next.raw) : next.raw === before))
+      out.push({ ...p, ipa: variant?.ipa ?? v.ipa, respell: variant?.respell ?? v.respell })
+      return
+    }
+    let raw = p.raw
+    if (raw === 'r') {
+      const afterRVowel = prev?.vowel !== undefined && R_SETS.has(prev.vowel)
+      if (rules.pronouncedR ? afterRVowel : prev?.vowel !== undefined && !next?.vowel) return
+    }
+    if (raw === 'h' && rules.hDropping) return
+    if (raw === 't') {
+      const afterVowel = prev?.vowel !== undefined || (prev?.raw === 'r' && rules.pronouncedR)
+      const weakNext = next?.vowel !== undefined && next.stress === ''
+      if (rules.tFlapping && afterVowel && weakNext) raw = 'ɾ'
+      else if (afterVowel && prev?.word === p.word) {
+        if (rules.glottalT !== 'none' && !sameWord && !next?.vowel) raw = 'ʔ'
+        if (rules.glottalT === 'widespread' && (!sameWord || weakNext)) raw = 'ʔ'
+      }
+    }
+    if (raw === 'd' && rules.tFlapping && prev?.vowel && next?.vowel && next.stress === '' && sameWord) raw = 'ɾ'
+    if (raw === 'ŋ' && rules.gDropping && !sameWord && prev?.vowel === 'KIT' && prev.stress === '') raw = 'n'
+    if (rules.thFronting) {
+      if (raw === 'θ') raw = 'f'
+      if (raw === 'ð' && prev?.word === p.word) raw = 'v'
+    }
+    if (raw === 'l' && rules.lVocalisation && !next?.vowel) {
+      out.push({ ...p, raw: 'w', ipa: 'o', respell: 'w' })
+      return
+    }
+    out.push({ ...p, raw, ipa: IPA[raw] ?? raw, respell: RESPELL[raw] ?? raw })
+  })
+  return out
+}
+
+const ONSETS = new Set(('p b t d k ɡ g f v θ ð s z ʃ ʒ ʧ ʤ m n l r w j h ɾ ʔ pr br tr dr kr gr fr θr ʃr pl bl kl gl fl sl sp st sk sm sn sw tw dw kw gw θw '
+  + 'pj bj tj dj kj gj fj vj mj nj hj sj lj spr str skr spl skw stj spj skj').split(' '))
+
+/** Splits a word into syllables, giving each vowel as many preceding consonants as English allows. */
+function syllables(phones: Phone[]): Phone[][] {
+  const vowelsAt = phones.flatMap((p, i) => (p.vowel ? [i] : []))
+  if (vowelsAt.length < 2) return [phones]
+  const starts = [0]
+  for (let k = 1; k < vowelsAt.length; k++) {
+    let start = vowelsAt[k]!
+    while (start - 1 > vowelsAt[k - 1]! && ONSETS.has(phones.slice(start - 1, vowelsAt[k]).map((p) => p.raw).join(''))) start--
+    starts.push(start)
+  }
+  return starts.map((s, i) => phones.slice(s, starts[i + 1]))
+}
+
+function render(phones: Phone[]) {
+  const syl = syllables(phones)
+  if (syl.length === 1) return { ipa: phones.map((p) => p.ipa).join(''), respell: phones.map((p) => p.respell).join('') }
+  const stressOf = (s: Phone[]) => s.find((p) => p.vowel)?.stress
+  return {
+    ipa: syl.map((s) => (stressOf(s) === "'" ? 'ˈ' : stressOf(s) === ',' ? 'ˌ' : '') + s.map((p) => p.ipa).join('')).join(''),
+    respell: syl.map((s) => { const t = s.map((p) => p.respell).join(''); return stressOf(s) === "'" ? t.toUpperCase() : t }).join('-'),
+  }
+}
+
+/** Transcribes connected text, so words can affect their neighbours (as in "far away"). */
+export function transcribe(text: string, accent: Accent, lexicon: Lexicon, overrides: Overrides = {}): (Word | Gap)[] {
+  const tokens = text.replace(/[‘’]/g, "'").split(/([\p{L}\p{N}]+(?:'[\p{L}]+)*(?:(?<=in)')?)/u).filter((t) => t !== '')
+  const isWord = (t: string | undefined) => t !== undefined && /[\p{L}\p{N}]/u.test(t)
+  const codes = tokens.map((t) => (isWord(t) ? lookUp(t.toLowerCase(), lexicon) : undefined))
+
+  // A phrase is a run of known words with only spaces between them.
+  const phrases: number[][] = [[]]
+  tokens.forEach((t, i) => {
+    if (codes[i] !== undefined) phrases.at(-1)!.push(i)
+    else if (isWord(t) || /[^ \t'"-]/.test(t)) phrases.push([])
+  })
+
+  const rendered = new Map<number, { ipa: string; respell: string }>()
+  for (const phrase of phrases) {
+    const phones = phrase.flatMap((i, k) => {
+      const word = tokens[i]!.toLowerCase()
+      const following = codes[phrase[k + 1] ?? -1]?.replace(/^[?]?[',]?/, '')
+      const weak = following === undefined ? undefined
+        : (isVowelCode(following[0]) && WEAK_BEFORE_VOWEL[word]) || WEAK_FORMS[word]
+      const moved = accent.exceptions[word]
+      const code = (weak ?? codes[i]!).replace('?', '')
+      return toPhones(moved && !weak ? code.replace(/'[A-Z012]/, `'${CODE[moved]}`) : code, i, accent)
+    })
+    const done = applyRules(phones, accent)
+    for (const i of phrase) rendered.set(i, render(done.filter((p) => p.word === i)))
+  }
+
+  return tokens.map((t, i): Word | Gap => {
+    if (!isWord(t)) return { kind: 'gap', text: t }
+    const word = t.toLowerCase()
+    const override = overrides[word]
+    if (override) return { kind: 'word', text: t, ...override, status: 'known' }
+    const sound = rendered.get(i)
+    if (!sound) return { kind: 'word', text: t, ipa: '', respell: '', status: 'unknown', why: 'Not in our dictionary' }
+    if (TWO_WAYS.has(word)) return { kind: 'word', text: t, ...sound, status: 'approximate', why: 'Can be said two ways, depending on meaning' }
+    if (codes[i]!.startsWith('?') && !WEAK_FORMS[word]) return { kind: 'word', text: t, ...sound, status: 'approximate', why: 'We had to guess the vowel group' }
+    return { kind: 'word', text: t, ...sound, status: 'known' }
+  })
+}
+
