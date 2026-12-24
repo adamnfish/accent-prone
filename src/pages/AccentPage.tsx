@@ -105,22 +105,25 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
         <h2 id="overview" tabIndex={-1}>Overview</h2>
         {pack.summary.map((p) => <p key={p}>{p}</p>)}
 
-        <fieldset className="show">
-          <legend>Show pronunciations as</legend>
-          {([['both', 'Both'], ['simple', 'Simple'], ['ipa', 'Phonetic (IPA)']] as const).map(([value, label]) => (
-            <label key={value}><input type="radio" name="show" checked={show === value} onChange={() => setShow(value)} /> {label}</label>
-          ))}
-        </fieldset>
-        <details className="key" ref={guideKey}>
-          <summary>How to read the pronunciations</summary>
-          <p>
-            The phonetic version uses the International Phonetic Alphabet, the one you see in dictionaries and on Wikipedia.
-            {' '}<a href="https://en.wikipedia.org/wiki/Help:IPA/English">Look up its symbols</a>.
-          </p>
-          <p>In the simple version, capitals mark the stressed part of a longer word. "dh" is the soft TH in "this", and "th" is the one in "think". "zh" is the middle of "measure". A ’ is a catch in the throat.{pack.rules.softStops && ' "kh" is a raspy K, as in Scottish "loch", and "tss" is a soft, hissing T.'} Vowels are always spelt the same way:</p>
-          <ul className="respell-key">{key.map((s) => <li key={s}><strong>{pack.vowels[s].respell}</strong> as in {pack.vowels[s].examples[0]}</li>)}</ul>
-          <p>These words are as {pack.name} speakers say them, which may not match how you do.</p>
-        </details>
+        <div className="reading">
+          <fieldset className="show">
+            <legend className="visually-hidden">Show pronunciations as</legend>
+            <span aria-hidden="true">Show pronunciations as</span>
+            {([['both', 'Both'], ['simple', 'Simple'], ['ipa', 'Phonetic (IPA)']] as const).map(([value, label]) => (
+              <label key={value}><input type="radio" name="show" checked={show === value} onChange={() => setShow(value)} /> {label}</label>
+            ))}
+          </fieldset>
+          <details className="key" ref={guideKey}>
+            <summary>How to read the pronunciations</summary>
+            <p>
+              The phonetic version uses the International Phonetic Alphabet, the one you see in dictionaries and on Wikipedia.
+              {' '}<a href="https://en.wikipedia.org/wiki/Help:IPA/English">Look up its symbols</a>.
+            </p>
+            <p>In the simple version, capitals mark the stressed part of a longer word. "dh" is the soft TH in "this", and "th" is the one in "think". "zh" is the middle of "measure". A ’ is a catch in the throat.{pack.rules.softStops && ' "kh" is a raspy K, as in Scottish "loch", and "tss" is a soft, hissing T.'} Vowels are always spelt the same way:</p>
+            <ul className="respell-key">{key.map((s) => <li key={s}><strong>{pack.vowels[s].respell}</strong> as in {pack.vowels[s].examples[0]}</li>)}</ul>
+            <p>These words are as {pack.name} speakers say them, which may not match how you do.</p>
+          </details>
+        </div>
 
         <h3>Find the accent with one line</h3>
         <Guide tokens={read(pack.anchor.text)} show={show} />

@@ -100,10 +100,10 @@ svg { display: block; width: 100%; height: auto; }
 .vowel-detail dd { margin-bottom: .6rem; }
 .vowel-detail dt { font-size: .9rem; }
 
-.show { border: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
-.show legend { font-weight: 700; padding: 0; }
-.key { margin-bottom: 1.5rem; }
-.key[open] { background: var(--yellow-pale); padding: .75rem 1.25rem; }
+.reading { background: var(--yellow-pale); padding: .75rem 1.25rem; margin-block: 1.5rem; }
+.show { border: 0; padding: 0; margin: 0 0 .5rem; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.show > span { font-weight: 700; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .key[open] > :last-child { margin-bottom: .25rem; }
 .key summary { cursor: pointer; color: var(--link); text-decoration: underline; }
 .key p { margin-top: .75rem; }
@@ -128,6 +128,7 @@ mark { background: var(--yellow); color: inherit; }
 .script-result .guide { margin-bottom: 1.5rem; }
 
 @media (max-width: 40rem) {
+  .show > span { flex-basis: 100%; }
   .charts svg { width: calc(100% + 1.5rem); margin-inline: -.75rem; }
   .region { grid-template-columns: 1fr; gap: .25rem; }
   .accent-list a { grid-template-columns: 1fr; gap: .1rem; }
