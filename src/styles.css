@@ -38,6 +38,7 @@ main > section, article > section { padding-block: 2.5rem; border-top: 1px solid
 .intro, main > .intro { background: var(--yellow-pale); border: 0; margin-inline: calc(-1 * max(1.25rem, calc((100vw - 60rem) / 2))); padding: 2.75rem max(1.25rem, calc((100vw - 60rem) / 2)); }
 .intro + section { border-top: 0; }
 .lead { font-size: 1.2rem; }
+.back { margin-bottom: 1.25rem; }
 .place { margin-bottom: .25rem; color: var(--ink-soft); }
 .hint, .later { color: var(--ink-soft); font-size: .95rem; }
 .site-footer { border-top: 1px solid var(--line); padding-block: 1.5rem; font-size: .9rem; color: var(--ink-soft); }

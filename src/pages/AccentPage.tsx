@@ -9,7 +9,7 @@ import type { Pack } from '../packs/schema.ts'
 import { SETS, type LexicalSet } from '../phonetics/sets.ts'
 import { transcribe } from '../phonetics/transcribe.ts'
 import { comparable, familiarWord, mainChanges, shiftsBetween, type Shift } from '../phonetics/vowels.ts'
-import { accentLink } from '../router.ts'
+import { accentLink, homeLink } from '../router.ts'
 
 const SECTIONS = [
   ['overview', 'Overview'], ['chart', 'Vowel shift'], ['vowels', 'Vowel sounds'],
@@ -65,6 +65,7 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
   return (
     <article>
       <header className="intro">
+        <p className="back"><a href={homeLink(chosen?.id)}><span aria-hidden="true">← </span>All accents</a></p>
         <p className="place">{pack.place}</p>
         <h1>{pack.name}</h1>
         <p className="lead">{pack.tagline}</p>
