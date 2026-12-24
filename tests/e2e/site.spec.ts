@@ -90,6 +90,26 @@ test('says so when the dictionary fails, and recovers', async ({ page }) => {
   await expect(page.getByText('hɛˈləʊ')).toBeVisible()
 })
 
+test('the vowel charts are explained, and their comparison can be turned off', async ({ page }) => {
+  await page.goto('./#/accent/leeds')
+  const toggle = page.getByRole('checkbox', { name: /Compare with my accent/ })
+  const comparison = page.locator('.charts').locator('.was, .shift, .moved')
+  await expect(page.locator('.charts .vowel').first()).toBeVisible()
+  await expect(toggle).toHaveCount(0)
+  const explanation = page.getByText('This is a side view of the mouth, facing left.')
+  await expect(explanation).toBeVisible()
+  await page.getByLabel(/My own accent/).selectOption('rp')
+  await expect(toggle).toBeChecked()
+  await expect(explanation).toBeVisible()
+  await expect(comparison).not.toHaveCount(0)
+  await toggle.uncheck()
+  await expect(comparison).toHaveCount(0)
+  await expect(page.locator('.charts .vowel', { hasText: 'strut' })).toHaveText('strut ʊ')
+  await expect(page.getByRole('heading', { name: 'What to work on first' })).toBeVisible()
+  await toggle.check()
+  await expect(comparison).not.toHaveCount(0)
+})
+
 test('notation choice applies to the whole page', async ({ page }) => {
   await page.goto('./#/accent/leeds?from=rp')
   const first = page.locator('.shifts li').first()
