@@ -2,7 +2,8 @@
 
 1. Copy an existing folder in `packs/` and rename it, for example `packs/liverpool/`. The `id` in `pack.yaml` must match the folder name.
 2. Edit `pack.yaml`. `src/packs/schema.ts` defines every field.
-3. Run `npm test`. Errors name the file and field to fix.
+3. Accents are listed by name within each region. Set `order` to a low number to move one up, as RP does.
+4. Run `npm test`. Errors name the file and field to fix.
 
 ## Vowels
 

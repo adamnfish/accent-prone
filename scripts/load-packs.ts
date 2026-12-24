@@ -28,5 +28,5 @@ export function loadPacks(dir = PACKS_DIR): LoadedPack[] {
       if (!known.has(f.replace('.mp3', ''))) throw new Error(`packs/${name}/audio/${f} doesn't match any clip id`)
     }
     return { pack, audio }
-  })
+  }).sort((a, b) => a.pack.order - b.pack.order || a.pack.name.localeCompare(b.pack.name, 'en-GB'))
 }

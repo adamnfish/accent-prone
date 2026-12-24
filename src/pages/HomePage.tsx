@@ -16,7 +16,7 @@ export function HomePage({ from }: { from?: Pack }) {
       </section>
 
       <section aria-labelledby="choose">
-        <h2 id="choose">Which accent do you want to learn?</h2>
+        <h2 id="choose">Which accent do you want to practise?</h2>
         {REGIONS.map((region) => {
           const ready = accents.filter((a) => a.pack.region === region)
           if (!ready.length) return null

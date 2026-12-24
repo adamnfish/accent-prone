@@ -44,6 +44,8 @@ export const packSchema = z.strictObject({
   name: text,
   region: z.enum(['UK', 'US', 'Australia']),
   place: text,
+  /** Lower numbers are listed first. Packs with the same number are listed by name. */
+  order: z.number().int().default(100),
   status: z.enum(['draft', 'reviewed']),
   tagline: text,
   summary: z.array(text).min(1),

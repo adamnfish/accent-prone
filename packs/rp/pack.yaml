@@ -2,6 +2,7 @@ id: rp
 name: RP
 region: UK
 place: Southern England, but not tied to one place
+order: 1 # the most likely target for theatre
 status: draft
 tagline: The "standard" British accent of newsreaders and period drama
 summary:

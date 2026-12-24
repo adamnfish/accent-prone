@@ -41,6 +41,12 @@ test('starting accent chosen on the home page carries through', async ({ page })
   await expect(page.getByLabel(/My own accent/)).toHaveValue('california')
 })
 
+test('RP is listed first', async ({ page }) => {
+  await page.goto('./')
+  await expect(page.locator('.accent-list strong')).toHaveText(['RP', 'Liverpool', 'Yorkshire (Leeds)', 'California'])
+  await expect(page.getByLabel(/My own accent/).locator('option').nth(1)).toHaveText('RP')
+})
+
 test('pages describe what is here, not what is planned', async ({ page }) => {
   for (const path of ['#/', '#/accent/leeds']) {
     await page.goto(`./${path}`)
