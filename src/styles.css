@@ -38,7 +38,7 @@ main > section, article > section { padding-block: 2.5rem; border-top: 1px solid
 .intro, main > .intro { background: var(--yellow-pale); border: 0; margin-inline: calc(-1 * max(1.25rem, calc((100vw - 60rem) / 2))); padding: 2.75rem max(1.25rem, calc((100vw - 60rem) / 2)); }
 .intro + section { border-top: 0; }
 .lead { font-size: 1.2rem; }
-.back { max-width: none; margin: 0 calc(-1 * max(1.25rem, calc((100vw - 60rem) / 2))); padding: .4rem max(1.25rem, calc((100vw - 60rem) / 2)); font-size: .95rem; border-bottom: 1px solid var(--line); }
+.back { background: var(--yellow-pale); max-width: none; margin: 0 calc(-1 * max(1.25rem, calc((100vw - 60rem) / 2))); padding: .4rem max(1.25rem, calc((100vw - 60rem) / 2)); font-size: .95rem; border-bottom: 1px solid #e6d59a; }
 .back + .intro { padding-top: 1.75rem; }
 .place { margin-bottom: .25rem; color: var(--ink-soft); }
 .hint { color: var(--ink-soft); font-size: .95rem; }
