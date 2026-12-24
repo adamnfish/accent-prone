@@ -20,7 +20,7 @@
 
 - About 20% of dictionary words appear only in the American source and have a vowel group we had to guess. These are marked "check" in custom scripts.
 - Words with two pronunciations ("read", "live") are flagged, not worked out from context.
-- Word stress follows American usage where the dictionaries differ.
+- British stress is used where Britfone has it. See "Limits of the lexicon" in [adding-an-accent.md](adding-an-accent.md) for the gaps.
 - Chart positions come from phonetic symbols, not recordings.
 
 ## Review rounds
@@ -44,3 +44,9 @@
 - Added softened K and T, and the hard G in "long", as rules any pack can use.
 - K and T after a silent R ("work", "shirt") were treated as if they didn't follow a vowel. This also affected the final T in Leeds.
 - Least certain: the "cure" vowel, the mouth-position cues, and how often T softens. The guides soften it everywhere the rule allows, but real speakers vary.
+
+## Stress
+
+- About 200 words now have separate British and American stress ("ballet", "cafe", "resource"). Words both countries say both ways, such as "import", are not split.
+- About 40 of Britfone's stress patterns looked wrong when read through by hand, so they are ignored. That was a judgement call, not checked against another dictionary.
+- Comparing the lexicon before and after also exposed words that had borrowed a vowel from an unrelated one ("themed" from "them"), and stressed words with an "uh" vowel ("that's"). Both are fixed and tested.

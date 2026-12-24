@@ -24,7 +24,7 @@ Switches under `rules`, all off unless you set them:
 | Rule | Effect |
 |---|---|
 | `pronouncedR` | Says R in "car". The vowel's `ipa` must include it, as in `ɑɹ` |
-| `americanWords` | "what" rhymes with "cut"; "hurry", "orange" and "marry" take their American vowels |
+| `americanWords` | "what" rhymes with "cut"; "hurry", "orange" and "marry" take their American vowels; "ballet" and "cafe" take American stress |
 | `yodDropping` | "new" without a Y sound |
 | `weakVowelMerger` | "wanted" ends in "uhd" |
 | `tFlapping` | "water" with a tapped T |
@@ -34,6 +34,19 @@ Switches under `rules`, all off unless you set them:
 | `hDropping`, `gDropping`, `thFronting`, `lVocalisation` | "'ouse", "goin'", "fink", "miwk" |
 
 Use `exceptions` to move single words to another group, such as `half: PALM` in Leeds. Use a sentence's `overrides` for anything the rules can't produce.
+
+## Limits of the lexicon
+
+`scripts/build-lexicon.ts` records which vowel group each word belongs to, by comparing a British dictionary (Britfone) with an American one (CMUdict). Packs then say how each group sounds. Know these limits before you start:
+
+- **English only.** Another language would need its own dictionaries and vowel groups.
+- **It only knows distinctions that British or American English makes.** Many Scottish speakers use different vowels in "fern", "fir" and "fur", but all three are NURSE here. `exceptions` can only move a word to another existing group.
+- **NORTH and FORCE are split by spelling, not by evidence.** Neither dictionary tells them apart. Check them if your accent does.
+- **About a fifth of words are guesses.** They appear only in CMUdict, which can't separate groups such as BATH and TRAP. The site marks them "check".
+- **There are two stress patterns, British and American.** `americanWords` picks which. An accent with its own pattern needs a sentence `override`.
+- **Some British words still follow American sounds.** This happens when the dictionaries disagree on the number of syllables ("laboratory"), when Britfone lacks the word, or where we don't trust its stress (`DOUBTFUL_STRESS` in the script).
+- **Most consonants come from CMUdict.** Use a rule or an override where your accent differs.
+- **One pronunciation per word.** "Read" and "live" are flagged, not worked out from context.
 
 ## Audio
 

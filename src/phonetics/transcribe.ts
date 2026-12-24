@@ -29,12 +29,19 @@ const RESPELL: Record<string, string> = {
 const IPA: Record<string, string> = { r: 'ɹ', g: 'ɡ', ʧ: 'tʃ', ʤ: 'dʒ' }
 const VOICELESS = new Set([...'ptkfθsʃʧʔ'])
 
-function lookUp(word: string, lexicon: Lexicon): string | undefined {
-  const direct = lexicon.get(word)
+/** Some entries hold two versions, "british|american", because the stress differs. */
+function entry(word: string, lexicon: Lexicon, american: boolean): string | undefined {
+  const [first, second] = lexicon.get(word)?.split('|') ?? []
+  if (!american || second === undefined) return first
+  return first!.startsWith('?') ? `?${second}` : second
+}
+
+function lookUp(word: string, lexicon: Lexicon, american: boolean): string | undefined {
+  const direct = entry(word, lexicon, american)
   if (direct !== undefined) return direct
-  if (word.endsWith("in'")) return lexicon.get(word.slice(0, -1) + 'g')
+  if (word.endsWith("in'")) return entry(word.slice(0, -1) + 'g', lexicon, american)
   const possessive = word.match(/^(.+)'s?$/)?.[1]
-  const base = possessive && lexicon.get(possessive)
+  const base = possessive && entry(possessive, lexicon, american)
   if (!base) return undefined
   if (!word.endsWith('s')) return base
   return base + (/[szʃʒʧʤ]$/.test(base) ? WEAK_KIT + 'z' : /[ptkfθ]$/.test(base) ? 's' : 'z')
@@ -147,7 +154,7 @@ function render(phones: Phone[]) {
 export function transcribe(text: string, accent: Accent, lexicon: Lexicon, overrides: Overrides = {}): (Word | Gap)[] {
   const tokens = text.replace(/[‘’]/g, "'").split(/([\p{L}\p{N}]+(?:'[\p{L}]+)*(?:(?<=in)')?)/u).filter((t) => t !== '')
   const isWord = (t: string | undefined) => t !== undefined && /[\p{L}\p{N}]/u.test(t)
-  const codes = tokens.map((t) => (isWord(t) ? lookUp(t.toLowerCase(), lexicon) : undefined))
+  const codes = tokens.map((t) => (isWord(t) ? lookUp(t.toLowerCase(), lexicon, accent.rules.americanWords) : undefined))
 
   // A phrase is a run of known words with only spaces between them.
   const phrases: number[][] = [[]]

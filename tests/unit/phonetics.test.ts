@@ -47,6 +47,27 @@ describe('transcribe', () => {
     expect(ipa('for tea', rp)).toMatch(/^fə /)
   })
   it('prefers the variant whose stress matches', () => expect(ipa('hello', rp)).toBe('hɛˈləʊ'))
+  it.each([
+    ['ballet', 'ˈbæleɪ', 'bæˈleɪ'], ['cafe', 'ˈkæfeɪ', 'kæˈfeɪ'], ['cafes', 'ˈkæfeɪz', 'ˌkæˈfeɪz'], ['brochure', 'ˈbɹəʊʃə', 'bɹoʊˈʃʊɹ'],
+    ['resource', 'ɹɪˈsɔːs', 'ˈɹisɔɹs'], ['mutate', 'mjuːˈteɪt', 'ˈmjuˌteɪt'],
+  ])('stresses "%s" the British or American way', (word, british, american) => {
+    expect([ipa(word, rp), ipa(word, cali)]).toEqual([british, american])
+  })
+  it('only treats stress as regional when it is', () => {
+    for (const word of ['import', 'present', 'contrast']) expect(lexicon.get(word)).not.toContain('|')
+  })
+  it("doesn't borrow vowels from an unrelated word", () => {
+    expect(ipa('themed', rp)).toBe('θiːmd')
+    expect(ipa("That's caned", rp)).toBe('ðæts keɪnd')
+  })
+  it('never stresses "uh"', () => {
+    const bad = [...lexicon].filter(([word, code]) => word !== 'the' && code.includes("'2"))
+    expect(bad.map(([w]) => w)).toEqual([])
+  })
+  it('ignores British stress marks we do not trust', () => {
+    for (const word of ['contact', 'linguist']) expect(ipa(word, rp)).toMatch(/^ˈ/)
+    for (const word of ['lapel', 'surmise', 'syntactic']) expect(ipa(word, rp)).not.toMatch(/^ˈ/)
+  })
   it('changes "the" and "to" before a vowel', () => expect(ipa('the end', rp)).toBe('ði ɛnd'))
   it("doesn't link R across a pause", () => expect(ipa('car, is', rp)).toBe('kɑː ɪz'))
   it('flags words it cannot find and leaves them blank', () => {

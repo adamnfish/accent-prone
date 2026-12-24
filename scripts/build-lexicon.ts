@@ -2,6 +2,7 @@
  * Combines CMUdict (American) and Britfone (British) into public/lexicon.txt:
  *   word<TAB>code      one character per sound; see src/phonetics/sets.ts
  * A leading "?" marks words whose vowel group had to be guessed.
+ * Words stressed differently in Britain and America have both: british|american
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -24,6 +25,11 @@ const FULL_FORMS: Record<string, [string, LexicalSet | typeof WHAT, string]> = {
   was: ['w', WHAT, 'z'], you: ['j', 'GOOSE', ''], your: ['j', 'FORCE', 'r'], "you're": ['j', 'FORCE', 'r'],
 }
 
+/** Britfone's stress for these is a mistake or a rarer variant, so they keep CMUdict's. */
+const DOUBTFUL_STRESS = new Set(('abstracts advert approximation beethoven chandelier coincide coincides contact contacted contacts conversely default differentiate divert downstairs downtown eighteen eighteenth '
+  + 'fifteen fourteen fourteenth halfway inlay innate intern kiosk lapel linguist nearby nineteen outside outsider outsiders overcame overnight '
+  + 'seventeen sixteen surmise syntactic thanksgiving thirteen transplant worldwide').split(' '))
+
 interface Phone { p: string; stress: string }
 const readCmu = () => {
   const out = new Map<string, Phone[][]>()
@@ -36,7 +42,8 @@ const readCmu = () => {
   }
   return out
 }
-interface British { phones: string[]; stressed: number }
+/** `stress` has one mark per vowel, in CMUdict's notation: 1 main, 2 secondary, 0 none. */
+interface British { phones: string[]; stress: string[] }
 const readBritfone = () => {
   const out = new Map<string, British[]>()
   for (const line of readFileSync(join(root, 'data/britfone.csv'), 'utf8').split('\n')) {
@@ -45,8 +52,8 @@ const readBritfone = () => {
     const word = line.slice(0, comma).replace(/\(\d+\)$/, '').toLowerCase()
     const marked = line.slice(comma + 1).trim().split(/\s+/)
     const phones = marked.map((x) => x.replace(/[ˈˌ]/g, ''))
-    const stressed = marked.filter((_, i) => RP_VOWEL.test(phones[i]!)).findIndex((x) => x.startsWith('ˈ'))
-    out.set(word, [...(out.get(word) ?? []), { phones, stressed }])
+    const stress = marked.filter((_, i) => RP_VOWEL.test(phones[i]!)).map((x) => (x.startsWith('ˈ') ? '1' : x.startsWith('ˌ') ? '2' : '0'))
+    out.set(word, [...(out.get(word) ?? []), { phones, stress }])
   }
   return out
 }
@@ -128,39 +135,76 @@ function encode(ph: Phone[], vowel: (i: number, n: number) => string, softYod: (
   return out
 }
 
+const stressOf = (ph: Phone[]) => ph.filter(isCmuVowel).map((x) => x.stress)
+const withStress = (ph: Phone[], stress: string[]) => {
+  let n = 0
+  return ph.map((x) => (isCmuVowel(x) ? { ...x, stress: stress[n++]! } : x))
+}
+const SUFFIXES = ["'s", 'ers', 'ing', 'est', 'es', 'ed', 'er', 'ly', 's', 'd', 'y']
+
 export function buildLexicon(): Map<string, string> {
   const cmu = readCmu()
   const brit = readBritfone()
   const out = new Map<string, string>()
+  const both = (british: string, american: string) => (british === american ? british : `${british}|${american}`)
+  /** Words whose stress differs, so that "cafes" can follow "cafe". */
+  const moved = new Map<string, { british: string[]; american: string[] }>()
+
   for (const [word, usVariants] of cmu) {
-    for (const { phones: rp, stressed } of brit.get(word) ?? []) {
+    for (const { phones: rp, stress } of brit.get(word) ?? []) {
       const rpVowels = rp.flatMap((x, i) => (RP_VOWEL.test(x) ? [{ v: x, yod: rp[i - 1] === 'j' }] : []))
-      const fits = usVariants.filter((v) => v.filter(isCmuVowel).length === rpVowels.length)
-      const us = fits.find((v) => v.filter(isCmuVowel)[stressed]?.stress === '1') ?? fits[0]
-      if (!us) continue
-      const usVowelAt = us.flatMap((x, i) => (isCmuVowel(x) ? [i] : []))
-      out.set(word, encode(us, (i, n) => fromBoth(word, rpVowels[n]!.v, us, i),
-        (n) => rpVowels[n]!.yod && ['T', 'D', 'N', 'S', 'Z', 'L', 'TH'].includes(us[usVowelAt[n]! - 1]?.p ?? '')))
+      const fits = usVariants.filter((v) => stressOf(v).length === rpVowels.length)
+      const main = stress.indexOf('1')
+      // If any American variant has the British stress, the difference isn't regional ("import" the noun and the verb).
+      const shared = fits.find((v) => stressOf(v)[main] === '1')
+      const american = shared ?? fits[0]
+      if (!american) continue
+      const british = shared || main < 0 || DOUBTFUL_STRESS.has(word) ? american : withStress(american, stress)
+      const code = (ph: Phone[], us: boolean) => {
+        const vowelAt = ph.flatMap((x, i) => (isCmuVowel(x) ? [i] : []))
+        return encode(ph,
+          (i, n) => {
+            const stressed = ph[i]!.stress === '1'
+            // A vowel can be weak in Britain but stressed in America, as in "resource". And "uh" is never stressed.
+            const weakInBritain = (us && british !== american && stress[n] === '0') || rpVowels[n]!.v === 'ə'
+            return stressed && weakInBritain ? CODE[fromUs(word, ph, i).set] : fromBoth(word, rpVowels[n]!.v, ph, i)
+          },
+          (n) => rpVowels[n]!.yod && ['T', 'D', 'N', 'S', 'Z', 'L', 'TH'].includes(ph[vowelAt[n]! - 1]?.p ?? ''))
+      }
+      if (stressOf(british).indexOf('1') !== stressOf(american).indexOf('1')) moved.set(word, { british: stressOf(british), american: stressOf(american) })
+      out.set(word, both(code(british, false), code(american, true)))
       break
     }
   }
+
   const known = new Map(out)
-  const SUFFIXES = ["'s", 'ers', 'ing', 'est', 'es', 'ed', 'er', 'ly', 's', 'd', 'y']
   const vowelsOf = (code: string) => [...code].filter(isVowelCode)
   for (const [word, [us]] of cmu) {
     if (out.has(word)) continue
-    // "baths" and "laughing" take their first vowel group from "bath" and "laugh".
+    // "baths" and "laughing" take their first vowel groups from "bath" and "laugh".
     const stem = SUFFIXES.filter((s) => word.endsWith(s) && word.length - s.length > 2)
-      .flatMap((s) => [word.slice(0, -s.length), word.slice(0, -s.length) + 'e']).map((s) => known.get(s)).find(Boolean)
-    const stemVowels = stem ? vowelsOf(stem) : []
+      .flatMap((s) => [word.slice(0, -s.length), word.slice(0, -s.length) + 'e']).find((s) => known.has(s))
+    const [stemBritish = '', stemAmerican = stemBritish] = stem ? known.get(stem)!.split('|') : []
+    const stemSounds = stem ? cmu.get(stem)!.map((v) => v.filter(isCmuVowel)) : []
     let guessed = false
-    const code = encode(us!, (i, n) => {
-      if (stemVowels[n] !== undefined) return stemVowels[n]
-      const { set, guess } = fromUs(word, us!, i)
-      guessed ||= guess
-      return CODE[set]
-    })
-    out.set(word, (guessed ? '?' : '') + code)
+    const code = (ph: Phone[], stemCode: string) => {
+      const stemVowels = vowelsOf(stemCode)
+      return encode(ph, (i, n) => {
+        // Only trust the stem if it has the same vowel here: "themed" isn't from "them".
+        const alike = stemSounds.some((v) => v[n]?.p === ph[i]!.p)
+        const reduced = stemVowels[n] === CODE.commA && ph[i]!.stress === '1'
+        if (stemVowels[n] !== undefined && alike && !reduced) return stemVowels[n]
+        const { set, guess } = fromUs(word, ph, i)
+        guessed ||= guess
+        return CODE[set]
+      })
+    }
+    const shift = stem ? moved.get(stem) : undefined
+    const stress = stressOf(us!)
+    const follows = shift && stress.indexOf('1') === shift.american.indexOf('1')
+    const british = follows ? withStress(us!, [...shift.british, ...stress.slice(shift.british.length)].slice(0, stress.length)) : us!
+    const pair = both(code(british, stemBritish), code(us!, stemAmerican))
+    out.set(word, (guessed ? '?' : '') + pair)
   }
   for (const [word, [onset, vowel, coda]] of Object.entries(FULL_FORMS)) {
     out.set(word, `${onset}'${vowel === WHAT ? WHAT : CODE[vowel]}${coda}`)
@@ -174,5 +218,6 @@ if (process.argv[1] === import.meta.filename) {
   const lines = [...lexicon].sort(([a], [b]) => (a < b ? -1 : 1)).map(([w, c]) => `${w}\t${c}`)
   writeFileSync(join(root, 'public/lexicon.txt'), lines.join('\n'))
   const guessed = lines.filter((l) => l.includes('\t?')).length
-  console.log(`Lexicon: ${lines.length} words, ${guessed} with a guessed vowel group`)
+  const split = lines.filter((l) => l.includes('|')).length
+  console.log(`Lexicon: ${lines.length} words, ${guessed} with a guessed vowel group, ${split} said differently in Britain and America`)
 }
