@@ -110,6 +110,17 @@ test('the vowel charts are explained, and their comparison can be turned off', a
   await expect(comparison).not.toHaveCount(0)
 })
 
+test('practice sentences say which words to listen for', async ({ page }) => {
+  await page.goto('./#/accent/rp?from=liverpool')
+  await expect(page.getByText('Pronunciations and sounds to listen for are as RP speakers say them. Highlighted words')).toBeVisible()
+  const hint = page.locator('.sentences li .hint', { hasText: 'would' })
+  await expect(hint).toHaveText('Listen for: the "u" /ʌ/ in butter, lovely and supper; the "uu" /ʊ/ in would; the "uh" /ə/ in some, butter, for and supper.')
+  await page.getByLabel('Simple', { exact: true }).check()
+  await expect(hint).toHaveText('Listen for: the "u" in butter, lovely and supper; the "uu" in would; the "uh" in some, butter, for and supper.')
+  await page.getByLabel(/Phonetic/).check()
+  await expect(hint).toHaveText('Listen for: the /ʌ/ in butter, lovely and supper; the /ʊ/ in would; the /ə/ in some, butter, for and supper.')
+})
+
 test('notation choice applies to the whole page', async ({ page }) => {
   await page.goto('./#/accent/leeds?from=rp')
   const first = page.locator('.shifts li').first()
