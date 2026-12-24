@@ -7,8 +7,10 @@ export default defineConfig({
   fullyParallel: true,
   workers: 4,
   forbidOnly: !!process.env.CI,
-  reporter: 'list',
+  reporter: process.env.CI ? [['list'], ['github'], ['html', { open: 'never' }]] : 'list',
   use: {
+    screenshot: 'only-on-failure',
+    trace: 'retain-on-failure',
     baseURL: live ?? 'http://localhost:4173/',
     launchOptions: process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},
   },

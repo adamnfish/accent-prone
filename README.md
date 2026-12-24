@@ -12,6 +12,8 @@ npm run check    # build, unit tests and browser tests
 Browser tests use Playwright's Chromium (`npx playwright install chromium`), or set `CHROMIUM_PATH` to use your own.
 Set `BASE_URL` to run them against a deployed site.
 
+Pull requests, including Dependabot's, run the same checks on GitHub. Each run's summary page has a `playwright-report` to download, with screenshots of every page and a trace for any failure. Unzip it and run `npx playwright show-report <folder>`.
+
 - **Add an accent:** see [docs/adding-an-accent.md](docs/adding-an-accent.md). It's one folder, usually with no code changes.
 - **What's been checked and what hasn't:** see [docs/evaluation.md](docs/evaluation.md).
 - **What to do next:** see [docs/next-steps.md](docs/next-steps.md).
