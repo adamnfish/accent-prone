@@ -38,14 +38,14 @@ main > section, article > section { padding-block: 2.5rem; border-top: 1px solid
 .intro, main > .intro { background: var(--yellow-pale); border: 0; margin-inline: calc(-1 * max(1.25rem, calc((100vw - 60rem) / 2))); padding: 2.75rem max(1.25rem, calc((100vw - 60rem) / 2)); }
 .intro + section { border-top: 0; }
 .lead { font-size: 1.2rem; }
-.back { margin-bottom: 1.25rem; }
+.back { max-width: none; margin: 0 calc(-1 * max(1.25rem, calc((100vw - 60rem) / 2))); padding: .4rem max(1.25rem, calc((100vw - 60rem) / 2)); font-size: .95rem; border-bottom: 1px solid var(--line); }
+.back + .intro { padding-top: 1.75rem; }
 .place { margin-bottom: .25rem; color: var(--ink-soft); }
-.hint, .later { color: var(--ink-soft); font-size: .95rem; }
+.hint { color: var(--ink-soft); font-size: .95rem; }
 .site-footer { border-top: 1px solid var(--line); padding-block: 1.5rem; font-size: .9rem; color: var(--ink-soft); }
 
 .region { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding-block: 1.25rem; border-top: 1px solid var(--line); }
 .region h3 { margin: .6rem 0 0; }
-.region .later { margin: .7rem 0; }
 .accent-list { list-style: none; padding: 0; margin: 0; }
 .accent-list li { max-width: none; }
 .accent-list a { display: grid; grid-template-columns: 13rem 1fr; gap: 1rem; align-items: baseline; padding: .6rem .75rem; margin-inline: -.75rem; color: inherit; text-decoration: none; }
@@ -102,6 +102,8 @@ svg { display: block; width: 100%; height: auto; }
 .show { border: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
 .show legend { font-weight: 700; padding: 0; }
 .key { margin-bottom: 1.5rem; }
+.key[open] { background: var(--yellow-pale); padding: .75rem 1.25rem; }
+.key[open] > :last-child { margin-bottom: .25rem; }
 .key summary { cursor: pointer; color: var(--link); text-decoration: underline; }
 .key p { margin-top: .75rem; }
 .respell-key { columns: 4 9rem; list-style: none; padding: 0; }

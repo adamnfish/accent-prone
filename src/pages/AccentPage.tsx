@@ -13,7 +13,7 @@ import { accentLink, homeLink } from '../router.ts'
 
 const SECTIONS = [
   ['overview', 'Overview'], ['chart', 'Vowel shift'], ['vowels', 'Vowel sounds'],
-  ['consonants', 'Consonants and melody'], ['practice', 'Practice'], ['script', 'Your script'],
+  ['consonants', 'Consonants and melody'], ['practice', 'Practice'], ['script', 'Your lines'],
 ] as const
 
 function Keyword({ set, pack }: { set: LexicalSet; pack: Pack }) {
@@ -64,12 +64,12 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
 
   return (
     <article>
+      <p className="back"><a href={homeLink(chosen?.id)}><span aria-hidden="true">← </span>All accents</a></p>
       <header className="intro">
-        <p className="back"><a href={homeLink(chosen?.id)}><span aria-hidden="true">← </span>All accents</a></p>
         <p className="place">{pack.place}</p>
         <h1>{pack.name}</h1>
         <p className="lead">{pack.tagline}</p>
-        {pack.status === 'draft' && <p className="draft"><strong>Draft:</strong> not yet checked by a native speaker.</p>}
+        {pack.status === 'draft' && <p>This guide is drawn from published descriptions of the accent. If a native speaker sounds different, trust them.</p>}
         <FromPicker from={from} exclude={pack.id} link={(id) => accentLink(pack.id, id)} />
       </header>
 
@@ -160,7 +160,7 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
 
       <section aria-labelledby="practice">
         <h2 id="practice" tabIndex={-1}>Practice</h2>
-        {!Object.keys(clips).length && <p>We don't have audio yet. Until then, {pack.listening.length ? <>listen to {pack.listening.map((l, i) => <span key={l.url}>{i > 0 && ' or '}<a href={l.url}>{l.title}</a></span>)}.</> : 'use the guides below.'}</p>}
+        {pack.listening.length > 0 && <p>Hear the accent from real speakers: {pack.listening.map((l, i) => <span key={l.url}>{i > 0 && ', '}<a href={l.url}>{l.title}</a></span>)}.</p>}
         <fieldset className="show">
           <legend>Pronunciation guide</legend>
           {([['both', 'Both'], ['simple', 'Simple'], ['ipa', 'Phonetic (IPA)']] as const).map(([value, label]) => (
@@ -186,8 +186,7 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
       </section>
 
       <section aria-labelledby="script">
-        <h2 id="script" tabIndex={-1}>Try your own script</h2>
-        <p>Paste in some lines to get a pronunciation guide in this accent.</p>
+        <h2 id="script" tabIndex={-1}>Your lines</h2>
         <OwnScript pack={pack} from={from} show={show} />
       </section>
 

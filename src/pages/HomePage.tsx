@@ -1,5 +1,5 @@
 import { FromPicker } from '../components/FromPicker.tsx'
-import { accents, comingSoon, REGIONS } from '../packs/index.ts'
+import { accents, REGIONS } from '../packs/index.ts'
 import type { Pack } from '../packs/schema.ts'
 import { accentLink, homeLink } from '../router.ts'
 
@@ -10,7 +10,7 @@ export function HomePage({ from }: { from?: Pack }) {
         <h1>Learn an accent, one vowel at a time</h1>
         <p className="lead">
           Most of what makes an accent recognisable is in its vowels. Pick an accent to see where
-          each vowel sits in the mouth, how to shape it, and how it sounds in a script.
+          each vowel sits in the mouth, how to shape it, and how to say your own lines.
         </p>
       </section>
 
@@ -18,25 +18,20 @@ export function HomePage({ from }: { from?: Pack }) {
         <h2 id="choose">Which accent do you want to learn?</h2>
         {REGIONS.map((region) => {
           const ready = accents.filter((a) => a.pack.region === region)
-          const later = comingSoon.filter((a) => a.region === region)
+          if (!ready.length) return null
           return (
             <section key={region} className="region" aria-labelledby={`region-${region}`}>
               <h3 id={`region-${region}`}>{region}</h3>
-              <div>
-                {ready.length > 0 && (
-                  <ul className="accent-list">
-                    {ready.map(({ pack }) => (
-                      <li key={pack.id}>
-                        <a href={accentLink(pack.id, from?.id)}>
-                          <strong>{pack.name}</strong>
-                          <span>{pack.tagline}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {later.length > 0 && <p className="later"><span>Coming soon:</span> {later.map((a) => a.name).join(', ')}</p>}
-              </div>
+              <ul className="accent-list">
+                {ready.map(({ pack }) => (
+                  <li key={pack.id}>
+                    <a href={accentLink(pack.id, from?.id)}>
+                      <strong>{pack.name}</strong>
+                      <span>{pack.tagline}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </section>
           )
         })}

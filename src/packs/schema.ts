@@ -83,6 +83,3 @@ export const packSchema = z.strictObject({
 export type Pack = z.infer<typeof packSchema>
 export type Vowel = Pack['vowels']['KIT']
 export type Rules = Pack['rules']
-
-export const comingSoonSchema = z.array(z.strictObject({ name: text, region: z.enum(['UK', 'US', 'Australia']), place: text }))
-export type ComingSoon = z.infer<typeof comingSoonSchema>[number]

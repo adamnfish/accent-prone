@@ -2,8 +2,7 @@
 
 1. Copy an existing folder in `packs/` and rename it, for example `packs/liverpool/`. The `id` in `pack.yaml` must match the folder name.
 2. Edit `pack.yaml`. `src/packs/schema.ts` defines every field.
-3. Remove the accent from `packs/coming-soon.yaml`.
-4. Run `npm test`. Errors name the file and field to fix.
+3. Run `npm test`. Errors name the file and field to fix.
 
 ## Vowels
 
@@ -47,3 +46,7 @@ Add MP3 files to the pack's `audio/` folder. Play buttons appear for whichever c
 ## Status
 
 Leave `status: draft` until a native speaker has checked the pack, then change it to `reviewed`.
+
+## Still to add
+
+London, East London, Manchester, Birmingham, New York, Seattle, Washington DC (which variety is undecided) and Melbourne.

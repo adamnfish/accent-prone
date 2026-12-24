@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { buildLexicon } from '../../scripts/build-lexicon.ts'
-import { loadComingSoon, loadPacks, PACKS_DIR, parseWith } from '../../scripts/load-packs.ts'
+import { loadPacks, PACKS_DIR, parseWith } from '../../scripts/load-packs.ts'
 import { packSchema } from '../../src/packs/schema.ts'
 import { SETS } from '../../src/phonetics/sets.ts'
 import { transcribe } from '../../src/phonetics/transcribe.ts'
@@ -53,9 +53,5 @@ describe('pack validation', () => {
   })
   it('rejects one simple spelling for two sounds', () => {
     expect(() => parseWith(packSchema, source.replace('respell: ayy', 'respell: ee'), 'p')).toThrow(/already stands for/)
-  })
-  it("doesn't list a finished accent as coming soon", () => {
-    const names = loadComingSoon().map((c) => c.name)
-    for (const p of packs) expect(names).not.toContain(p.name)
   })
 })

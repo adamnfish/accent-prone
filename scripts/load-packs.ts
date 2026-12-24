@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
 import type { z } from 'zod'
-import { comingSoonSchema, packSchema, type ComingSoon, type Pack } from '../src/packs/schema.ts'
+import { packSchema, type Pack } from '../src/packs/schema.ts'
 import { SETS } from '../src/phonetics/sets.ts'
 
 export const PACKS_DIR = join(import.meta.dirname, '../packs')
@@ -29,8 +29,4 @@ export function loadPacks(dir = PACKS_DIR): LoadedPack[] {
     }
     return { pack, audio }
   })
-}
-
-export function loadComingSoon(dir = PACKS_DIR): ComingSoon[] {
-  return parseWith(comingSoonSchema, readFileSync(join(dir, 'coming-soon.yaml'), 'utf8'), 'packs/coming-soon.yaml')
 }

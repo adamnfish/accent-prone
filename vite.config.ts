@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 import { buildLexicon } from './scripts/build-lexicon.ts'
-import { loadComingSoon, loadPacks, PACKS_DIR } from './scripts/load-packs.ts'
+import { loadPacks, PACKS_DIR } from './scripts/load-packs.ts'
 
 /** Serves everything in packs/ as `virtual:packs`, validated, with the words their sentences need. */
 function packs(): Plugin {
@@ -29,7 +29,6 @@ function packs(): Plugin {
       })
       return `${imports.join('\n')}
 export const packs = [${entries.join(',\n')}]
-export const comingSoon = ${JSON.stringify(loadComingSoon())}
 export const miniLexicon = ${JSON.stringify(mini)}`
     },
     configureServer(server) {

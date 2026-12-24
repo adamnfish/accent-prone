@@ -32,7 +32,6 @@ export function App() {
             : <section className="intro"><h1>We don't have that page</h1><p><a href={homeLink(from?.id)}>Choose an accent</a></p></section>}
       </main>
       <footer className="site-footer">
-        <p>This is an early draft. Its accent notes haven't been checked by native speakers yet.</p>
         <p>
           Pronunciations are built from <a href="https://github.com/cmusphinx/cmudict">CMUdict</a> and <a href="https://github.com/JoseLlarena/Britfone">Britfone</a>
           {' '}(<a href="./licences.txt">licences</a>).

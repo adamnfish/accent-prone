@@ -1,8 +1,0 @@
-- { name: London, region: UK, place: Greater London }
-- { name: East London, region: UK, place: The East End }
-- { name: Manchester, region: UK, place: Greater Manchester }
-- { name: Birmingham, region: UK, place: West Midlands }
-- { name: New York, region: US, place: New York City }
-- { name: Seattle, region: US, place: Pacific Northwest }
-- { name: Washington DC, region: US, place: District of Columbia }
-- { name: Melbourne, region: Australia, place: Victoria }

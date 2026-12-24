@@ -42,7 +42,7 @@ export function OwnScript({ pack, from, show }: { pack: Pack; from?: Pack; show:
   return (
     <>
       <form className="script" onSubmit={(e) => { e.preventDefault(); void submit() }}>
-        <label htmlFor="script-text">Your lines</label>
+        <label htmlFor="script-text">Paste in some lines to see how to say them in this accent</label>
         <textarea id="script-text" rows={5} maxLength={MAX} value={draft} onChange={(e) => setDraft(e.target.value)} aria-describedby="script-hint" />
         <p id="script-hint" className="hint">Up to {MAX.toLocaleString('en-GB')} characters. Your text stays on this device.</p>
         <button type="submit" disabled={!draft.trim() || state === 'loading'}>Show pronunciation</button>

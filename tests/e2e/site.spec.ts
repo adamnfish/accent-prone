@@ -41,10 +41,12 @@ test('starting accent chosen on the home page carries through', async ({ page })
   await expect(page.getByLabel(/My own accent/)).toHaveValue('california')
 })
 
-test('upcoming accents are listed but not linked', async ({ page }) => {
-  await page.goto('./')
-  await expect(page.getByText(/East London, Manchester, Birmingham/)).toBeVisible()
-  await expect(page.getByRole('link', { name: /Manchester/ })).toHaveCount(0)
+test('pages describe what is here, not what is planned', async ({ page }) => {
+  for (const path of ['#/', '#/accent/leeds']) {
+    await page.goto(`./${path}`)
+    await expect(h1(page)).toBeVisible()
+    await expect(page.locator('body')).not.toContainText(/coming soon|don't have audio|not yet|draft/i)
+  }
 })
 
 test('vowel details open and explain the shift', async ({ page }) => {
@@ -57,7 +59,7 @@ test('vowel details open and explain the shift', async ({ page }) => {
 
 test('transcribes a pasted script and flags problems @smoke', async ({ page }) => {
   await page.goto('./#/accent/leeds')
-  await page.getByLabel('Your lines').fill('Don’t go home, love.\nI read about Zxqvle.')
+  await page.getByRole('textbox').fill('Don’t go home, love.\nI read about Zxqvle.')
   await page.getByRole('button', { name: 'Show pronunciation' }).click()
   const result = page.getByRole('region', { name: 'Your lines with pronunciation' })
   await expect(result.getByText('hoːm')).toBeVisible()
@@ -70,7 +72,7 @@ test('transcribes a pasted script and flags problems @smoke', async ({ page }) =
 test('says so when the dictionary fails, and recovers', async ({ page }) => {
   await page.goto('./#/accent/rp')
   await page.evaluate(() => { const real = window.fetch; let first = true; window.fetch = (...a) => { if (first) { first = false; return Promise.reject(new Error('offline')) } return real(...a) } })
-  await page.getByLabel('Your lines').fill('Hello')
+  await page.getByRole('textbox').fill('Hello')
   await page.getByRole('button', { name: 'Show pronunciation' }).click()
   await expect(page.getByText(/The dictionary didn't load/)).toBeVisible()
   await page.getByRole('button', { name: 'Show pronunciation' }).click()
@@ -105,7 +107,10 @@ for (const path of PAGES) {
   test(`quality: ${path}`, async ({ page }, info) => {
     await page.goto(`./${path}`)
     await expect(h1(page)).toBeVisible()
-    if (path.includes('accent')) await page.locator('.vowels summary').first().click()
+    if (path.includes('accent')) {
+      await page.locator('.vowels summary').first().click()
+      await page.locator('.key summary').click()
+    }
     const { violations } = await new AxeBuilder({ page }).analyze()
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' ')}`)).toEqual([])
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
