@@ -79,12 +79,26 @@ test('says so when the dictionary fails, and recovers', async ({ page }) => {
   await expect(page.getByText('hɛˈləʊ')).toBeVisible()
 })
 
-test('guide can show one notation at a time', async ({ page }) => {
-  await page.goto('./#/accent/rp')
+test('notation choice applies to the whole page', async ({ page }) => {
+  await page.goto('./#/accent/leeds?from=rp')
+  const first = page.locator('.shifts li').first()
+  await expect(first).toContainText('əʊ → oː, say "ohh"')
   await page.getByLabel('Simple', { exact: true }).check()
-  await expect(page.locator('.sentences .ipa')).toHaveCount(0)
+  await expect(page.locator('article .ipa')).toHaveCount(0)
+  await expect(first).toContainText('say "ohh"')
   await page.getByLabel(/Phonetic/).check()
-  await expect(page.locator('.sentences .simple')).toHaveCount(0)
+  await expect(page.locator('article .simple')).toHaveCount(0)
+  await expect(first).not.toContainText('say "')
+})
+
+test('later sections link back to the key and open it', async ({ page }) => {
+  await page.goto('./#/accent/rp')
+  const links = page.getByRole('button', { name: 'How to read the pronunciations' })
+  await expect(links).toHaveCount(2)
+  await links.last().click()
+  await expect(page.locator('.key')).toHaveAttribute('open', '')
+  await expect(page.locator('.key summary')).toBeFocused()
+  await expect(page.locator('.key summary')).toBeInViewport()
 })
 
 test('simple guide key uses the clearest example word', async ({ page }) => {

@@ -57,7 +57,7 @@ select, textarea { background: #fff; border: 1px solid #8b8069; padding: .5rem .
 .contents { margin-inline: calc(-1 * max(1.25rem, calc((100vw - 60rem) / 2))); padding: 1rem max(1.25rem, calc((100vw - 60rem) / 2)); border-bottom: 1px solid var(--line); }
 .contents + section { border-top: 0; }
 .contents ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; padding: 0; margin: 0; }
-.contents button { background: none; border: 0; padding: .35rem 0; color: var(--link); text-decoration: underline; }
+.contents button, .link { background: none; border: 0; padding: .35rem 0; color: var(--link); text-decoration: underline; }
 
 .posture, .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.25rem 2.5rem; }
 dt { font-weight: 700; }
@@ -93,7 +93,7 @@ svg { display: block; width: 100%; height: auto; }
 .vowels [open] summary::before { content: '–'; }
 .vowels summary:hover { background: var(--yellow-pale); }
 .keyword { font: 700 1.15rem var(--serif); }
-.change { color: var(--shift); font-size: .9rem; text-align: right; }
+.change { grid-column: 5; color: var(--shift); font-size: .9rem; text-align: right; }
 .change.same { color: var(--ink-soft); }
 .vowel-detail { padding: .25rem 0 1rem 1.5rem; }
 .vowel-detail dl { margin: 0; }
@@ -107,7 +107,7 @@ svg { display: block; width: 100%; height: auto; }
 .key[open] > :last-child { margin-bottom: .25rem; }
 .key summary { cursor: pointer; color: var(--link); text-decoration: underline; }
 .key p { margin-top: .75rem; }
-.respell-key { columns: 4 9rem; list-style: none; padding: 0; }
+.respell-key { columns: 4 8rem; column-gap: 1rem; list-style: none; padding: 0; }
 .sentences { padding-left: 1.5rem; }
 .sentences > li { max-width: none; padding-block: .75rem 1rem; }
 .guide { display: flex; flex-wrap: wrap; gap: .75rem 1.1rem; list-style: none; padding: 0; margin: 0 0 .5rem; }

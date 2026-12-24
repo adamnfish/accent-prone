@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { FromPicker } from '../components/FromPicker.tsx'
 import { Guide, type Show } from '../components/Guide.tsx'
 import { Listen } from '../components/Listen.tsx'
@@ -20,7 +20,18 @@ function Keyword({ set, pack }: { set: LexicalSet; pack: Pack }) {
   return <>{pack.vowels[set].examples[0]}</>
 }
 
-function VowelRow({ set, entry, from, shift }: { set: LexicalSet; entry: AccentEntry; from?: Pack; shift?: Shift }) {
+/** Simple spellings only make sense within one accent, so a shift gives just the target: "əʊ → oː, say “ohh”". */
+function Sound({ ipa, simple, show }: { ipa: string; simple: string; show: Show }) {
+  return (
+    <>
+      {show !== 'simple' && <span className="ipa" lang="und-fonipa">{ipa}</span>}
+      {show === 'both' && ', '}
+      {show !== 'ipa' && <>say "{simple}"</>}
+    </>
+  )
+}
+
+function VowelRow({ set, entry, from, shift, show }: { set: LexicalSet; entry: AccentEntry; from?: Pack; shift?: Shift; show: Show }) {
   const { pack, clips } = entry
   const v = pack.vowels[set]
   const familiar = from && shift && familiarWord(from, pack, set)
@@ -29,8 +40,8 @@ function VowelRow({ set, entry, from, shift }: { set: LexicalSet; entry: AccentE
       <details>
         <summary>
           <span className="keyword"><Keyword set={set} pack={pack} /></span>
-          <span className="ipa" lang="und-fonipa">/{v.ipa}/</span>
-          <span className="simple">{v.respell}</span>
+          {show !== 'simple' && <span className="ipa" lang="und-fonipa">/{v.ipa}/</span>}
+          {show !== 'ipa' && <span className="simple">{v.respell}</span>}
           {from && <span className={shift ? 'change' : 'change same'}>{shift ? 'changes' : 'same as yours'}</span>}
         </summary>
         <div className="vowel-detail">
@@ -55,6 +66,14 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
   const { pack, clips } = entry
   const from = chosen?.id === pack.id ? undefined : chosen
   const [show, setShow] = useState<Show>('both')
+  const guideKey = useRef<HTMLDetailsElement>(null)
+  const openKey = () => {
+    if (!guideKey.current) return
+    guideKey.current.open = true
+    guideKey.current.scrollIntoView()
+    guideKey.current.querySelector('summary')?.focus({ preventScroll: true })
+  }
+  const howTo = <button type="button" className="link" onClick={openKey}>How to read the pronunciations</button>
   const shifts = useMemo(() => (from ? shiftsBetween(from, pack) : []), [from, pack])
   const shiftOf = new Map(shifts.map((s) => [s.set, s]))
   const read = (text: string, overrides = {}) => transcribe(text, pack, sentenceLexicon, overrides)
@@ -86,8 +105,25 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
         <h2 id="overview" tabIndex={-1}>Overview</h2>
         {pack.summary.map((p) => <p key={p}>{p}</p>)}
 
+        <fieldset className="show">
+          <legend>Show pronunciations as</legend>
+          {([['both', 'Both'], ['simple', 'Simple'], ['ipa', 'Phonetic (IPA)']] as const).map(([value, label]) => (
+            <label key={value}><input type="radio" name="show" checked={show === value} onChange={() => setShow(value)} /> {label}</label>
+          ))}
+        </fieldset>
+        <details className="key" ref={guideKey}>
+          <summary>How to read the pronunciations</summary>
+          <p>
+            The phonetic version uses the International Phonetic Alphabet, the one you see in dictionaries and on Wikipedia.
+            {' '}<a href="https://en.wikipedia.org/wiki/Help:IPA/English">Look up its symbols</a>.
+          </p>
+          <p>In the simple version, capitals mark the stressed part of a longer word. "dh" is the soft TH in "this", and "th" is the one in "think". "zh" is the middle of "measure". A ’ is a catch in the throat.{pack.rules.softStops && ' "kh" is a raspy K, as in Scottish "loch", and "tss" is a soft, hissing T.'} Vowels are always spelt the same way:</p>
+          <ul className="respell-key">{key.map((s) => <li key={s}><strong>{pack.vowels[s].respell}</strong> as in {pack.vowels[s].examples[0]}</li>)}</ul>
+          <p>These words are as {pack.name} speakers say them, which may not match how you do.</p>
+        </details>
+
         <h3>Find the accent with one line</h3>
-        <Guide tokens={read(pack.anchor.text)} />
+        <Guide tokens={read(pack.anchor.text)} show={show} />
         <Listen src={clips.anchor} label="the anchor line" />
         <p>{pack.anchor.why} Say it whenever you feel the accent slipping.</p>
 
@@ -118,7 +154,7 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
               {mainChanges(from, pack).slice(0, 6).map((s) => (
                 <li key={s.set}>
                   <strong>{s.sets.map((x) => pack.vowels[x].examples[0]).join(', ')}</strong>{' '}
-                  <span className="ipa" lang="und-fonipa">{s.from} → {s.to}</span>
+                  <Sound ipa={`${s.from} → ${s.to}`} simple={pack.vowels[s.set].respell} show={show} />
                   <span>{sentence(s.moves)}</span>
                 </li>
               ))}
@@ -131,7 +167,7 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
               {pack.signature.map((s) => (
                 <li key={s}>
                   <strong><Keyword set={s} pack={pack} /></strong>{' '}
-                  <span className="ipa" lang="und-fonipa">{pack.vowels[s].ipa}</span>
+                  <Sound ipa={pack.vowels[s].ipa} simple={pack.vowels[s].respell} show={show} />
                   <span>{pack.vowels[s].shape}</span>
                 </li>
               ))}
@@ -144,7 +180,7 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
         <h2 id="vowels" tabIndex={-1}>Vowel sounds</h2>
         <p>Each word stands for a whole group that shares its vowel. Open one to see how to make the sound.</p>
         <ul className="vowels">
-          {SETS.map((set) => <VowelRow key={set} set={set} entry={entry} from={from} shift={shiftOf.get(set)} />)}
+          {SETS.map((set) => <VowelRow key={set} set={set} entry={entry} from={from} shift={shiftOf.get(set)} show={show} />)}
         </ul>
       </section>
 
@@ -162,18 +198,7 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
       <section aria-labelledby="practice">
         <h2 id="practice" tabIndex={-1}>Practice</h2>
         {pack.listening.length > 0 && <p>Hear the accent from real speakers: {pack.listening.map((l, i) => <span key={l.url}>{i > 0 && ', '}<a href={l.url}>{l.title}</a></span>)}.</p>}
-        <fieldset className="show">
-          <legend>Pronunciation guide</legend>
-          {([['both', 'Both'], ['simple', 'Simple'], ['ipa', 'Phonetic (IPA)']] as const).map(([value, label]) => (
-            <label key={value}><input type="radio" name="show" checked={show === value} onChange={() => setShow(value)} /> {label}</label>
-          ))}
-        </fieldset>
-        <details className="key">
-          <summary>How to read the simple guide</summary>
-          <p>Capitals mark the stressed part of a longer word. "dh" is the soft TH in "this", and "th" is the one in "think". "zh" is the middle of "measure". A ’ is a catch in the throat.{pack.rules.softStops && ' "kh" is a raspy K, as in Scottish "loch", and "tss" is a soft, hissing T.'} Vowels are always spelt the same way:</p>
-          <ul className="respell-key">{key.map((s) => <li key={s}><strong>{pack.vowels[s].respell}</strong> as in {pack.vowels[s].examples[0]}</li>)}</ul>
-          <p>These words are as {pack.name} speakers say them, which may not match how you do.</p>
-        </details>
+        <p>{howTo}</p>
         {from && <p>Highlighted words sound different from your own accent.</p>}
         <ol className="sentences">
           {pack.sentences.map((s) => (
@@ -188,6 +213,7 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
 
       <section aria-labelledby="script">
         <h2 id="script" tabIndex={-1}>Your lines</h2>
+        <p>{howTo}</p>
         <OwnScript pack={pack} from={from} show={show} />
       </section>
 
