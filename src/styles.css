@@ -72,11 +72,12 @@ svg { display: block; width: 100%; height: auto; }
 .mouth { fill: #fff; stroke: #8b8069; stroke-width: 2; }
 .grid line { stroke: var(--line); }
 .axis text { font-size: 19px; fill: var(--ink-soft); }
-.vowel circle { fill: var(--ink); }
-.vowel text { font: 600 21.5px 'Noto Sans', 'DejaVu Sans', sans-serif; fill: var(--ink); stroke: #fff; stroke-width: 5px; paint-order: stroke; }
+.dot { fill: var(--ink); }
+.leader { stroke: #8b8069; stroke-width: 1.25; }
+.vowel { font: 600 21.5px 'Noto Sans', 'DejaVu Sans', sans-serif; fill: var(--ink); stroke: #fff; stroke-width: 5px; paint-order: stroke; }
 .vowel .symbol { font-weight: 400; }
-.vowel.moved circle, .shift-head { fill: var(--shift); }
-.vowel.moved text { fill: var(--shift); }
+.dot.moved, .shift-head { fill: var(--shift); }
+.vowel.moved { fill: var(--shift); }
 .glide { stroke: var(--ink); stroke-width: 2; }
 .glide-head { fill: var(--ink); }
 .shift { stroke: var(--shift); stroke-width: 2; stroke-dasharray: 5 5; }

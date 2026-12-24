@@ -66,6 +66,7 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
   const { pack, clips } = entry
   const from = chosen?.id === pack.id ? undefined : chosen
   const [show, setShow] = useState<Show>('both')
+  const [comparing, setComparing] = useState(true)
   const guideKey = useRef<HTMLDetailsElement>(null)
   const openKey = () => {
     if (!guideKey.current) return
@@ -142,12 +143,15 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
 
       <section aria-labelledby="chart">
         <h2 id="chart" tabIndex={-1}>Vowel shift</h2>
-        {from ? (
-          <p>Moving from {from.name} to {pack.name}. Hollow circles are your vowels now, and dashed arrows show where they need to go. Solid arrows are vowels that glide from one place to another.</p>
-        ) : (
-          <p>This is a side view of the mouth, facing left. Each dot is where the tongue sits for a vowel, and arrows are vowels that glide from one place to another. Choose your own accent at the top of the page to see what has to move.</p>
+        <p>This is a side view of the mouth, facing left. Each dot is where the tongue sits for a vowel: left is the front of the mouth, and up is high. Solid arrows are vowels that glide from one place to another.</p>
+        {from && (
+          <p><label><input type="checkbox" checked={comparing} onChange={(e) => setComparing(e.target.checked)} /> Compare with my accent ({from.name})</label></p>
         )}
-        <VowelChart pack={pack} from={from} />
+        {from && comparing && (
+          <p>Moving from {from.name} to {pack.name}. Hollow circles are your vowels now, and dashed arrows show where they need to go. Each red label gives the sound you make now, then the one to aim for. Vowels in black stay as they are.</p>
+        )}
+        {!from && <p>Choose your own accent at the top of the page to see what has to move.</p>}
+        <VowelChart pack={pack} from={comparing ? from : undefined} />
         <p className="hint">Positions are a simplified sketch based on phonetic symbols, not measurements of real speakers.</p>
 
         {from ? (
