@@ -4,7 +4,9 @@ import { CODE, R_SETS, SET_OF, SOFT_YOD, WEAK_KIT, WHAT, isVowelCode, type Lexic
 export type Lexicon = ReadonlyMap<string, string>
 export type Accent = Pick<Pack, 'vowels' | 'rules' | 'exceptions'>
 export type Status = 'known' | 'approximate' | 'unknown'
-export interface Word { kind: 'word'; text: string; ipa: string; respell: string; status: Status; why?: string }
+export interface Word { kind: 'word'; text: string; ipa: string; respell: string; status: Status; why?: string; vowels: VowelSound[] }
+/** One vowel in a word, as it's said there. Empty for words we can't look up or that a pack spells out itself. */
+export interface VowelSound { set: LexicalSet; ipa: string; respell: string }
 export interface Gap { kind: 'gap'; text: string }
 export type Overrides = Pack['sentences'][number]['overrides']
 
@@ -163,7 +165,7 @@ export function transcribe(text: string, accent: Accent, lexicon: Lexicon, overr
     else if (isWord(t) || /[^ \t'"-]/.test(t)) phrases.push([])
   })
 
-  const rendered = new Map<number, { ipa: string; respell: string }>()
+  const rendered = new Map<number, Pick<Word, 'ipa' | 'respell' | 'vowels'>>()
   for (const phrase of phrases) {
     const phones = phrase.flatMap((i, k) => {
       const word = tokens[i]!.toLowerCase()
@@ -175,16 +177,20 @@ export function transcribe(text: string, accent: Accent, lexicon: Lexicon, overr
       return toPhones(moved && !weak ? code.replace(/'[A-Z012]/, `'${CODE[moved]}`) : code, i, accent)
     })
     const done = applyRules(phones, accent)
-    for (const i of phrase) rendered.set(i, render(done.filter((p) => p.word === i)))
+    for (const i of phrase) {
+      const own = done.filter((p) => p.word === i)
+      const vowels = own.flatMap(({ vowel, ipa, respell }) => (vowel ? [{ set: vowel, ipa, respell }] : []))
+      rendered.set(i, { ...render(own), vowels })
+    }
   }
 
   return tokens.map((t, i): Word | Gap => {
     if (!isWord(t)) return { kind: 'gap', text: t }
     const word = t.toLowerCase()
     const override = overrides[word]
-    if (override) return { kind: 'word', text: t, ...override, status: 'known' }
+    if (override) return { kind: 'word', text: t, ...override, vowels: [], status: 'known' }
     const sound = rendered.get(i)
-    if (!sound) return { kind: 'word', text: t, ipa: '', respell: '', status: 'unknown', why: 'Not in our dictionary' }
+    if (!sound) return { kind: 'word', text: t, ipa: '', respell: '', vowels: [], status: 'unknown', why: 'Not in our dictionary' }
     if (TWO_WAYS.has(word)) return { kind: 'word', text: t, ...sound, status: 'approximate', why: 'Can be said two ways, depending on meaning' }
     if (codes[i]!.startsWith('?') && !WEAK_FORMS[word]) return { kind: 'word', text: t, ...sound, status: 'approximate', why: 'We had to guess the vowel group' }
     return { kind: 'word', text: t, ...sound, status: 'known' }

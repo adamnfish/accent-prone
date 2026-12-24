@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { Fragment, useMemo, useRef, useState } from 'react'
 import { FromPicker } from '../components/FromPicker.tsx'
 import { Guide, type Show } from '../components/Guide.tsx'
 import { Listen } from '../components/Listen.tsx'
@@ -7,7 +7,8 @@ import { VowelChart } from '../components/VowelChart.tsx'
 import { sentenceLexicon, type AccentEntry } from '../packs/index.ts'
 import type { Pack } from '../packs/schema.ts'
 import { SETS, type LexicalSet } from '../phonetics/sets.ts'
-import { transcribe } from '../phonetics/transcribe.ts'
+import { listenFor } from '../phonetics/listenFor.ts'
+import { transcribe, type Gap, type Word } from '../phonetics/transcribe.ts'
 import { comparable, familiarWord, mainChanges, shiftsBetween, type Shift } from '../phonetics/vowels.ts'
 import { accentLink, homeLink } from '../router.ts'
 
@@ -27,6 +28,26 @@ function Sound({ ipa, simple, show }: { ipa: string; simple: string; show: Show 
       {show !== 'simple' && <span className="ipa" lang="und-fonipa">{ipa}</span>}
       {show === 'both' && ', '}
       {show !== 'ipa' && <>say "{simple}"</>}
+    </>
+  )
+}
+
+const list = (words: string[]) => words.map((w, i) => <Fragment key={w}>{i > 0 && (i === words.length - 1 ? ' and ' : ', ')}<strong>{w}</strong></Fragment>)
+
+/** Names the sounds to listen for by the words in the sentence that have them. */
+function ListenFor({ tokens, focus, pack, show }: { tokens: (Word | Gap)[]; focus: LexicalSet[]; pack: Pack; show: Show }) {
+  return (
+    <>
+      Listen for:{' '}
+      {listenFor(tokens, focus, pack, show === 'simple' ? 'respell' : 'ipa').map(({ ipa, respell, words }, i) => (
+        <Fragment key={ipa}>
+          {i > 0 && '; '}the{' '}
+          {show !== 'ipa' && <>"{respell}"</>}
+          {show === 'both' && ' '}
+          {show !== 'simple' && <span className="ipa" lang="und-fonipa">/{ipa}/</span>}
+          {' '}in {list(words)}
+        </Fragment>
+      ))}.
     </>
   )
 }
@@ -123,6 +144,7 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
             <p>In the simple version, capitals mark the stressed part of a longer word. "dh" is the soft TH in "this", and "th" is the one in "think". "zh" is the middle of "measure". A ’ is a catch in the throat.{pack.rules.softStops && ' "kh" is a raspy K, as in Scottish "loch", and "tss" is a soft, hissing T.'} Vowels are always spelt the same way:</p>
             <ul className="respell-key">{key.map((s) => <li key={s}><strong>{pack.vowels[s].respell}</strong> as in {pack.vowels[s].examples[0]}</li>)}</ul>
             <p>These words are as {pack.name} speakers say them, which may not match how you do.</p>
+            <p>Whole lines are shown as they sound in natural speech. Short, unstressed words are often weaker there than when you say them alone.</p>
           </details>
         </div>
 
@@ -206,13 +228,13 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
         <h2 id="practice" tabIndex={-1}>Practice</h2>
         {pack.listening.length > 0 && <p>Hear the accent from real speakers: {pack.listening.map((l, i) => <span key={l.url}>{i > 0 && ', '}<a href={l.url}>{l.title}</a></span>)}.</p>}
         <p>{howTo}</p>
-        {from && <p>Highlighted words sound different from your own accent.</p>}
+        <p>Pronunciations and sounds to listen for are as {pack.name} speakers say them.{from && ' Highlighted words sound different from your own accent.'}</p>
         <ol className="sentences">
           {pack.sentences.map((s) => (
             <li key={s.id}>
               <Guide tokens={read(s.text, s.overrides)} compare={compare(s.text)} level={level} show={show} />
               <Listen src={clips[s.id]} label={`"${s.text}"`} />
-              <p className="hint">Listen for: {s.focus.map((f) => pack.vowels[f].examples[0]).join(', ')}. {s.note}</p>
+              <p className="hint"><ListenFor tokens={read(s.text, s.overrides)} focus={s.focus} pack={pack} show={show} /> {s.note}</p>
             </li>
           ))}
         </ol>

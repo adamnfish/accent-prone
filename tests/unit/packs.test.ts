@@ -5,6 +5,7 @@ import { buildLexicon } from '../../scripts/build-lexicon.ts'
 import { loadPacks, PACKS_DIR, parseWith } from '../../scripts/load-packs.ts'
 import { packSchema } from '../../src/packs/schema.ts'
 import { SETS } from '../../src/phonetics/sets.ts'
+import { listenFor } from '../../src/phonetics/listenFor.ts'
 import { transcribe } from '../../src/phonetics/transcribe.ts'
 import { parseVowel, precise, shiftsBetween } from '../../src/phonetics/vowels.ts'
 
@@ -23,6 +24,11 @@ describe.each(packs)('$id pack', (pack) => {
     for (const { text, overrides } of [...pack.sentences, { text: pack.anchor.text, overrides: {} }]) {
       const bad = transcribe(text, pack, lexicon, overrides).filter((t) => t.kind === 'word' && t.status !== 'known')
       expect(bad, text).toEqual([])
+    }
+  })
+  it('has words to listen for in every sentence, for every focus vowel', () => {
+    for (const { text, focus, overrides } of pack.sentences) {
+      for (const set of focus) expect(listenFor(transcribe(text, pack, lexicon, overrides), [set], pack), `${set} in "${text}"`).not.toEqual([])
     }
   })
   it('uses each focus vowel in the sentence that claims it', () => {

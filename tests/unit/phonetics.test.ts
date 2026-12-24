@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { buildLexicon } from '../../scripts/build-lexicon.ts'
 import { loadPacks } from '../../scripts/load-packs.ts'
 import type { Pack } from '../../src/packs/schema.ts'
-import { SETS, SET_OF, isVowelCode } from '../../src/phonetics/sets.ts'
+import { SETS, SET_OF, isVowelCode, type LexicalSet } from '../../src/phonetics/sets.ts'
+import { listenFor } from '../../src/phonetics/listenFor.ts'
 import { transcribe, type Word } from '../../src/phonetics/transcribe.ts'
 import { comparable, describeShift, familiarWord, mainChanges, shiftsBetween } from '../../src/phonetics/vowels.ts'
 
@@ -24,6 +25,28 @@ describe('lexicon', () => {
   ])('puts %s in %s', (word, set) => {
     const vowels = [...lexicon.get(word)!].filter(isVowelCode)
     expect(SET_OF[vowels[0]!]).toBe(set)
+  })
+})
+
+describe('listenFor', () => {
+  const said = (text: string, pack: Pack, focus: LexicalSet[], by?: 'respell') => listenFor(transcribe(text, pack, lexicon), focus, pack, by).map((s) => `${s.respell}: ${s.words.join(' ')}`)
+  it('names every word that has each sound, including unstressed ones', () => {
+    expect(said('Some butter would be lovely for my supper.', rp, ['STRUT', 'FOOT', 'lettER'])).toEqual(['u: butter lovely supper', 'uu: would', 'uh: some butter for supper'])
+  })
+  it('joins groups that sound the same in this accent', () => {
+    expect(said('Some butter would be lovely for my supper.', leeds, ['STRUT', 'FOOT'])).toEqual(['uu: butter would lovely supper'])
+  })
+  it('finds the sound in words from a neighbouring group', () => {
+    expect(said("It's a long way.", liverpool, ['LOT'])).toEqual(['o: long'])
+  })
+  it('joins sounds with the same simple spelling when only that is shown', () => {
+    expect(said('Her first word was heard over the radio.', cali, ['NURSE', 'lettER'], 'respell')).toEqual(['er: her first word heard over'])
+  })
+  it('keeps capitals only where they belong', () => {
+    expect(said('Oh no, I know Tony.', rp, ['GOAT', 'PRICE'])).toEqual(['oh: oh no know Tony', 'eye: I'])
+  })
+  it('names a repeated word once', () => {
+    expect(said('Love, my love.', rp, ['STRUT'])).toEqual(['u: love'])
   })
 })
 
