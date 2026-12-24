@@ -179,7 +179,9 @@ for (const path of PAGES) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(overflow).toBeLessThanOrEqual(0)
     await expect(page.getByRole('button', { name: /^Listen to/ })).toHaveCount(0) // no clips yet, so no broken players
-    await page.screenshot({ path: `screenshots/${info.project.name}${path.replace(/[^a-z]+/g, '-')}.png`, fullPage: true })
+    const file = `screenshots/${info.project.name}${path.replace(/[^a-z]+/g, '-')}.png`
+    await page.screenshot({ path: file, fullPage: true })
+    await info.attach('page', { path: file, contentType: 'image/png' })
   })
 }
 
@@ -206,7 +208,9 @@ test('fetches the dictionary early, and shows progress on a slow connection', as
   await page.getByRole('button', { name: 'Show pronunciation' }).click()
   await expect(page.getByRole('status')).toContainText('Loading the dictionary')
   await expect(page.locator('.spinner')).toBeVisible()
-  await page.locator('.script-status').screenshot({ path: `screenshots/loading-${test.info().project.name}.png` })
+  const file = `screenshots/loading-${test.info().project.name}.png`
+  await page.locator('.script-status').screenshot({ path: file })
+  await test.info().attach('loading', { path: file, contentType: 'image/png' })
   release()
   await expect(page.getByText('hɛˈləʊ')).toBeVisible()
   await expect(page.locator('.spinner')).toHaveCount(0)
