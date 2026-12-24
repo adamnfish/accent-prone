@@ -10,6 +10,9 @@ const loadLexicon = () => (request ??= fetch('./lexicon.txt').then((r) => {
   return r.text()
 }).then(parseLexicon).catch((e: unknown) => { request = undefined; throw e }))
 
+/** Starts the download early. If it fails, submitting tries again and reports any problem. */
+const preloadLexicon = () => { loadLexicon().catch(() => {}) }
+
 const MAX = 5000
 
 export function OwnScript({ pack, from, show }: { pack: Pack; from?: Pack; show: Show }) {
@@ -43,12 +46,12 @@ export function OwnScript({ pack, from, show }: { pack: Pack; from?: Pack; show:
     <>
       <form className="script" onSubmit={(e) => { e.preventDefault(); void submit() }}>
         <label htmlFor="script-text">Paste in some lines to see how to say them in this accent</label>
-        <textarea id="script-text" rows={5} maxLength={MAX} value={draft} onChange={(e) => setDraft(e.target.value)} aria-describedby="script-hint" />
+        <textarea id="script-text" rows={5} maxLength={MAX} value={draft} onChange={(e) => setDraft(e.target.value)} onFocus={preloadLexicon} aria-describedby="script-hint" />
         <p id="script-hint" className="hint">Up to {MAX.toLocaleString('en-GB')} characters. Your text stays on this device.</p>
         <button type="submit" disabled={!draft.trim() || state === 'loading'}>Show pronunciation</button>
       </form>
       <div role="status" className="script-status">
-        {state === 'loading' && <p>Loading the dictionary…</p>}
+        {state === 'loading' && <p className="loading"><span className="spinner" aria-hidden="true" />Loading the dictionary…</p>}
         {state === 'failed' && <p>The dictionary didn't load. Check your connection, then try again.</p>}
         {list('unknown').length > 0 && <p>Not in our dictionary: <strong>{list('unknown').map((p) => p.text).join(', ')}</strong>. Try spelling out numbers, or swap in a word that rhymes.</p>}
       </div>

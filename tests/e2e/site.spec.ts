@@ -71,10 +71,15 @@ test('transcribes a pasted script and flags problems @smoke', async ({ page }) =
 
 test('says so when the dictionary fails, and recovers', async ({ page }) => {
   await page.goto('./#/accent/rp')
-  await page.evaluate(() => { const real = window.fetch; let first = true; window.fetch = (...a) => { if (first) { first = false; return Promise.reject(new Error('offline')) } return real(...a) } })
+  await page.evaluate(() => {
+    const real = window.fetch
+    window.fetch = () => Promise.reject(new Error('offline'))
+    window.addEventListener('back-online', () => { window.fetch = real })
+  })
   await page.getByRole('textbox').fill('Hello')
   await page.getByRole('button', { name: 'Show pronunciation' }).click()
   await expect(page.getByText(/The dictionary didn't load/)).toBeVisible()
+  await page.evaluate(() => window.dispatchEvent(new Event('back-online')))
   await page.getByRole('button', { name: 'Show pronunciation' }).click()
   await expect(page.getByText('hɛˈləʊ')).toBeVisible()
 })
@@ -146,4 +151,25 @@ test('ships the notices its contents require @smoke', async ({ page, request }) 
   const href = await page.getByRole('link', { name: 'licences' }).getAttribute('href')
   const notices = await (await request.get(new URL(href!, page.url()).href)).text()
   for (const owner of ['Carnegie Mellon University', 'Jose Llarena', 'Meta Platforms']) expect(notices).toContain(owner)
+})
+
+test('fetches the dictionary early, and shows progress on a slow connection', async ({ page }) => {
+  let requests = 0
+  let release = () => {}
+  const held = new Promise<void>((resolve) => { release = resolve })
+  await page.route('**/lexicon.txt', async (route) => { requests++; await held; await route.continue() })
+  await page.goto('./#/accent/rp')
+  await expect(h1(page)).toBeVisible()
+  expect(requests).toBe(0)
+  await page.getByRole('textbox').focus()
+  await expect.poll(() => requests).toBe(1)
+  await page.getByRole('textbox').fill('Hello')
+  await page.getByRole('button', { name: 'Show pronunciation' }).click()
+  await expect(page.getByRole('status')).toContainText('Loading the dictionary')
+  await expect(page.locator('.spinner')).toBeVisible()
+  await page.locator('.script-status').screenshot({ path: `screenshots/loading-${test.info().project.name}.png` })
+  release()
+  await expect(page.getByText('hɛˈləʊ')).toBeVisible()
+  await expect(page.locator('.spinner')).toHaveCount(0)
+  expect(requests).toBe(1)
 })
