@@ -7,10 +7,11 @@ export function HomePage({ from }: { from?: Pack }) {
   return (
     <>
       <section className="intro">
-        <h1>Learn an accent, one vowel at a time</h1>
+        <h1>Learn an accent for your next role</h1>
         <p className="lead">
-          Most of what makes an accent recognisable is in its vowels. Pick an accent to see where
-          each vowel sits in the mouth, how to shape it, and how to say your own lines.
+          Most of what makes an accent recognisable is in its vowels. See where each one sits in the
+          mouth and how it differs from your own. Then add consonants, melody and rhythm, and
+          practise with your own lines.
         </p>
       </section>
 
