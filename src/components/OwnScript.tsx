@@ -35,6 +35,12 @@ export function OwnScript({ pack, from, show }: { pack: Pack; from?: Pack; show:
 
   useEffect(() => { if (lexicon) setState('idle') }, [lexicon])
 
+  const edit = (value: string) => {
+    // Only the first input starts the download, so a failure isn't retried on every keystroke.
+    if (!draft && value) preloadLexicon()
+    setDraft(value)
+  }
+
   const submit = async () => {
     setText(draft)
     if (lexicon) return
@@ -46,7 +52,7 @@ export function OwnScript({ pack, from, show }: { pack: Pack; from?: Pack; show:
     <>
       <form className="script" onSubmit={(e) => { e.preventDefault(); void submit() }}>
         <label htmlFor="script-text">Paste in some lines to see how to say them in this accent</label>
-        <textarea id="script-text" rows={5} maxLength={MAX} value={draft} onChange={(e) => setDraft(e.target.value)} onFocus={preloadLexicon} aria-describedby="script-hint" />
+        <textarea id="script-text" rows={5} maxLength={MAX} value={draft} onChange={(e) => edit(e.target.value)} aria-describedby="script-hint" />
         <p id="script-hint" className="hint">Up to {MAX.toLocaleString('en-GB')} characters. Your text stays on this device.</p>
         <button type="submit" disabled={!draft.trim() || state === 'loading'}>Show pronunciation</button>
       </form>
