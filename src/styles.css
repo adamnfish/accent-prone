@@ -54,7 +54,8 @@ main > section, article > section { padding-block: 2.5rem; border-top: 1px solid
 
 .field { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; margin: 1.25rem 0 0; }
 select, textarea { background: #fff; border: 1px solid #8b8069; padding: .5rem .6rem; max-width: 100%; }
-.contents { padding-block: 1rem; }
+.contents { margin-inline: calc(-1 * max(1.25rem, calc((100vw - 60rem) / 2))); padding: 1rem max(1.25rem, calc((100vw - 60rem) / 2)); border-bottom: 1px solid var(--line); }
+.contents + section { border-top: 0; }
 .contents ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; padding: 0; margin: 0; }
 .contents button { background: none; border: 0; padding: .35rem 0; color: var(--link); text-decoration: underline; }
 
