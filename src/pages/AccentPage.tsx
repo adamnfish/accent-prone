@@ -60,7 +60,8 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
   const read = (text: string, overrides = {}) => transcribe(text, pack, sentenceLexicon, overrides)
   const compare = (text: string) => from && transcribe(text, from, sentenceLexicon)
   const level = from && comparable(from, pack)
-  const key = [...new Map(SETS.map((s) => [pack.vowels[s].respell, s]))]
+  // Several groups can share a spelling. The first is the clearest example: "thought" for "aww", not "force".
+  const key = SETS.filter((s, i) => SETS.findIndex((x) => pack.vowels[x].respell === pack.vowels[s].respell) === i)
 
   return (
     <article>
@@ -170,7 +171,7 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
         <details className="key">
           <summary>How to read the simple guide</summary>
           <p>Capitals mark the stressed part of a longer word. "dh" is the soft TH in "this", and "th" is the one in "think". "zh" is the middle of "measure". A ’ is a catch in the throat.{pack.rules.softStops && ' "kh" is a raspy K, as in Scottish "loch", and "tss" is a soft, hissing T.'} Vowels are always spelt the same way:</p>
-          <ul className="respell-key">{key.map(([r, s]) => <li key={r}><strong>{r}</strong> as in {pack.vowels[s].examples[0]}</li>)}</ul>
+          <ul className="respell-key">{key.map((s) => <li key={s}><strong>{pack.vowels[s].respell}</strong> as in {pack.vowels[s].examples[0]}</li>)}</ul>
           <p>These words are as {pack.name} speakers say them, which may not match how you do.</p>
         </details>
         {from && <p>Highlighted words sound different from your own accent.</p>}

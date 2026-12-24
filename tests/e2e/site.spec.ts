@@ -87,6 +87,13 @@ test('guide can show one notation at a time', async ({ page }) => {
   await expect(page.locator('.sentences .simple')).toHaveCount(0)
 })
 
+test('simple guide key uses the clearest example word', async ({ page }) => {
+  await page.goto('./#/accent/rp')
+  await page.locator('.key summary').click()
+  await expect(page.locator('.respell-key')).toContainText('aww as in thought')
+  await expect(page.locator('.respell-key')).toContainText('ooer as in cure')
+})
+
 test('works with a keyboard alone', async ({ page, isMobile }) => {
   test.skip(isMobile, 'keyboard journey is for desktop')
   await page.goto('./')

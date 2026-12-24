@@ -64,6 +64,7 @@ describe('transcribe', () => {
     const bad = [...lexicon].filter(([word, code]) => word !== 'the' && code.includes("'2"))
     expect(bad.map(([w]) => w)).toEqual([])
   })
+  it('keeps "cure" apart from "sure" in RP', () => expect(ipa('cure sure poor', rp)).toBe('kjʊə ʃɔː pɔː'))
   it('ignores British stress marks we do not trust', () => {
     for (const word of ['contact', 'linguist']) expect(ipa(word, rp)).toMatch(/^ˈ/)
     for (const word of ['lapel', 'surmise', 'syntactic']) expect(ipa(word, rp)).not.toMatch(/^ˈ/)

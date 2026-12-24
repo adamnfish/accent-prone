@@ -40,7 +40,7 @@ vowels:
   START: { ipa: ɑː, respell: ahh, shape: "Low and back, jaw dropped. Long, with no R.", examples: [start, car, heart] }
   NORTH: { ipa: ɔː, respell: aww, shape: "Back of the tongue at middle height, lips rounded. Long, with no R.", examples: [north, short, warm] }
   FORCE: { ipa: ɔː, respell: aww, shape: "The same as \"north\": rounded, long and with no R.", examples: [force, four, door] }
-  CURE: { ipa: ɔː, respell: aww, shape: "Most modern speakers use the same vowel as \"force\".", examples: [cure, tour, sure], tip: "For an older character, glide from the vowel of \"foot\" to \"uh\"." }
+  CURE: { ipa: ʊə, respell: ooer, shape: "Start with the vowel of \"foot\", then relax to the middle. No R.", examples: [cure, pure, tour], tip: "\"Sure\" and \"poor\" usually take the vowel of \"force\" instead. Many modern speakers do the same with \"tour\", and some with \"cure\"." }
   happY: { ipa: i, respell: ee, shape: "A short, light \"ee\" with the lips slightly spread.", examples: [happy, city, coffee] }
   lettER: { ipa: ə, respell: uh, shape: "Everything relaxed, tongue in the middle. Very short, with no R.", examples: [letter, sugar, doctor] }
   commA: { ipa: ə, respell: uh, shape: "The most relaxed vowel in English. Barely open the mouth.", examples: [comma, about, sofa] }
