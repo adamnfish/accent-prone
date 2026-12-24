@@ -60,6 +60,6 @@ Add MP3 files to the pack's `audio/` folder. Play buttons appear for whichever c
 
 Leave `status: draft` until a native speaker has checked the pack, then change it to `reviewed`.
 
-## Still to add
+## Which accent next?
 
-London, East London, Manchester, Birmingham, New York, Seattle, Washington DC (which variety is undecided) and Melbourne.
+See [next-steps.md](next-steps.md#which-accents-next).

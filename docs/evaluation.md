@@ -14,7 +14,7 @@
 
 - **Whether the accents are right.** Packs were drafted from published descriptions, mostly Wikipedia. The mouth-position cues are the least certain part, because coaches describe the same accent in different ways. A native speaker or dialect coach should review each pack.
 - **Whether the exercises help.** That needs an actor to try them.
-- **Real devices and screen readers.** Tests run in desktop Chromium, including at phone size.
+- **Screen readers.** The automated accessibility checks don't replace trying one.
 
 ## Known limits
 
