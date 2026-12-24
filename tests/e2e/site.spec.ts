@@ -140,3 +140,10 @@ for (const path of PAGES) {
     await page.screenshot({ path: `screenshots/${info.project.name}${path.replace(/[^a-z]+/g, '-')}.png`, fullPage: true })
   })
 }
+
+test('ships the notices its contents require @smoke', async ({ page, request }) => {
+  await page.goto('./')
+  const href = await page.getByRole('link', { name: 'licences' }).getAttribute('href')
+  const notices = await (await request.get(new URL(href!, page.url()).href)).text()
+  for (const owner of ['Carnegie Mellon University', 'Jose Llarena', 'Meta Platforms']) expect(notices).toContain(owner)
+})

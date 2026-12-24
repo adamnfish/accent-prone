@@ -21,3 +21,9 @@ Set `BASE_URL` to run them against a deployed site.
 - `scripts/build-lexicon.ts` combines American and British dictionaries to work out each word's vowel group.
 - `src/phonetics/transcribe.ts` turns text into a pronunciation using that lexicon and a pack.
 - `src/phonetics/vowels.ts` places vowels on the chart and calculates the shift between two packs.
+
+## Licence
+
+The code, documentation and written accent packs are under the [MIT licence](LICENSE).
+
+The dictionaries in `data/` keep their own licences: [CMUdict](data/cmudict.LICENSE) and [Britfone](data/britfone.LICENSE.txt). Any audio is covered only by a licence stated alongside it. The notices for everything included in the published site are in [`public/licences.txt`](public/licences.txt).
