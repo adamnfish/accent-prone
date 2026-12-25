@@ -72,7 +72,7 @@ function VowelRow({ set, entry, from, shift, show }: { set: LexicalSet; entry: A
             {shift && <><dt>From your accent</dt><dd>{sentence(shift.moves)}</dd></>}
             {familiar && <><dt>You already say it</dt><dd>It's the vowel in your word "{familiar}".</dd></>}
             <dt>Practise with</dt><dd>{v.examples.join(', ')}</dd>
-            {v.variants.map((x) => <div key={x.before}><dt>Watch out</dt><dd>{x.note}</dd></div>)}
+            {v.variants.map((x) => <div key={x.note}><dt>Watch out</dt><dd>{x.note}</dd></div>)}
             {v.tip && <><dt>Tip</dt><dd>{v.tip}</dd></>}
           </dl>
         </div>
@@ -110,6 +110,7 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
       <header className="intro">
         <p className="place">{pack.place}</p>
         <h1>{pack.name}</h1>
+        {pack.draftLabel && <p><span className="draft">Draft</span></p>}
         <p className="lead">{pack.tagline}</p>
         {pack.status === 'draft' && <p>This guide is drawn from published descriptions of the accent. If a native speaker sounds different, trust them.</p>}
         <FromPicker from={from} exclude={pack.id} link={(id) => accentLink(pack.id, id)} />

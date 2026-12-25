@@ -1,0 +1,118 @@
+id: valleys
+name: Welsh (South Wales Valleys)
+region: UK
+place: The Rhondda and neighbouring valleys, north of Cardiff
+status: draft
+draftLabel: true
+tagline: Steady vowels, a rounded "nurse", and a lift after the stressed syllable
+summary:
+  - This is a moderate accent from the former mining valleys of South Wales. Cardiff, a few miles south, sounds quite different, and so does North Wales.
+  - The tune matters as much as the vowels. The voice tends to rise just after the stressed syllable, which gives the accent its lilt.
+anchor:
+  text: Come home, love, the nurse is at the door.
+  why: It has the "uh" of "come" and "love", the steady vowel shared by "home" and "door", and the rounded lips of "nurse".
+posture:
+  placement: Keep the sound forward and bright, just behind the teeth.
+  jaw: Loose and springy. It closes quickly after short vowels.
+  lips: Active. They round firmly for "goat" and "nurse".
+  tongue: Forward and precise, with the tip ready to tap an R.
+signature: [GOAT, FACE, NURSE, STRUT, PRICE]
+vowels:
+  KIT: { ipa: ɪ, respell: i, shape: "Tongue high and forward but loose. Short.", examples: [kit, ship, listen] }
+  DRESS: { ipa: ɛ, respell: e, shape: "Tongue forward, jaw half open. Short.", examples: [dress, bed, many] }
+  TRAP: { ipa: a, narrow: ä, respell: a, shape: "Tongue low, jaw open, mouth wide. Short.", examples: [trap, hand, cat], tip: "\"Man\", \"bad\", \"bag\" and \"back\" are often stretched, so they come close to the vowel of \"palm\"." }
+  LOT: { ipa: ɒ, respell: o, shape: "Low and back, jaw open, lips lightly rounded. Short.", examples: [lot, stop, salt], tip: "\"Salt\", \"false\" and \"also\" have this short vowel too." }
+  STRUT: { ipa: ə, narrow: ɜ, respell: uh, shape: "Tongue in the middle of the mouth, jaw only half open, lips relaxed. Short.", examples: [strut, cup, love], tip: "It's the \"uh\" of \"comma\", but stressed. Both syllables of \"butter\" have much the same vowel." }
+  FOOT: { ipa: ʊ, respell: uu, shape: "Tongue high and slightly back, lips softly rounded. Short.", examples: [foot, put, tooth], tip: "\"Tooth\" rhymes with the start of \"foot\", not with \"goose\"." }
+  BATH: { ipa: a, narrow: ä, respell: a, shape: "The same short, open vowel as \"trap\".", examples: [bath, dance, past], tip: "It's reliably short in words like \"dance\" and \"past\". \"Bath\" and \"path\" go either way, while \"laugh\", \"staff\" and \"last\" are usually long." }
+  CLOTH: { ipa: ɒ, respell: o, shape: "The same as \"lot\". Short and lightly rounded.", examples: [cloth, off, coffee] }
+  NURSE: { ipa: øː, narrow: ø̈ː, respell: euh, shape: "Start from \"uh\", bring the tongue a little forward, then push the lips into a loose circle. Hold it, with no R.", examples: [nurse, bird, work], tip: "Many speakers use a plain, unrounded vowel, as in RP, so a light touch is fine." }
+  FLEECE: { ipa: iː, respell: ee, shape: "Tongue high and forward, lips spread. Long.", examples: [fleece, see, people] }
+  FACE:
+    ipa: eː
+    respell: ayy
+    shape: Put the tongue forward at middle height and hold it still. No glide up at the end.
+    examples: [face, late, great]
+    variants:
+      - { spelt: [ai, ay, ei, ey], except: [waist, waists, archaic, mosaic, mosaics, prosaic], ipa: eɪ, respell: ay, note: "When the spelling has an I or Y, as in \"rain\", \"day\" and \"eight\", most speakers do glide. So \"tail\" glides and \"stale\" doesn't." }
+  PALM: { ipa: aː, narrow: äː, respell: ahh, shape: "The open vowel of \"trap\", held long.", examples: [palm, father, half], tip: "Some speakers make this further back, closer to RP." }
+  THOUGHT: { ipa: ɔː, respell: aww, shape: "Tongue back, jaw a little open, lips rounded. Long.", examples: [thought, law, water] }
+  GOAT:
+    ipa: oː
+    respell: ohh
+    shape: Round the lips, set the tongue back at middle height, and hold it still.
+    examples: [goat, home, road]
+    variants:
+      - { spelt: [ou, ow], except: [microwave, microwaves, microwaved, microwavable], ipa: oʊ, respell: ohoo, note: "When the spelling has a U or W, as in \"soul\" and \"know\", most speakers do glide. So \"tows\" glides and \"toes\" doesn't." }
+  GOOSE: { ipa: uː, respell: oo, shape: "Tongue high and well back, lips rounded. Long.", examples: [goose, food, blue], tip: "Words spelt with \"ew\" start from the vowel of \"kit\" and glide back, so \"blew\" and \"blue\" sound different." }
+  PRICE: { ipa: əɪ, respell: uhee, shape: "Start with \"uh\" in the middle of the mouth, then glide up and forward.", examples: [price, my, high], tip: "Keep the start small. The jaw opens much less than in RP." }
+  CHOICE: { ipa: ɒɪ, respell: oy, shape: "Start low and back, with the vowel of \"lot\", then glide forward.", examples: [choice, boy, noise] }
+  MOUTH: { ipa: əʊ, respell: uhoo, shape: "Start with \"uh\" in the middle of the mouth, then glide up and back as the lips round.", examples: [mouth, now, house], tip: "It's close to the way RP says \"goat\"." }
+  NEAR: { ipa: iːə, respell: eeyuh, shape: "Say \"ee\", then \"uh\", as two clear beats. No R.", examples: [near, beer, clear], tip: "\"Here\", \"hear\" and \"ear\" often all sound like \"year\", with the vowel of \"nurse\"." }
+  SQUARE: { ipa: ɛː, respell: ehh, shape: "The vowel of \"dress\", held long and steady. No R.", examples: [square, hair, where] }
+  START: { ipa: aː, narrow: äː, respell: ahh, shape: "The open vowel of \"trap\", held long, with no R.", examples: [start, car, heart] }
+  NORTH: { ipa: ɔː, respell: aww, shape: "Tongue back, jaw a little open, lips rounded. Long, with no R.", examples: [north, short, warm] }
+  FORCE: { ipa: oː, respell: ohh, shape: "The same steady, rounded vowel as \"goat\", with no R.", examples: [force, four, door], tip: "\"Four\" and \"for\" sound different here, and \"court\" can sound just like \"coat\". Some younger speakers use the vowel of \"north\" instead." }
+  CURE: { ipa: uːə, respell: oowuh, shape: "Say \"oo\", then \"uh\", as two clear beats. No R.", examples: [cure, tour, pure] }
+  happY: { ipa: i, respell: ee, shape: "A clear, tense \"ee\".", examples: [happy, city, coffee] }
+  lettER: { ipa: ə, respell: uh, shape: "Relaxed, tongue in the middle, with no R. Give it its full value.", examples: [letter, sugar, doctor], tip: "Don't swallow the ending. It can be as long and strong as the stressed syllable." }
+  commA: { ipa: ə, respell: uh, shape: "Relaxed, tongue in the middle. A little fuller than RP at the end of a word.", examples: [comma, about, sofa] }
+rules: { gDropping: true }
+exceptions:
+  half: PALM
+  calf: PALM
+  can't: PALM
+  shan't: PALM
+  rather: PALM
+  laugh: PALM
+  laughs: PALM
+  laughed: PALM
+  laughing: PALM
+  laughter: PALM
+  staff: PALM
+  last: PALM
+  tooth: FOOT
+  soot: FOOT
+  salt: LOT
+  false: LOT
+  also: LOT
+  fault: LOT
+  for: NORTH
+  important: FORCE
+  scoring: FORCE
+  afford: FORCE
+  supporter: FORCE
+  forced: FORCE
+  forces: FORCE
+  tories: FORCE
+  historian: FORCE
+  memorial: FORCE
+consonants:
+  - { name: Long middle consonants, detail: "After a short stressed vowel, get to the next consonant early and hold it for a moment. Our guides don't show this.", examples: [chapel, butter, second] }
+  - { name: Tapped R, detail: "Between vowels, and after a consonant, R is often one quick tap of the tongue. A smoother R is common too, so tap some and not others.", examples: [very, tree, sorry] }
+  - { name: "Strong P, T and K", detail: "Release them with a clear puff of air, even in the middle or at the end of a word.", examples: [typical, happen, stop] }
+  - { name: Clear L, detail: "After a vowel made at the front of the mouth, keep L light, with the tongue tip forward. It can be darker after a back vowel.", examples: [wheel, stale, hill] }
+  - { name: "\"In\" for \"ing\"", detail: "The ending is usually \"in\" in casual speech.", examples: [working, laughing] }
+  - { name: Dropped H, detail: "Very common in conversation, much less so in careful speech. Our guides keep the H, so drop it to suit the character.", examples: [house, happy] }
+melody:
+  - Drop the pitch slightly onto the stressed syllable, then let it rise straight afterwards. In "working", the lift comes on "-in".
+  - Give the syllable after the stress real weight. It can be as long and loud as the stressed one.
+  - Statements often end on a rise, as if inviting a reply. Mix in some falls, because a lift on every phrase soon becomes parody.
+sentences:
+  - { id: home, text: "I hope Joan drove home on the old road.", focus: [GOAT], note: "Hold every \"oh\" completely still." }
+  - id: gate
+    text: The train was late, so wait by the gate.
+    focus: [FACE, PRICE]
+    note: "\"Late\" and \"gate\" stay still. \"Train\" and \"wait\" are spelt with an I, so they glide."
+  - { id: butter, text: "My mother loves a bit of butter on her supper.", focus: [STRUT, lettER], note: "Let the voice lift on the second half of \"mother\", \"butter\" and \"supper\"." }
+  - { id: work, text: "The nurse was first to work on Thursday.", focus: [NURSE] }
+  - { id: house, text: "Five miles down the mountain to our house.", focus: [PRICE, MOUTH], note: "Start both glides from the same small \"uh\"." }
+  - { id: door, text: "There were four more at the door before the storm.", focus: [FORCE, NORTH], note: "\"Storm\" has a more open vowel than \"four\", \"more\", \"door\" and \"before\"." }
+  - { id: dance, text: "We had a chance to dance in the chapel hall.", focus: [BATH, TRAP] }
+listening:
+  - { title: "IDEA: a young speaker raised in Rhondda Cynon Taff", url: "https://www.dialectsarchive.com/wales-5" }
+  - { title: "IDEA: a young speaker from Treharris, near Merthyr Tydfil", url: "https://www.dialectsarchive.com/wales-4" }
+sources:
+  - { title: "Walters (2006), The Phonology of Rhondda Valleys English", url: "https://pure.southwales.ac.uk/en/publications/the-phonology-of-rhondda-valleys-english/" }
+  - { title: "Wikipedia: Port Talbot English", url: "https://en.wikipedia.org/wiki/Port_Talbot_English" }
+  - { title: "Wikipedia: Abercraf English", url: "https://en.wikipedia.org/wiki/Abercraf_English" }

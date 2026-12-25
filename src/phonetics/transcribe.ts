@@ -23,7 +23,7 @@ export function parseLexicon(source: string): Map<string, string> {
   return new Map(source.split('\n').map((l) => l.split('\t') as [string, string]))
 }
 
-interface Phone { vowel?: LexicalSet; raw: string; ipa: string; respell: string; stress: string; word: number }
+interface Phone { vowel?: LexicalSet; raw: string; ipa: string; respell: string; stress: string; word: number; text?: string; spelling?: string[] }
 
 const RESPELL: Record<string, string> = {
   θ: 'th', ð: 'dh', ʃ: 'sh', ʒ: 'zh', ʧ: 'ch', ʤ: 'j', ŋ: 'ng', j: 'y', ɾ: 'd', ʔ: '’', x: 'kh', 'θ̠': 'tss', r: 'r',
@@ -67,6 +67,21 @@ function toPhones(code: string, word: number, { rules }: Accent): Phone[] {
   return out
 }
 
+/**
+ * Notes which letters could spell each vowel. When silent letters or merged vowels make the
+ * counts differ, a vowel gets every group of letters it could line up with.
+ */
+function addSpelling(phones: Phone[], text: string): Phone[] {
+  const letters = text.replace(/(?<=[aeiouwy])ing(?=s?$)/, '|ing').match(/[aeiou]+[wy]*|y/g) ?? []
+  const spare = letters.length - phones.filter((p) => p.vowel).length
+  let k = -1
+  return phones.map((p) => {
+    if (!p.vowel) return p
+    k++
+    return { ...p, text, spelling: letters.slice(Math.max(0, k + Math.min(0, spare)), k + Math.max(0, spare) + 1) }
+  })
+}
+
 function applyRules(input: Phone[], { vowels, rules }: Accent): Phone[] {
   // American vowels before R + vowel: hurry → NURSE, orange → NORTH, marry/very → SQUARE.
   if (rules.americanWords) {
@@ -85,8 +100,9 @@ function applyRules(input: Phone[], { vowels, rules }: Accent): Phone[] {
     const sameWord = next?.word === p.word
     if (p.vowel) {
       const v = vowels[p.vowel]
-      const variant = v.variants.find(({ before }) => sameWord && next !== undefined && (
-        before === 'nasal' ? next.raw === 'm' || next.raw === 'n' : before === 'voiceless' ? VOICELESS.has(next.raw) : next.raw === before))
+      const variant = v.variants.find(({ before, spelt, except }) => !except.includes(p.text ?? '') && (spelt
+        ? spelt.some((s) => p.spelling?.some((letters) => letters.includes(s)))
+        : sameWord && next !== undefined && (before === 'nasal' ? next.raw === 'm' || next.raw === 'n' : before === 'voiceless' ? VOICELESS.has(next.raw) : next.raw === before)))
       out.push({ ...p, ipa: variant?.ipa ?? v.ipa, respell: variant?.respell ?? v.respell })
       return
     }
@@ -174,7 +190,7 @@ export function transcribe(text: string, accent: Accent, lexicon: Lexicon, overr
         : (isVowelCode(following[0]) && WEAK_BEFORE_VOWEL[word]) || WEAK_FORMS[word]
       const moved = accent.exceptions[word]
       const code = (weak ?? codes[i]!).replace('?', '')
-      return toPhones(moved && !weak ? code.replace(/'[A-Z012]/, `'${CODE[moved]}`) : code, i, accent)
+      return addSpelling(toPhones(moved && !weak ? code.replace(/'[A-Z012]/, `'${CODE[moved]}`) : code, i, accent), word)
     })
     const done = applyRules(phones, accent)
     for (const i of phrase) {

@@ -13,6 +13,7 @@ const rp = byId.rp!
 const leeds = byId.leeds!
 const liverpool = byId.liverpool!
 const cali = byId.california!
+const valleys = byId.valleys!
 const words = (text: string, pack: Pack) => transcribe(text, pack, lexicon).filter((t): t is Word => t.kind === 'word')
 const ipa = (text: string, pack: Pack) => words(text, pack).map((w) => w.ipa).join(' ')
 const withRules = (rules: Partial<Pack['rules']>): Pack => ({ ...rp, rules: { ...rp.rules, ...rules } })
@@ -60,6 +61,9 @@ describe('transcribe', () => {
     [leeds, 'Half past.', 'haːf past'],
     [liverpool, 'Her hair is back at work.', 'heː heːɹ ɪz bax ət weːx'],
     [liverpool, 'A cool long night, walking in water.', 'ə kuːl lɒŋɡ naɪθ̠ ˈwɔːxɪn ɪn ˈwɔːθ̠ə'],
+    [valleys, 'Come home, love.', 'kəm hoːm ləv'],
+    [valleys, 'My nurse is working at the house.', 'məɪ nøːs ɪz ˈwøːkɪn ət ðə həʊs'],
+    [valleys, 'A last dance near the door.', 'ə laːst dans niːə ðə doː'],
     [cali, 'New water in the car.', 'nu ˈwɑɾɚ ɪn ðə kɑɹ'],
     [cali, 'My hand and bad back.', 'maɪ hɛənd ənd bæd bæk'],
     [cali, 'A very happy hurry.', 'ə ˈvɛɹi ˈhæpi ˈhɝi'],
@@ -139,6 +143,14 @@ describe('shifts', () => {
     expect(ipa('fur', liverpool)).toBe(ipa('fair', liverpool))
     expect(ipa('fur', leeds)).not.toBe(ipa('fair', leeds))
   })
+  it('keeps "four" apart from "for" in the Valleys, but not in Liverpool', () => {
+    expect(ipa('four', valleys)).not.toBe(ipa('for', valleys))
+    expect(ipa('four', liverpool)).toBe(ipa('for', liverpool))
+  })
+  it.each([
+    ['stale tail', 'steːl teɪl'], ['late day', 'leːt deɪ'], ['toes tows', 'toːz toʊz'], ['no know', 'noː noʊ'],
+    ['waist', 'weːst'], ['gateway', 'ˈɡeːˌtweɪ'], ['going', 'ˈɡoːɪn'], ['homework', 'ˈhoːmˌwøːk'], ['outgoing', 'ˈəʊtˌɡoːɪn'],
+  ])('follows the spelling in the Valleys: %s', (text, expected) => expect(ipa(text, valleys)).toBe(expected))
   it('writes a vowel the same way in any two accents that share it', () => {
     for (const a of Object.values(byId)) for (const b of Object.values(byId)) {
       const level = comparable(a, b)

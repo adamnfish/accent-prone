@@ -45,6 +45,14 @@
 - K and T after a silent R ("work", "shirt") were treated as if they didn't follow a vowel. This also affected the final T in Leeds.
 - Least certain: the "cure" vowel, the mouth-position cues, and how often T softens. The guides soften it everywhere the rule allows, but real speakers vary.
 
+## South Wales Valleys
+
+- Most vowels and the melody come from Walters (2006), a study of 60 Rhondda speakers. The recordings are decades old, so check the pack against younger speakers.
+- About 90% of those speakers glide in "rain" and "know" but not in "late" and "home", following the spelling. The guides do the same by matching letters to vowels, which can go wrong in words with unusual spellings.
+- The lexicon had "for" in FORCE and words like "important" in NORTH. The pack corrects the ones we found, but others are likely.
+- H is dropped in most conversation, but the guides keep it.
+- Least certain: the mouth-position cues, which don't come from the study, and how strongly to round "nurse".
+
 ## Stress
 
 - About 200 words now have separate British and American stress ("ballet", "cafe", "resource"). Words both countries say both ways, such as "import", are not split.
