@@ -28,7 +28,7 @@ export function HomePage({ from }: { from?: Pack }) {
                   <li key={pack.id}>
                     <a href={accentLink(pack.id, from?.id)}>
                       <strong>{pack.name}</strong>
-                      <span>{pack.tagline}</span>
+                      <span>{pack.draftLabel && <><span className="draft">Draft</span>{' '}</>}{pack.tagline}</span>
                     </a>
                   </li>
                 ))}

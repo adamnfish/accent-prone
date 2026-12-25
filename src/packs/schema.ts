@@ -15,11 +15,13 @@ export const vowelSchema = z.strictObject({
   examples: z.array(text).min(3),
   tip: text.optional(),
   variants: z.array(z.strictObject({
-    before: z.enum(['nasal', 'l', 'g', 'voiceless']),
+    before: z.enum(['nasal', 'l', 'g', 'voiceless']).optional(),
+    spelt: z.array(text.regex(/^[a-z]+$/)).min(1).optional().describe('Used when the vowel is written with any of these letters'),
+    except: z.array(text.regex(/^[a-z']+$/)).default([]).describe('Words that keep the usual vowel'),
     ipa: text,
     respell: text.regex(/^[a-z]+$/),
     note: text,
-  })).default([]),
+  }).refine((v) => (v.before === undefined) !== (v.spelt === undefined), 'give either "before" or "spelt"')).default([]),
 })
 
 export const rulesSchema = z.strictObject({
@@ -47,6 +49,8 @@ export const packSchema = z.strictObject({
   /** Lower numbers are listed first. Packs with the same number are listed by name. */
   order: z.number().int().default(100),
   status: z.enum(['draft', 'reviewed']),
+  /** Shows "Draft" beside the accent's name. */
+  draftLabel: z.boolean().default(false),
   tagline: text,
   summary: z.array(text).min(1),
   anchor: z.strictObject({ text, why: text }),

@@ -13,7 +13,7 @@ const test = base.extend<{ noErrors: void }>({
   }, { auto: true }],
 })
 
-const PAGES = ['#/', '#/accent/rp', '#/accent/leeds', '#/accent/california', '#/accent/leeds?from=rp', '#/accent/liverpool', '#/accent/liverpool?from=rp', '#/accent/california?from=leeds', '#/accent/rp?from=california', '#/nope']
+const PAGES = ['#/', '#/accent/rp', '#/accent/leeds', '#/accent/california', '#/accent/leeds?from=rp', '#/accent/liverpool', '#/accent/liverpool?from=rp', '#/accent/valleys', '#/accent/valleys?from=rp', '#/accent/california?from=leeds', '#/accent/rp?from=california', '#/nope']
 const h1 = (page: Page) => page.getByRole('heading', { level: 1 })
 
 test('choose an accent, then set a starting accent @smoke', async ({ page }) => {
@@ -43,7 +43,7 @@ test('starting accent chosen on the home page carries through', async ({ page })
 
 test('RP is listed first', async ({ page }) => {
   await page.goto('./')
-  await expect(page.locator('.accent-list strong')).toHaveText(['RP', 'Liverpool', 'Yorkshire (Leeds)', 'California'])
+  await expect(page.locator('.accent-list strong')).toHaveText(['RP', 'Liverpool', 'Welsh (South Wales Valleys)', 'Yorkshire (Leeds)', 'California'])
   await expect(page.getByLabel(/My own accent/).locator('option').nth(1)).toHaveText('RP')
 })
 
@@ -51,8 +51,18 @@ test('pages describe what is here, not what is planned', async ({ page }) => {
   for (const path of ['#/', '#/accent/leeds']) {
     await page.goto(`./${path}`)
     await expect(h1(page)).toBeVisible()
-    await expect(page.locator('body')).not.toContainText(/coming soon|don't have audio|not yet|draft/i)
+    await expect(page.locator('body')).not.toContainText(/coming soon|don't have audio|not yet/i)
   }
+})
+
+test('only accents that ask for it are labelled as drafts', async ({ page }) => {
+  await page.goto('./')
+  await expect(page.locator('.accent-list li', { hasText: 'Draft' }).locator('strong')).toHaveText(['Welsh (South Wales Valleys)'])
+  await page.goto('./#/accent/valleys')
+  await expect(page.locator('header .draft')).toHaveText('Draft')
+  await page.goto('./#/accent/leeds')
+  await expect(h1(page)).toHaveText('Yorkshire (Leeds)')
+  await expect(page.locator('body')).not.toContainText(/draft/i)
 })
 
 test('vowel details open and explain the shift', async ({ page }) => {

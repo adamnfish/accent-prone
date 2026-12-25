@@ -41,6 +41,7 @@ main > section, article > section { padding-block: 2.5rem; border-top: 1px solid
 .back { background: var(--yellow-pale); max-width: none; margin: 0 calc(-1 * max(1.25rem, calc((100vw - 60rem) / 2))); padding: .4rem max(1.25rem, calc((100vw - 60rem) / 2)); font-size: .95rem; border-bottom: 1px solid #e6d59a; }
 .back + .intro { padding-top: 1.75rem; }
 .place { margin-bottom: .25rem; color: var(--ink-soft); }
+.draft { display: inline-block; border: 1px solid #8b8069; background: #fff; color: var(--ink); padding: 0 .4rem; font-size: .85rem; font-weight: 700; }
 .hint { color: var(--ink-soft); font-size: .95rem; }
 .site-footer { border-top: 1px solid var(--line); padding-block: 1.5rem; font-size: .9rem; color: var(--ink-soft); }
 
