@@ -60,6 +60,12 @@
 - "Feel" and "fill", or "fool" and "full", can sound alike. The page says so, but the guides keep them apart.
 - Least certain: how strongly to glide "fleece" and "goose", and whether "mouth" should be completely flat.
 
+## Australian
+
+- "Dance" and "chance" have the short vowel and "bath" and "can't" the long one. This varies by region and by word, most of all in Adelaide.
+- "Bad", "man" and "bag" are stretched, but the guides don't show it because our dictionary can't separate them from words like "family".
+- Least certain: how far to lower the final "uh" in "letter", and how often to tap T.
+
 ## Stress
 
 - About 200 words now have separate British and American stress ("ballet", "cafe", "resource"). Words both countries say both ways, such as "import", are not split.
