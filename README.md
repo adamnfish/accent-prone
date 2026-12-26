@@ -9,8 +9,8 @@ npm test         # unit tests, including checks on every accent pack
 npm run check    # build, unit tests and browser tests
 ```
 
-Browser tests use Playwright's Chromium (`npx playwright install chromium`), or set `CHROMIUM_PATH` to use your own.
-Set `BASE_URL` to run them against a deployed site.
+`npm run test:e2e` runs the browser tests alone. Both commands first download the version of Chromium that Playwright needs, if it's missing.
+To use your own browser, run `CHROMIUM_PATH=/path/to/chromium npx playwright test`. Set `BASE_URL` to test a deployed site.
 
 Pull requests, including Dependabot's, run the same checks on GitHub. Each run's summary page has a `playwright-report` to download, with screenshots of every page and a trace for any failure. Unzip it and run `npx playwright show-report <folder>`.
 
