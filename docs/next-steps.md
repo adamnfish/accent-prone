@@ -1,22 +1,39 @@
 # Next steps
 
-Where things stood at the end of the first draft (December 2026), for picking up after a trial with a student.
+For whoever picks this up next. [evaluation.md](evaluation.md) says what has been checked and where each accent is weakest.
 
-## What to find out from the trial
+## Get the accents reviewed
+
+This matters most. No accent has been checked by a native speaker or dialect coach.
+
+- Ask each reviewer to read the practice sentences aloud, then go through that accent's section in [evaluation.md](evaluation.md).
+- Ask about the melody and mouth-position tips in particular. They have the least evidence behind them.
+- Once an accent is right, set `status: reviewed` in its pack and remove `draftLabel`.
+
+## Try it with a student
 
 Give the student a short script and an accent they don't know, and watch without helping.
 
-- Can they read the simple spellings without opening the guide?
+- Can they read the simple spellings without opening the guide? Some are unusual, such as "uhee" and "aoo".
 - Does the vowel chart help, or do they scroll past it?
 - Do the mouth-position cues help or get in the way?
 - Where do they get stuck because they can't hear the sound?
 - Which accent do they need next?
 
+## Improve the guides
+
+- **Fix British words that follow American vowels.** "Area" and "various" get the short vowel of "dress" in British accents, because only the American dictionary has them. Look for others with a vowel before R.
+- **Fix "houses".** It has an S in the middle instead of a Z, because the consonants come from the American dictionary.
+- **Let students choose how casual to be.** East London drops its H in the guides, while Liverpool, Birmingham, Manchester, Bristol and the Valleys keep it and mention dropping it in the notes. One setting for H, "in" for "ing" and swallowed Ts would treat them all alike.
+- **Add rules for sounds that only the notes describe:** "Tuesday" as "Choosday", the breathy "wh" in "which", the end of "loch", Newcastle's tight P, T and K, and the Bristol L.
+- **Handle endings such as "tied".** It should keep the vowel of "tie" in the Scottish and Newcastle guides, but the rules can't see that "-ed" was added.
+- **Speed up crowded vowel charts.** The busiest comparisons, such as East London to Scottish, took over half a second to lay out on a Raspberry Pi. Check them on an older phone.
+
 ## Which accents next?
 
-If the student needs a particular accent, start there. Otherwise, the most useful next step is a native speaker's review of the draft accents. Each has its uncertain points listed in [evaluation.md](evaluation.md).
+If the student needs a particular accent, start there.
 
-### Would fit the current design
+### Should fit the current design
 
 - **New Zealand:** close to Australian, with a very different "kit" vowel. It needs a new region, or the Australia section renamed.
 - **General American** would sound close to California, so it's less useful as a target. It could be a valuable *starting* accent for American students.
@@ -41,10 +58,6 @@ If the student needs a particular accent, start there. Otherwise, the most usefu
 
 **Multicultural London English**
 - It replaces some "th" sounds with T and D, but only in certain positions, so it needs the same new rule as the Irish accents.
-
-### What the guides leave out
-
-These are described in the notes on each page, because the rules can't show them yet: "Tuesday" as "Choosday", the breathy "wh" in "which", the final sound of "loch", and Newcastle's tight P, T and K.
 
 ## Audio
 
