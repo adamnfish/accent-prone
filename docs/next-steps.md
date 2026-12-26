@@ -61,7 +61,7 @@ If the student needs a particular accent, start there.
 
 ## Audio
 
-Probably the biggest gap. We'd prefer generated audio to recordings.
+Probably the most useful feature to add. We'd prefer generated audio to recordings.
 
 - **Amazon Polly** accepts phonetic input, but its British sounds don't include `eː`, `oː` or `a`, which Leeds needs. Its neural voices can't control pitch, which rules out teaching melody. It may suit RP and California.
 - **For any other service,** check that it has convincing regional voices, accepts phonetic input, and allows clips to be published. Have someone who knows the accent listen to samples before committing.
