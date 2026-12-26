@@ -93,6 +93,12 @@
 - Published descriptions cover the West Country as a whole more than Bristol, so check this pack against local speakers.
 - Least certain: the "goat" and "mouth" vowels, and how much longer "bath" is than "trap".
 
+## Manchester
+
+- "Happy" ends in an open vowel, except before another vowel ("area").
+- Some speakers keep "war" and "wore" apart. The guides don't, but the page mentions it.
+- Least certain: how open to make the ends of "happy" and "letter", which varies a lot between speakers.
+
 ## Stress
 
 - About 200 words now have separate British and American stress ("ballet", "cafe", "resource"). Words both countries say both ways, such as "import", are not split.

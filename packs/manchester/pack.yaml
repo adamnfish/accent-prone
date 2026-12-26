@@ -1,0 +1,78 @@
+id: manchester
+name: Manchester
+region: UK
+place: Manchester and Salford
+status: draft
+draftLabel: true
+tagline: An open "happeh", one vowel for "cup" and "put", and a hard G in "singer"
+summary:
+  - This is a Manchester city accent. Bolton, Oldham and Wigan are close by but sound noticeably different, and closer to traditional Lancashire.
+  - It shares its short "bath" and its "cup" vowel with Leeds. The ends of words set it apart, because "happy" and "letter" finish with open vowels.
+anchor:
+  text: Our mother's really happy in the city.
+  why: It has the open endings of "really", "happy" and "city", and the vowel of "put" in "mother's".
+posture:
+  placement: Forward and a little through the nose.
+  jaw: Loose. Let it drop at the ends of words instead of closing.
+  lips: Fairly still, with firm rounding for "goat".
+  tongue: Low and forward for "trap", and relaxed at the end of a phrase.
+signature: [happY, lettER, STRUT, GOAT, BATH]
+vowels:
+  KIT: { ipa: ɪ, respell: i, shape: "Tongue high and forward but loose. Short.", examples: [kit, ship, listen] }
+  DRESS: { ipa: ɛ, respell: e, shape: "Tongue forward, jaw half open. Short.", examples: [dress, bed, many] }
+  TRAP: { ipa: a, narrow: ä, respell: a, shape: "Tongue low, jaw open. Short.", examples: [trap, hand, cat] }
+  LOT: { ipa: ɒ, respell: o, shape: "Low and back, jaw open, lips lightly rounded. Short.", examples: [lot, stop, one], tip: "\"One\" rhymes with \"gone\"." }
+  STRUT: { ipa: ʊ, respell: uu, shape: "The same as \"foot\": tongue high and slightly back, lips softly rounded. Short.", examples: [strut, cup, love], tip: "\"Putt\" and \"put\" sound the same." }
+  FOOT: { ipa: ʊ, respell: uu, shape: "Tongue high and slightly back, lips softly rounded. Short.", examples: [foot, put, good], tip: "Some older speakers say \"book\" and \"look\" with the long vowel of \"goose\"." }
+  BATH: { ipa: a, narrow: ä, respell: a, shape: "The same short vowel as \"trap\".", examples: [bath, grass, dance] }
+  CLOTH: { ipa: ɒ, respell: o, shape: "The same as \"lot\". Short and lightly rounded.", examples: [cloth, off, coffee] }
+  NURSE: { ipa: ɜː, respell: uhh, shape: "Tongue in the middle, lips relaxed. Long, with no R.", examples: [nurse, bird, work] }
+  FLEECE: { ipa: iː, respell: ee, shape: "Tongue high and forward, lips spread. Long.", examples: [fleece, see, people] }
+  FACE: { ipa: ɛɪ, respell: ay, shape: "Start with the jaw half open, then glide up.", examples: [face, day, great], tip: "Leeds holds this vowel still. Manchester lets it glide." }
+  PALM: { ipa: aː, narrow: äː, respell: ahh, shape: "The vowel of \"trap\", held long.", examples: [palm, father, half] }
+  THOUGHT: { ipa: ɔː, respell: aww, shape: "Tongue back, lips rounded. Long.", examples: [thought, law, water] }
+  GOAT: { ipa: oʊ, narrow: ɔ̈ʊ, respell: oh, shape: "Start back with rounded lips and the jaw half open, then glide up.", examples: [goat, home, know] }
+  GOOSE: { ipa: uː, narrow: ʉː, respell: oo, shape: "Tongue high and well forward, lips lightly rounded. Long.", examples: [goose, food, blue], tip: "Many speakers keep it forward even before L, as in \"school\"." }
+  PRICE: { ipa: aɪ, narrow: äɪ, respell: eye, shape: "Start low and central with the jaw open, then glide up and forward.", examples: [price, my, high] }
+  CHOICE: { ipa: ɔɪ, respell: oy, shape: "Start back with rounded lips, then glide forward.", examples: [choice, boy, noise] }
+  MOUTH: { ipa: aʊ, narrow: æ̞ʊ, respell: ow, shape: "Start low and forward, then glide back as the lips round.", examples: [mouth, now, house] }
+  NEAR: { ipa: ɪə, respell: eeuh, shape: "Start near \"ee\", then relax to \"uh\". No R.", examples: [near, here, beer] }
+  SQUARE: { ipa: ɛː, respell: ehh, shape: "The vowel of \"dress\", held long and steady. No R.", examples: [square, hair, where] }
+  START: { ipa: aː, narrow: äː, respell: ahh, shape: "The vowel of \"trap\", held long, with no R.", examples: [start, car, heart] }
+  NORTH: { ipa: ɔː, respell: aww, shape: "Tongue back, lips rounded. Long, with no R.", examples: [north, short, warm], tip: "Some speakers make this more open than \"force\", so \"war\" and \"wore\" sound different." }
+  FORCE: { ipa: ɔː, respell: aww, shape: "The same as \"north\" for most speakers.", examples: [force, four, door] }
+  CURE: { ipa: ɔː, respell: aww, shape: "The same as \"north\".", examples: [cure, tour, poor] }
+  happY:
+    ipa: ɛ
+    respell: eh
+    shape: "Relax the tongue and let the jaw drop, close to the vowel of \"dress\"."
+    examples: [happy, city, coffee]
+    tip: "Don't let it rise to \"ee\". This is the clearest sign of the accent."
+    variants:
+      - { before: vowel, ipa: i, respell: ee, note: "Before another vowel, as in \"area\" and \"video\", keep a light \"ee\"." }
+  lettER: { ipa: ə, narrow: ʌ, respell: uh, shape: "Pull the tongue back and let the jaw drop. No R.", examples: [letter, sugar, doctor], tip: "At the end of a phrase it can come close to the vowel of \"lot\"." }
+  commA: { ipa: ə, respell: uh, shape: "Relaxed. At the end of a word, open it like \"letter\".", examples: [comma, about, sofa] }
+rules: { hardNG: true, gDropping: true, glottalT: final }
+exceptions: { half: PALM, calf: PALM, can't: PALM, aunt: PALM, shan't: PALM, one: LOT, once: LOT }
+consonants:
+  - { name: "Hard G in \"ng\"", detail: "Finish \"ng\" with a real G, so \"singer\" rhymes with \"finger\". At the end of a phrase it can sharpen into a K.", examples: [long, singer, wrong] }
+  - { name: Swallowed T, detail: "At the end of a word, catch the T in your throat. Younger speakers do it in the middle of words too. The phonetic symbol is ʔ.", examples: [that, what, late] }
+  - { name: "\"In\" for \"ing\"", detail: "The ending is usually \"in\" in casual speech.", examples: [working, going] }
+  - { name: Dropped H, detail: "Common in casual speech. Our guides keep the H.", examples: [house, happy] }
+  - { name: "F and V for \"th\"", detail: "Many younger speakers say \"fink\" and \"bruvver\". Our guides keep the \"th\".", examples: [think, brother] }
+melody:
+  - Keep the pitch range fairly narrow, and let each phrase drift down.
+  - Lean on the last syllable of words like "happy" and "Manchester". It can be as long as the stressed one.
+sentences:
+  - { id: city, text: "It's a really funny story about the city.", focus: [happY, STRUT], note: "Let the last vowel of \"really\", \"funny\", \"story\" and \"city\" fall open." }
+  - { id: letter, text: "My sister sent another letter to the doctor.", focus: [lettER] }
+  - { id: up, text: "Come up for some lunch, love.", focus: [STRUT] }
+  - { id: home, text: "Don't go home on your own, Joe.", focus: [GOAT] }
+  - { id: bath, text: "She had a laugh dancing on the grass.", focus: [BATH] }
+  - { id: song, text: "The singer had the wrong song for a long evening.", focus: [LOT, KIT], note: "Say the G in \"singer\", \"wrong\", \"song\" and \"long\"." }
+  - { id: day, text: "They came the same day, but late.", focus: [FACE] }
+listening:
+  - { title: "IDEA: a speaker from Salford", url: "https://www.dialectsarchive.com/england-61" }
+  - { title: "IDEA: a young speaker from Manchester", url: "https://www.dialectsarchive.com/england-10" }
+sources:
+  - { title: "Wikipedia: Manchester dialect", url: "https://en.wikipedia.org/wiki/Manchester_dialect" }
