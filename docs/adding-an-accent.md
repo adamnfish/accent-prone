@@ -41,7 +41,7 @@ Use `exceptions` to move single words to another group, such as `half: PALM` in 
 `scripts/build-lexicon.ts` records which vowel group each word belongs to, by comparing a British dictionary (Britfone) with an American one (CMUdict). Packs then say how each group sounds. Know these limits before you start:
 
 - **English only.** Another language would need its own dictionaries and vowel groups.
-- **It only knows distinctions that British or American English makes.** Many Scottish speakers use different vowels in "fern", "fir" and "fur", but all three are NURSE here. `exceptions` can only move a word to another existing group.
+- **It only knows distinctions that British or American English makes.** Many Scottish speakers use different vowels in "fern", "fir" and "fur", but all three are NURSE here. If the spelling shows the difference, use a `spelt` variant, as the Scottish pack does. `exceptions` can only move a word to another existing group.
 - **NORTH and FORCE are split by spelling, not by evidence.** Neither dictionary tells them apart. Check them if your accent does.
 - **About a fifth of words are guesses.** They appear only in CMUdict, which can't separate groups such as BATH and TRAP. The site marks them "check".
 - **There are two stress patterns, British and American.** `americanWords` picks which. An accent with its own pattern needs a sentence `override`.

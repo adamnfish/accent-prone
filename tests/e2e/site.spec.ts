@@ -52,6 +52,16 @@ test('every accent is listed, with RP first', async ({ page }) => {
   await expect(page.getByLabel(/My own accent/).locator('option').nth(1)).toHaveText('RP')
 })
 
+test('the starting accents are grouped by region', async ({ page }) => {
+  await page.goto('./')
+  const groups = page.getByLabel(/My own accent/).locator('optgroup')
+  expect(await groups.evaluateAll((all) => all.map((g) => (g as HTMLOptGroupElement).label))).toEqual(['UK', 'US', 'Australia'])
+  await expect(groups.locator('option')).toHaveCount(packs.length)
+  await page.goto('./#/accent/australia')
+  await expect(h1(page)).toHaveText('Australian')
+  await expect(groups).toHaveCount(2) // no empty group when the only accent in it is the one on the page
+})
+
 test('pages describe what is here, not what is planned', async ({ page }) => {
   for (const path of ['#/', '#/accent/leeds']) {
     await page.goto(`./${path}`)

@@ -14,25 +14,37 @@ Give the student a short script and an accent they don't know, and watch without
 
 ## Which accents next?
 
-If the student needs a particular accent, start there. Otherwise, these are the options.
+If the student needs a particular accent, start there. Otherwise, the most useful next step is a native speaker's review of the draft accents. Each has its uncertain points listed in [evaluation.md](evaluation.md).
 
-**UK:** London, East London, Manchester and Birmingham. East London and Birmingham would add the most variety. Manchester shares a lot with Leeds and Liverpool.
+### Would fit the current design
 
-**US:** California needs a clear contrast.
+- **New Zealand:** close to Australian, with a very different "kit" vowel. It needs a new region, or the Australia section renamed.
+- **General American** would sound close to California, so it's less useful as a target. It could be a valuable *starting* accent for American students.
+- **Glasgow:** could build on the Edinburgh pack, with more swallowed Ts and a different melody.
 
-- **New York** is the most distinctive and widely recognised.
-- **Boston** is a good second East Coast choice: "car" loses its R and has a vowel made further forward. There isn't really a generic East Coast accent, as the big cities differ from each other.
-- **General American** (often linked with Ohio, though Ohio has several accents) would sound close to California, so it's less useful as a target. It could be a valuable *starting* accent for American students.
+### Need bigger changes first
 
-If two is enough for now, New York and California cover the range well.
+**New York**
+- Traditional speakers keep "marry", "merry" and "Mary" apart, and say "orange" with the vowel of "lot". The `americanWords` rule merges the first three and moves "orange" to "north". It would need splitting into separate rules, without changing California or Southern US.
+- "Bad" and "bat" have different vowels, and so do "gas" and "gap". The choice depends on the next sound, the type of word and some one-off exceptions, so a pack's `variants` can't describe it yet.
+- R after a vowel comes and goes. The rules only allow always or never.
 
-**Australia:** Sydney or Melbourne. They're similar, so one page is enough.
+**Boston**
+- It has the same "marry" and "orange" problem as New York.
+- "Car" loses its R while the words stay American. Those two rules can be set separately, but no pack has combined them, so expect surprises.
 
-### What the current design can't do yet
+**Irish accents (Dublin or Belfast)**
+- The "th" in "think" and "this" is often made as a T or D against the teeth. That needs a new consonant rule, with its own symbols and simple spellings.
+- In Dublin, the T in "right" often turns into a soft hiss. `softStops` does something similar for Liverpool, but it changes K too.
+- In Belfast, vowel length depends on the next sound, and "face" changes from word to word.
+- Dublin needs a new region in the schema and on the home page.
 
-- **Scottish accents, especially Glasgow.** Many speakers use different vowels in "fern", "fir" and "fur", but our dictionary puts all three in one group. This needs a change to the lexicon, not just a new pack.
-- **Traditional New York and Boston accents** often keep "marry", "merry" and "Mary" apart, but the `americanWords` rule merges them. That rule would need splitting first.
-- **New consonant features** may need a new rule in the code, as Liverpool's K and T did.
+**Multicultural London English**
+- It replaces some "th" sounds with T and D, but only in certain positions, so it needs the same new rule as the Irish accents.
+
+### What the guides leave out
+
+These are described in the notes on each page, because the rules can't show them yet: "Tuesday" as "Choosday", the breathy "wh" in "which", the final sound of "loch", and Newcastle's tight P, T and K.
 
 ## Audio
 
