@@ -99,6 +99,13 @@
 - Some speakers keep "war" and "wore" apart. The guides don't, but the page mentions it.
 - Least certain: how open to make the ends of "happy" and "letter", which varies a lot between speakers.
 
+## Newcastle
+
+- The page describes a present-day accent. Dialect forms such as "toon" and "waak" are mentioned but not used in the guides.
+- P, T and K close the throat and the mouth together. The guides can't show that, so the notes describe it.
+- "Five" and "nice" have different vowels, which depends on the next sound.
+- Least certain: "nurse", "face" and "goat", which each vary with age and gender.
+
 ## Stress
 
 - About 200 words now have separate British and American stress ("ballet", "cafe", "resource"). Words both countries say both ways, such as "import", are not split.

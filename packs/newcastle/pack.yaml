@@ -1,0 +1,78 @@
+id: newcastle
+name: Newcastle (Geordie)
+region: UK
+place: Newcastle, Gateshead and the rest of Tyneside
+status: draft
+draftLabel: true
+tagline: Steady "face" and "goat", a rounded "nurse", and tight, clipped consonants
+summary:
+  - This is a present-day Tyneside accent, not the broadest dialect. Sunderland and Durham are close by but have their own accents.
+  - The vowels of "face" and "goat" are steady, as in Leeds, but "nurse" is made with rounded lips and "nice" starts higher. P, T and K get a tight catch in the throat.
+anchor:
+  text: The nurse is on the late boat home.
+  why: It has the rounded vowel of "nurse" and the steady vowels of "late", "boat" and "home".
+posture:
+  placement: Forward and bright, high in the mouth.
+  jaw: Fairly closed, opening at the ends of words.
+  lips: Active. They round for "nurse", "goat" and "start".
+  tongue: High and forward for most long vowels.
+signature: [NURSE, FACE, GOAT, PRICE, STRUT]
+vowels:
+  KIT: { ipa: ɪ, respell: i, shape: "Tongue high and forward but loose. Short.", examples: [kit, ship, listen] }
+  DRESS: { ipa: ɛ, respell: e, shape: "Tongue forward, jaw half open. Short.", examples: [dress, bed, many] }
+  TRAP: { ipa: a, narrow: ä, respell: a, shape: "Tongue low, jaw open. Short.", examples: [trap, hand, cat], tip: "It stretches before a final D or other voiced sound, as in \"lad\"." }
+  LOT: { ipa: ɒ, respell: o, shape: "Low and back, jaw open, lips lightly rounded. Short.", examples: [lot, stop, what] }
+  STRUT: { ipa: ʊ, respell: uu, shape: "The same as \"foot\": tongue high and slightly back. Short.", examples: [strut, cup, love], tip: "The lips can be loose. \"Putt\" and \"put\" sound the same." }
+  FOOT: { ipa: ʊ, respell: uu, shape: "Tongue high and slightly back, lips softly rounded. Short.", examples: [foot, put, good] }
+  BATH: { ipa: a, narrow: ä, respell: a, shape: "The same short vowel as \"trap\".", examples: [bath, grass, dance], tip: "\"Half\", \"master\" and \"plaster\" are long." }
+  CLOTH: { ipa: ɒ, respell: o, shape: "The same as \"lot\". Short and lightly rounded.", examples: [cloth, off, coffee] }
+  NURSE: { ipa: øː, respell: euh, shape: "Set the tongue forward, as for a steady \"ay\", then round the lips. Hold it, with no R.", examples: [nurse, bird, work], tip: "In the broadest old accents, \"work\" sounds like \"walk\". Some younger speakers are closer to RP." }
+  FLEECE: { ipa: iː, respell: ee, shape: "Tongue high and forward, lips spread. Long.", examples: [fleece, see, people], tip: "At the end of a word, as in \"see\", let it glide up from \"ay\"." }
+  FACE: { ipa: eː, respell: ayy, shape: "Put the tongue forward at middle height and hold it still.", examples: [face, day, great], tip: "Traditional speakers open it into two parts, so \"face\" is nearly \"fee-uhs\". It's a strong flavour, so use it lightly." }
+  PALM: { ipa: ɑː, narrow: ɒː, respell: ahh, shape: "Tongue low and right at the back, lips lightly rounded. Long.", examples: [palm, father, half] }
+  THOUGHT: { ipa: ɔː, respell: aww, shape: "Tongue back, lips rounded. Long.", examples: [thought, law, water], tip: "Broad speakers say \"walk\" and \"talk\" with a long \"a\", close to \"waak\" and \"taak\"." }
+  GOAT: { ipa: oː, respell: ohh, shape: "Round the lips, set the tongue back at middle height, and hold it still.", examples: [goat, home, know], tip: "Some speakers make it further forward. Traditional speakers open it into two parts, so \"boat\" is nearly \"boo-uht\"." }
+  GOOSE: { ipa: uː, respell: oo, shape: "Tongue high and well back, lips rounded. Long.", examples: [goose, food, blue], tip: "At the end of a word, as in \"two\", let it glide up from \"uh\"." }
+  PRICE:
+    ipa: ɛɪ
+    respell: ehee
+    shape: "Start with the vowel of \"dress\", then glide up."
+    examples: [price, time, night]
+    variants:
+      - { before: open, ipa: aɪ, respell: eye, note: "At the end of a word, or before V, Z, R or \"uh\", as in \"my\" and \"five\", start lower and make it longer. So \"knives\" has a different vowel from \"knife\"." }
+  CHOICE: { ipa: ɔɪ, respell: oy, shape: "Start back with rounded lips, then glide forward.", examples: [choice, boy, noise] }
+  MOUTH: { ipa: æʊ, respell: aoo, shape: "Start with the tongue forward, near \"trap\", then glide back as the lips round.", examples: [mouth, now, house], tip: "\"Toon\" for \"town\" is dialect. Keep it for set phrases like \"the Toon\"." }
+  NEAR: { ipa: iə, narrow: iɐ, respell: eeuh, shape: "Start with a clear \"ee\", then open wide to \"uh\". No R.", examples: [near, here, beer] }
+  SQUARE: { ipa: ɛː, respell: ehh, shape: "The vowel of \"dress\", held long and steady. No R.", examples: [square, hair, where] }
+  START: { ipa: ɑː, narrow: ɒː, respell: ahh, shape: "Tongue low and right at the back, lips lightly rounded. Long, with no R.", examples: [start, car, heart] }
+  NORTH: { ipa: ɔː, respell: aww, shape: "Tongue back, lips rounded. Long, with no R.", examples: [north, short, warm] }
+  FORCE: { ipa: ɔː, respell: aww, shape: "The same as \"north\".", examples: [force, four, door] }
+  CURE: { ipa: uə, narrow: uɐ, respell: oouh, shape: "Start with a clear \"oo\", then open wide to \"uh\". No R.", examples: [cure, tour, pure] }
+  happY: { ipa: i, respell: ee, shape: "A clear, tense \"ee\".", examples: [happy, city, coffee] }
+  lettER: { ipa: ə, narrow: ɐ, respell: uh, shape: "Open the jaw and give it real length. No R.", examples: [letter, sugar, doctor], tip: "It can last longer than the stressed vowel before it." }
+  commA: { ipa: ə, respell: uh, shape: "Relaxed. At the end of a word, open it like \"letter\".", examples: [comma, about, sofa] }
+rules: { gDropping: true, weakVowelMerger: true }
+exceptions: { half: PALM, master: PALM, masters: PALM, plaster: PALM, can't: PALM, aunt: PALM, shan't: PALM }
+consonants:
+  - { name: "Tight P, T and K", detail: "In the middle of a word, close your throat at the same moment as you make the sound. It's a catch and a consonant together, not a swallowed T. Our guides don't show this.", examples: [happy, water, working] }
+  - { name: Clear L, detail: "Keep L light, with the tongue tip forward, even at the end of a word.", examples: [feel, milk, people] }
+  - { name: "\"In\" for \"ing\"", detail: "The ending is \"in\" or \"un\".", examples: [working, going] }
+  - { name: "\"Uhd\" and \"uhz\" endings", detail: "Endings like these use \"uh\", not \"i\".", examples: [wanted, voices, horses] }
+  - { name: Keep your H, detail: "Unlike most northern cities, Newcastle usually pronounces H.", examples: [house, home, happy] }
+melody:
+  - Statements often rise at the end, or rise and then stay up.
+  - Give the last syllable plenty of length, so the tune has room to move.
+sentences:
+  - { id: work, text: "Her first word at work was on Thursday.", focus: [NURSE], note: "Round your lips for every one of these." }
+  - { id: day, text: "They made a great cake for the same day.", focus: [FACE] }
+  - { id: home, text: "Don't go home alone on the old road.", focus: [GOAT] }
+  - { id: night, text: "I like my five nice knives.", focus: [PRICE], note: "\"I\", \"my\", \"five\" and \"knives\" start lower than \"like\" and \"nice\"." }
+  - { id: cup, text: "Come up for a cup of something, love.", focus: [STRUT] }
+  - { id: car, text: "Park the car near the bar after dark.", focus: [START, NEAR] }
+  - { id: letter, text: "My sister sent a letter to her daughter.", focus: [lettER, THOUGHT] }
+listening:
+  - { title: "IDEA: a young speaker from Newcastle", url: "https://www.dialectsarchive.com/england-25" }
+  - { title: "IDEA: an older speaker from Newcastle", url: "https://www.dialectsarchive.com/england-19" }
+sources:
+  - { title: "Wikipedia: Geordie", url: "https://en.wikipedia.org/wiki/Geordie" }
+  - { title: "Watt and Allen (2003), Tyneside English (cited by the article above)", url: "https://doi.org/10.1017/S0025100303001397" }
