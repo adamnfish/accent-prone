@@ -59,7 +59,7 @@ Add MP3 files to the pack's `audio/` folder. Play buttons appear for whichever c
 
 ## Status
 
-Leave `status: draft` until a native speaker has checked the pack, then change it to `reviewed`. Add `draftLabel: true` to show "Draft" beside the accent's name.
+Leave `status: draft` until a native speaker has checked the pack, then change it to `reviewed`. Every draft's page says it comes from published descriptions. If you have particular doubts about an accent, add `draftLabel: true` to show "Draft" beside its name too.
 
 ## Which accent next?
 
