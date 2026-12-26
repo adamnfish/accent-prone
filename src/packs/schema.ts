@@ -15,7 +15,8 @@ export const vowelSchema = z.strictObject({
   examples: z.array(text).min(3),
   tip: text.optional(),
   variants: z.array(z.strictObject({
-    before: z.enum(['nasal', 'l', 'g', 'voiceless']).optional(),
+    /** "open" is the end of a word, another vowel, or V, Z, R and similar: "my", "fire", "five". */
+    before: z.enum(['nasal', 'l', 'g', 'voiceless', 'vowel', 'open']).optional(),
     spelt: z.array(text.regex(/^[a-z]+$/)).min(1).optional().describe('Used when the vowel is written with any of these letters'),
     except: z.array(text.regex(/^[a-z']+$/)).default([]).describe('Words that keep the usual vowel'),
     ipa: text,

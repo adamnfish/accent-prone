@@ -30,6 +30,7 @@ const RESPELL: Record<string, string> = {
 }
 const IPA: Record<string, string> = { r: 'ɹ', g: 'ɡ', ʧ: 'tʃ', ʤ: 'dʒ' }
 const VOICELESS = new Set([...'ptkfθsʃʧʔ'])
+const VOICED_FRICATIVES = new Set([...'vðzʒ'])
 
 /** Some entries hold two versions, "british|american", because the stress differs. */
 function entry(word: string, lexicon: Lexicon, american: boolean): string | undefined {
@@ -69,16 +70,20 @@ function toPhones(code: string, word: number, { rules }: Accent): Phone[] {
 
 /**
  * Notes which letters could spell each vowel. When silent letters or merged vowels make the
- * counts differ, a vowel gets every group of letters it could line up with.
+ * counts differ, a vowel gets every group of letters it could line up with. A vowel that comes
+ * before R prefers letters before an R, so "nurse" is spelt with a U and not an E.
  */
 function addSpelling(phones: Phone[], text: string): Phone[] {
-  const letters = text.replace(/(?<=[aeiouwy])ing(?=s?$)/, '|ing').match(/[aeiou]+[wy]*|y/g) ?? []
+  const groups = [...text.replace(/(?<=[aeiouwy])ing(?=s?$)/, '|ing').matchAll(/([aeiou]+[wy]*|y)(r?)/g)]
+  const letters = groups.map((g) => g[1]!)
   const spare = letters.length - phones.filter((p) => p.vowel).length
   let k = -1
   return phones.map((p) => {
     if (!p.vowel) return p
     k++
-    return { ...p, text, spelling: letters.slice(Math.max(0, k + Math.min(0, spare)), k + Math.max(0, spare) + 1) }
+    const [from, to] = [Math.max(0, k + Math.min(0, spare)), k + Math.max(0, spare) + 1]
+    const beforeR = R_SETS.has(p.vowel) ? groups.slice(from, to).filter((g) => g[2]).map((g) => g[1]!) : []
+    return { ...p, text, spelling: beforeR.length ? beforeR : letters.slice(from, to) }
   })
 }
 
@@ -102,6 +107,9 @@ function applyRules(input: Phone[], { vowels, rules }: Accent): Phone[] {
       const v = vowels[p.vowel]
       const variant = v.variants.find(({ before, spelt, except }) => !except.includes(p.text ?? '') && (spelt
         ? spelt.some((s) => p.spelling?.some((letters) => letters.includes(s)))
+        // "The" always runs into the next word, as in "the area".
+        : before === 'vowel' ? (sameWord || p.text === 'the') && next?.vowel !== undefined
+        : before === 'open' ? !sameWord || next?.vowel !== undefined || next?.raw === 'r' || VOICED_FRICATIVES.has(next?.raw ?? '')
         : sameWord && next !== undefined && (before === 'nasal' ? next.raw === 'm' || next.raw === 'n' : before === 'voiceless' ? VOICELESS.has(next.raw) : next.raw === before)))
       out.push({ ...p, ipa: variant?.ipa ?? v.ipa, respell: variant?.respell ?? v.respell })
       return
@@ -115,13 +123,13 @@ function applyRules(input: Phone[], { vowels, rules }: Accent): Phone[] {
     if (raw === 't') {
       const afterVowel = prev?.vowel !== undefined || (prev?.raw === 'r' && rules.pronouncedR)
       const weakNext = next?.vowel !== undefined && next.stress === ''
-      if (rules.tFlapping && afterVowel && weakNext) raw = 'ɾ'
+      if (rules.tFlapping && afterVowel && weakNext && prev?.word === p.word) raw = 'ɾ'
       else if (afterVowel && prev?.word === p.word) {
         if (rules.glottalT !== 'none' && !sameWord && !next?.vowel) raw = 'ʔ'
         if (rules.glottalT === 'widespread' && (!sameWord || weakNext || (next && !next.vowel && !'rjwʃ'.includes(next.raw)))) raw = 'ʔ'
       }
     }
-    if (raw === 'd' && rules.tFlapping && prev?.vowel && next?.vowel && next.stress === '' && sameWord) raw = 'ɾ'
+    if (raw === 'd' && rules.tFlapping && prev?.vowel && next?.vowel && next.stress === '' && prev.word === p.word) raw = 'ɾ'
     if (raw === 'ŋ' && rules.gDropping && !sameWord && prev?.vowel === 'KIT' && prev.stress === '') raw = 'n'
     if (rules.softStops && (raw === 'k' || raw === 't') && prev?.vowel && prev.word === p.word && prev.stress !== ''
       && (!sameWord || (next?.vowel !== undefined && next.stress === ''))) raw = raw === 'k' ? 'x' : 'θ̠'

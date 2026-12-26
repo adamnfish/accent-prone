@@ -16,7 +16,7 @@ Every pack describes the same 27 keyword groups. That's what lets the site calcu
 | `respell` | Simple spelling. One spelling can't stand for two sounds within a pack |
 | `shape` | What to do with the tongue, jaw and lips |
 | `examples` | At least three words. Put the group's keyword first |
-| `variants` | Optional. A different vowel `before` `nasal`, `l`, `g` or `voiceless` sounds, or when `spelt` with certain letters, such as `[ai, ay]`. List any words that don't follow the pattern under `except` |
+| `variants` | Optional. A different vowel `before` `nasal`, `l`, `g`, `voiceless`, `vowel` or `open` sounds (`open` covers "my", "fire" and "five"), or when `spelt` with certain letters, such as `[ai, ay]`. List any words that don't follow the pattern under `except` |
 
 ## Rules
 
