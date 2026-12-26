@@ -12,7 +12,8 @@
 
 ## Not checked
 
-- **Whether the accents are right.** Packs were drafted from published descriptions, mostly Wikipedia. The mouth-position cues are the least certain part, because coaches describe the same accent in different ways. A native speaker or dialect coach should review each pack.
+- **Whether the accents are right.** Packs were drafted from published descriptions, mostly Wikipedia, and checked by reading the transcriptions, not by listening to speakers. A native speaker or dialect coach should review each pack.
+- **The mouth-position and melody tips.** These are the least certain part. Outside the Valleys, most of the melody tips come from general knowledge of the accent, not from a source listed on the page.
 - **Whether the exercises help.** That needs an actor to try them.
 - **Screen readers.** The automated accessibility checks don't replace trying one.
 
@@ -22,6 +23,12 @@
 - Words with two pronunciations ("read", "live") are flagged, not worked out from context.
 - British stress is used where Britfone has it. See "Limits of the lexicon" in [adding-an-accent.md](adding-an-accent.md) for the gaps.
 - Chart positions come from phonetic symbols, not recordings.
+- Some British words follow American vowels or consonants, such as "area", "various" and "houses".
+- Several packs list words that break a pattern: "holy" and "slowly" in East London and Australian, "important" in the Valleys and Scottish, and "cost" and "boss" in Southern US. The lists cover common words we noticed, so rarer ones will be wrong.
+- Rules that go by the next sound ignore how a word is built. In the Scottish and Newcastle guides, "tied" has the vowel of "tide" when it should have the vowel of "tie".
+- Rules that go by spelling can go wrong in names and in words with unusual spellings.
+- Each guide shows one version of an accent. Features that come and go, such as dropped H, swallowed T and "in" for "ing", are always on or always off.
+- Every pack is a draft. The "Draft" label only marks the newer ones, so RP, Leeds, Liverpool and California need reviewing too.
 
 ## Review rounds
 
@@ -55,7 +62,7 @@
 
 ## East London
 
-- The first accent to use the dropped H, "fink" and "miwk" rules. The whole page describes a traditional accent, so younger Londoners will sound different.
+- The page describes a traditional accent, so younger Londoners will sound different. Every H is dropped and every possible T is swallowed, which is stronger than most real speech.
 - "Old" and "goal" have their own vowel before L. Words where a syllable starts with the L ("holy", "slowly") are listed as exceptions, and rarer ones may be missing.
 - "Feel" and "fill", or "fool" and "full", can sound alike. The page says so, but the guides keep them apart.
 - Least certain: how strongly to glide "fleece" and "goose", and whether "mouth" should be completely flat.
@@ -77,18 +84,18 @@
 
 - "Cup" varies between the vowel of "put" and something close to RP. The guides write it like "put", and the chart shows a point in between.
 - H is often dropped, but the guides keep it.
-- Least certain: the melody, which published descriptions disagree about, and which words have a long "bath" vowel.
+- The vowels vary a lot between speakers, and the source gives several versions of most of them. The pack takes a middle course.
+- Least certain: the melody tips, which have no source, and which words have a long "bath" vowel.
 
 ## Scottish (Edinburgh)
 
-- "Fern", "fir" and "fur" have different vowels. The pack works out which from the spelling, so it needed no change to the dictionary. Words with unusual spellings can go wrong.
+- "Fern", "fir" and "fur" have different vowels. The pack works out which from the spelling, so names and unusual spellings can go wrong.
 - "Five" and "nice" have different vowels, which depends on the next sound. "Tied" should follow "tie" but the guides treat it like "tide".
 - The dictionary doesn't record "wh" or the sound in "loch", so the guides leave them out and the notes describe them.
 - Least certain: the final vowel of "happy", and how many younger speakers still separate "fir" and "fur".
 
 ## Bristol
 
-- The first British accent to use the rule that pronounces every R.
 - The page mentions the "Bristol L" but the guides don't add it, because it's rare and easily becomes a joke.
 - Published descriptions cover the West Country as a whole more than Bristol, so check this pack against local speakers.
 - Least certain: the "goat" and "mouth" vowels, and how much longer "bath" is than "trap".
@@ -104,6 +111,7 @@
 - The page describes a present-day accent. Dialect forms such as "toon" and "waak" are mentioned but not used in the guides.
 - P, T and K close the throat and the mouth together. The guides can't show that, so the notes describe it.
 - "Five" and "nice" have different vowels, which depends on the next sound.
+- The advice to keep H and the melody tips aren't from the listed sources.
 - Least certain: "nurse", "face" and "goat", which each vary with age and gender.
 
 ## Stress
