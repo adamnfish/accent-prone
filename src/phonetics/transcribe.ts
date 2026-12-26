@@ -118,7 +118,7 @@ function applyRules(input: Phone[], { vowels, rules }: Accent): Phone[] {
       if (rules.tFlapping && afterVowel && weakNext) raw = 'ɾ'
       else if (afterVowel && prev?.word === p.word) {
         if (rules.glottalT !== 'none' && !sameWord && !next?.vowel) raw = 'ʔ'
-        if (rules.glottalT === 'widespread' && (!sameWord || weakNext)) raw = 'ʔ'
+        if (rules.glottalT === 'widespread' && (!sameWord || weakNext || (next && !next.vowel && !'rjwʃ'.includes(next.raw)))) raw = 'ʔ'
       }
     }
     if (raw === 'd' && rules.tFlapping && prev?.vowel && next?.vowel && next.stress === '' && sameWord) raw = 'ɾ'

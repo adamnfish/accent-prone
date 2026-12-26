@@ -29,7 +29,7 @@ Switches under `rules`, all off unless you set them:
 | `yodDropping` | "new" without a Y sound |
 | `weakVowelMerger` | "wanted" ends in "uhd" |
 | `tFlapping` | "water" with a tapped T |
-| `glottalT` | `none`, `final` ("late") or `widespread` (also "water") |
+| `glottalT` | `none`, `final` ("late") or `widespread` (also "water" and "outside") |
 | `softStops` | K in "back" rasps and T in "right" hisses |
 | `hardNG` | "long" ends in a real G, and "singer" rhymes with "finger" |
 | `hDropping`, `gDropping`, `thFronting`, `lVocalisation` | "'ouse", "goin'", "fink", "miwk" |
