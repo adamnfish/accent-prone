@@ -28,7 +28,7 @@
 - Rules that go by the next sound ignore how a word is built. In the Scottish and Newcastle guides, "tied" has the vowel of "tide" when it should have the vowel of "tie".
 - Rules that go by spelling can go wrong in names and in words with unusual spellings.
 - Each guide shows one version of an accent. Features that come and go, such as dropped H, swallowed T and "in" for "ing", are always on or always off.
-- Every pack is a draft. The "Draft" label only marks the newer ones, so RP, Leeds, Liverpool and California need reviewing too.
+- Every pack is a draft and needs reviewing. The "Draft" label marks only Bristol, which has the weakest evidence: its source covers the West Country as a whole, and two of its most common vowels are uncertain.
 
 ## Review rounds
 

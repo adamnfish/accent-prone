@@ -119,7 +119,7 @@ test('only accents that ask for it are labelled as drafts', async ({ page }) => 
   await page.goto('./')
   await expect(page.locator('.accent-list li', { hasText: 'Draft' }).locator('strong')).toHaveCount(labelled.length)
   for (const { name } of labelled) await expect(page.locator('.accent-list li', { hasText: name })).toContainText('Draft')
-  await page.goto('./#/accent/valleys')
+  await page.goto('./#/accent/bristol')
   await expect(page.locator('header .draft')).toHaveText('Draft')
   await page.goto('./#/accent/leeds')
   await expect(h1(page)).toHaveText('Yorkshire (Leeds)')
