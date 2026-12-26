@@ -1,0 +1,71 @@
+id: birmingham
+name: Birmingham
+region: UK
+place: The city and its suburbs
+status: draft
+draftLabel: true
+tagline: Low-starting glides, a tight "kit", and a hard G in "singer"
+summary:
+  - This is an everyday Brummie accent. The Black Country, just to the west, has its own accent, though outsiders often mix them up.
+  - It sits between north and south. "Bath" is short, as it is further north, but "face" and "goat" glide widely, as they do in London.
+anchor:
+  text: I might go away to sing for a bit.
+  why: It has the glides of "I", "might", "go" and "away", the tight vowel of "bit", and the hard G at the end of "sing".
+posture:
+  placement: Back and slightly through the nose, with some tightness in the throat.
+  jaw: Fairly closed. It moves less than you'd expect for such wide glides.
+  lips: Loose, with light rounding for "price" and "goat".
+  tongue: Raised and pulled back at rest, but high and forward for "kit".
+signature: [PRICE, FACE, GOAT, KIT, STRUT]
+vowels:
+  KIT: { ipa: ɪ, narrow: ɪ̝, respell: i, shape: "Tongue high and forward, close to \"ee\" but short.", examples: [kit, ship, listen], tip: "Strong accents go nearly all the way to a short \"ee\"." }
+  DRESS: { ipa: ɛ, narrow: ɛ̝, respell: e, shape: "Tongue forward, jaw a little more closed than in RP. Short.", examples: [dress, bed, many] }
+  TRAP: { ipa: a, narrow: æ̞, respell: a, shape: "Tongue low and forward, jaw open. Short.", examples: [trap, hand, cat] }
+  LOT: { ipa: ɒ, respell: o, shape: "Low and back, jaw open, lips lightly rounded. Short.", examples: [lot, stop, one], tip: "\"One\" rhymes with \"gone\"." }
+  STRUT: { ipa: ʊ, narrow: ɤ, respell: uu, shape: "Start from the vowel of \"put\", relax the lips and let the tongue drop a little. Short.", examples: [strut, cup, love], tip: "Speakers vary a lot here. Some use exactly the vowel of \"put\", and others come close to RP." }
+  FOOT: { ipa: ʊ, respell: uu, shape: "Tongue high and slightly back, lips softly rounded. Short.", examples: [foot, put, good] }
+  BATH: { ipa: a, narrow: æ̞, respell: a, shape: "The same short vowel as \"trap\".", examples: [bath, grass, dance], tip: "\"Laugh\", \"half\" and \"aunt\" are usually long." }
+  CLOTH: { ipa: ɒ, respell: o, shape: "The same as \"lot\". Short and lightly rounded.", examples: [cloth, off, coffee] }
+  NURSE: { ipa: ɜː, narrow: ɘː, respell: uhh, shape: "Tongue in the middle and higher than in RP. Long, with no R.", examples: [nurse, bird, work] }
+  FLEECE: { ipa: iː, narrow: ɪi, respell: ee, shape: "Start just below \"ee\", then slide up into it.", examples: [fleece, see, people], tip: "Strong accents start from \"uh\", so \"see\" is nearly \"suh-ee\"." }
+  FACE: { ipa: ʌɪ, respell: uhee, shape: "Start with the jaw open and the tongue low, near \"uh\", then glide up.", examples: [face, day, great], tip: "To an RP ear, \"day\" is on the way to \"die\"." }
+  PALM: { ipa: ɑː, respell: ahh, shape: "Tongue low and back, jaw open. Long.", examples: [palm, father, half] }
+  THOUGHT: { ipa: ɔː, respell: aww, shape: "Tongue back, lips rounded. Long.", examples: [thought, law, water] }
+  GOAT: { ipa: ʌʊ, narrow: ɐʊ, respell: uhoo, shape: "Start with the jaw open and the tongue low, then glide up and back.", examples: [goat, home, know] }
+  GOOSE: { ipa: uː, narrow: ʊu, respell: oo, shape: "Start just below \"oo\", then slide up into it. Keep the tongue further back than in RP.", examples: [goose, food, blue] }
+  PRICE: { ipa: ɒɪ, respell: oee, shape: "Start low at the back with lightly rounded lips, then glide forward and up.", examples: [price, my, high], tip: "It's close to \"choice\", and in strong accents \"line\" and \"loin\" sound the same." }
+  CHOICE: { ipa: ɔɪ, narrow: ɔ̝ɪ, respell: oy, shape: "Start back with rounded lips, then glide forward.", examples: [choice, boy, noise] }
+  MOUTH: { ipa: æʊ, respell: aoo, shape: "Start with the vowel of \"trap\", then glide back as the lips round.", examples: [mouth, now, house] }
+  NEAR: { ipa: ɪə, respell: eeuh, shape: "Start near \"ee\", then relax to \"uh\". No R.", examples: [near, here, beer] }
+  SQUARE: { ipa: ɛː, respell: ehh, shape: "The vowel of \"dress\", held long and steady. No R.", examples: [square, hair, where], tip: "Many speakers pull this back, so \"hair\" and \"her\" sound nearly the same." }
+  START: { ipa: ɑː, respell: ahh, shape: "Tongue low and back, jaw open. Long, with no R.", examples: [start, car, heart] }
+  NORTH: { ipa: ɔː, respell: aww, shape: "Tongue back, lips rounded. Long, with no R.", examples: [north, short, warm] }
+  FORCE: { ipa: ɔː, respell: aww, shape: "The same as \"north\".", examples: [force, four, door], tip: "Older speakers often make \"door\" and \"four\" two beats." }
+  CURE: { ipa: ɔː, respell: aww, shape: "The same as \"north\".", examples: [cure, tour, poor] }
+  happY: { ipa: i, narrow: ɪi, respell: ee, shape: "Start just below \"ee\", then slide up into it. Give it full weight.", examples: [happy, city, coffee], tip: "This is one of the clearest signs of the accent. Strong accents start from \"uh\"." }
+  lettER: { ipa: ə, narrow: ɐ, respell: uh, shape: "Relaxed, with the jaw more open than in RP. No R.", examples: [letter, sugar, doctor], tip: "At the end of a word it can come close to the vowel of \"trap\"." }
+  commA: { ipa: ə, respell: uh, shape: "Completely relaxed. Barely open the mouth.", examples: [comma, about, sofa] }
+rules: { hardNG: true, gDropping: true }
+exceptions: { half: PALM, calf: PALM, can't: PALM, shan't: PALM, aunt: PALM, laugh: PALM, laughs: PALM, laughed: PALM, laughing: PALM, laughter: PALM, one: LOT, once: LOT }
+consonants:
+  - { name: "Hard G in \"ng\"", detail: "Finish \"ng\" with a real G, so \"singer\" rhymes with \"finger\".", examples: [long, singer, wrong] }
+  - { name: "\"In\" for \"ing\"", detail: "In casual speech the ending is often \"in\". Some speakers use \"ing\" with a hard G instead.", examples: [working, going] }
+  - { name: Tapped R, detail: "Between vowels, and after sounds like B and C, R can be one quick tap of the tongue.", examples: [very, bright, cream] }
+  - { name: Dropped H, detail: "Common in casual speech, most of all in small words like \"he\" and \"her\". Our guides keep the H.", examples: [house, happy] }
+  - { name: "T that turns into R", detail: "Between two short words, T is often a quick R-like tap. Our guides don't show this.", examples: [get a, "put on"] }
+melody:
+  - Keep the tune fairly low and level, and let the vowels do the moving.
+  - Statements often fall at the end from a pitch that wasn't high to begin with. Don't overdo it, because a constant droop is parody.
+sentences:
+  - { id: time, text: "I might buy a nice kite for my wife.", focus: [PRICE] }
+  - { id: day, text: "They came back late on a rainy day in May.", focus: [FACE, TRAP] }
+  - { id: home, text: "Joe won't go home on his own.", focus: [GOAT] }
+  - { id: kit, text: "It's a bit big for a little kitchen.", focus: [KIT], note: "Keep every short \"i\" tight and high." }
+  - { id: ring, text: "The singer had a long ring on the wrong finger.", focus: [LOT, KIT], note: "Say the G in \"singer\", \"long\", \"ring\", \"wrong\" and \"finger\"." }
+  - { id: up, text: "One of us must come up for some lunch.", focus: [STRUT, LOT], note: "\"One\" has the vowel of \"lot\"." }
+  - { id: city, text: "It's a lovely sunny city.", focus: [happY, STRUT] }
+listening:
+  - { title: "IDEA: a young speaker from Birmingham", url: "https://www.dialectsarchive.com/england-103" }
+  - { title: "IDEA: an older speaker from Birmingham", url: "https://www.dialectsarchive.com/england-102" }
+sources:
+  - { title: "Wikipedia: Brummie dialect", url: "https://en.wikipedia.org/wiki/Brummie_dialect" }

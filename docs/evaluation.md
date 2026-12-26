@@ -73,6 +73,12 @@
 - The dictionary puts some words like "cost" and "boss" with "lot". The pack moves the common ones to "cloth", but others are likely.
 - Least certain: how much to stretch short vowels. The guides use plain symbols and leave the drawl to the notes.
 
+## Birmingham
+
+- "Cup" varies between the vowel of "put" and something close to RP. The guides write it like "put", and the chart shows a point in between.
+- H is often dropped, but the guides keep it.
+- Least certain: the melody, which published descriptions disagree about, and which words have a long "bath" vowel.
+
 ## Stress
 
 - About 200 words now have separate British and American stress ("ballet", "cafe", "resource"). Words both countries say both ways, such as "import", are not split.
