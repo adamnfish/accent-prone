@@ -1,0 +1,84 @@
+id: australia
+name: Australian
+region: Australia
+place: Cities and suburbs across the country
+status: draft
+draftLabel: true
+tagline: Wide glides, a forward "car", and quick taps for T
+summary:
+  - This is General Australian, the everyday accent that sits between broad and cultivated speech. It varies less from city to city than British accents do.
+  - Many long vowels slide further than in RP, while "car" and "bath" are made much further forward. Unstressed vowels nearly all become "uh".
+anchor:
+  text: No, mate, the car's parked right outside.
+  why: It has the wide glides of "no", "mate" and "right", the forward vowel of "car" and "parked", and the open start of "outside".
+posture:
+  placement: Forward in the mouth, with a touch of sound in the nose.
+  jaw: Fairly closed and still, even through the long glides.
+  lips: Relaxed and slightly spread. They do less work than in RP.
+  tongue: High and forward for short vowels. It does most of the moving in the glides.
+signature: [GOAT, FACE, START, PRICE, MOUTH]
+vowels:
+  KIT: { ipa: ɪ, narrow: ɪ̝, respell: i, shape: "Tongue high and forward, a little closer to \"ee\" than in RP. Short.", examples: [kit, ship, listen] }
+  DRESS: { ipa: e, respell: e, shape: "Tongue forward and fairly high, jaw only a little open. Short.", examples: [dress, bed, many], tip: "To an RP ear, \"bed\" is on the way to \"bid\". Many younger speakers keep it more open." }
+  TRAP: { ipa: æ, respell: a, shape: "Tongue low and forward. Short.", examples: [trap, back, cat], tip: "Before N and M, as in \"man\" and \"ham\", raise it towards \"dress\" and stretch it. \"Bad\", \"mad\", \"sad\" and \"bag\" are stretched too." }
+  LOT: { ipa: ɔ, respell: o, shape: "Tongue back, jaw half open, lips rounded. Short.", examples: [lot, stop, what] }
+  STRUT: { ipa: ʌ, narrow: ɐ̞, respell: u, shape: "Jaw open, tongue low and central. Short.", examples: [strut, cup, love], tip: "It's the vowel of \"car\", cut short." }
+  FOOT: { ipa: ʊ, respell: uu, shape: "Tongue high and slightly back, lips softly rounded. Short.", examples: [foot, put, good] }
+  BATH:
+    ipa: ɐː
+    narrow: ɐ̞ː
+    respell: ahh
+    shape: "Jaw open, tongue low and central, well forward of RP. Long."
+    examples: [bath, past, laugh]
+    variants:
+      - { before: nasal, except: ["can't", "shan't", aunt, aunts, "aunt's", auntie, aunty], ipa: æ, respell: a, note: "Before N or M, as in \"dance\" and \"chance\", most speakers use the vowel of \"trap\". Many in Adelaide keep the long one." }
+  CLOTH: { ipa: ɔ, respell: o, shape: "The same as \"lot\". Short and rounded.", examples: [cloth, off, coffee] }
+  NURSE: { ipa: ɜː, narrow: ɘː, respell: uhh, shape: "Tongue in the middle and a little higher than in RP. Long, with no R.", examples: [nurse, bird, work], tip: "Some speakers round the lips slightly." }
+  FLEECE: { ipa: iː, narrow: ɪi, respell: ee, shape: "Start just below \"ee\", then slide up into it.", examples: [fleece, see, people], tip: "Broad accents start this lower, close to \"uh\"." }
+  FACE: { ipa: æɪ, respell: aee, shape: "Start with the open vowel of \"trap\", then glide up.", examples: [face, day, great], tip: "Don't go all the way to \"eye\", unless you want a broad accent." }
+  PALM: { ipa: ɐː, narrow: ɐ̞ː, respell: ahh, shape: "Jaw open, tongue low and central, well forward of RP. Long.", examples: [palm, father, calm] }
+  THOUGHT: { ipa: oː, respell: aww, shape: "Round the lips and raise the back of the tongue. Long and steady.", examples: [thought, water, talk] }
+  GOAT:
+    ipa: əʉ
+    narrow: æ̠ʉ
+    respell: uhoo
+    shape: "Start with the jaw fairly open, close to \"uh\", then glide up to an \"oo\" made well forward."
+    examples: [goat, home, know]
+    variants:
+      - { before: l, except: [holy, holier, holiest, holiness, polo, solo, solos, polar, solar, molar, molars, cola, poland, roland, nolan, ebola, angola, motorola, slowly, lowly, narrowly, colon, colons, foliage, polio, portfolio, portfolios, petroleum], ipa: ɔʊ, respell: oh, note: "Before L, as in \"old\" and \"goal\", start further back with rounded lips, near the vowel of \"lot\"." }
+  GOOSE: { ipa: uː, narrow: ʉː, respell: oo, shape: "Tongue high and well forward, lips lightly rounded. Long.", examples: [goose, food, blue], tip: "Before L, as in \"school\", it stays further back." }
+  PRICE: { ipa: ɑe, respell: ahee, shape: "Start low and at the back of the mouth, then glide forward. Stop before you reach \"ee\".", examples: [price, my, high], tip: "Broad accents round the lips at the start, so \"nice\" heads towards \"noice\"." }
+  CHOICE: { ipa: oɪ, respell: oy, shape: "Start with rounded lips and the back of the tongue raised, then glide forward.", examples: [choice, boy, noise] }
+  MOUTH: { ipa: æɔ, respell: aow, shape: "Start with the vowel of \"trap\", then glide back as the lips round.", examples: [mouth, now, house], tip: "Start at the front. The end is more open than in RP." }
+  NEAR: { ipa: ɪə, respell: eeuh, shape: "Start near \"ee\", then relax to \"uh\". No R.", examples: [near, here, beer], tip: "In the middle of a word, as in \"beard\", hold one long steady vowel instead." }
+  SQUARE: { ipa: eː, respell: ehh, shape: "Take the vowel of \"dress\" and hold it, perfectly steady. No R.", examples: [square, hair, where] }
+  START: { ipa: ɐː, narrow: ɐ̞ː, respell: ahh, shape: "Jaw open, tongue low and central, well forward of RP. Long, with no R.", examples: [start, car, heart], tip: "\"Cart\" is \"cut\" held longer." }
+  NORTH: { ipa: oː, respell: aww, shape: "Round the lips and raise the back of the tongue. Long and steady, with no R.", examples: [north, short, warm] }
+  FORCE: { ipa: oː, respell: aww, shape: "The same as \"north\".", examples: [force, four, door] }
+  CURE: { ipa: oː, respell: aww, shape: "The same as \"north\".", examples: [cure, sure, poor], tip: "\"Tour\" and \"pure\" are often two beats instead: \"oo\", then \"uh\"." }
+  happY: { ipa: i, respell: ee, shape: "A clear \"ee\", often held at the end of a phrase.", examples: [happy, city, coffee] }
+  lettER: { ipa: ə, narrow: ɐ, respell: uh, shape: "Relaxed, with the jaw a little more open than in RP. No R.", examples: [letter, sugar, doctor], tip: "At the end of a phrase it opens up, close to \"strut\"." }
+  commA: { ipa: ə, respell: uh, shape: "Completely relaxed. Barely open the mouth.", examples: [comma, about, sofa] }
+rules: { weakVowelMerger: true, tFlapping: true }
+consonants:
+  - { name: Tapped T, detail: "Between vowels, T is often a quick tap of the tongue, close to a light D. The phonetic symbol is ɾ.", examples: [water, better, city] }
+  - { name: "\"Uhd\" and \"uhz\" endings", detail: "Unstressed endings use \"uh\", not \"i\", so \"boxes\" and \"boxers\" can sound the same.", examples: [wanted, needed, horses] }
+  - { name: Dark L, detail: "Pull the back of the tongue up for L, most of all at the end of a word. Some speakers turn that final L into a W.", examples: [milk, feel, people] }
+  - { name: "\"Ch\" for T plus \"y\"", detail: "\"Tuesday\" starts like \"choose\", and \"duty\" starts like \"jewel\". Our guides don't show this.", examples: [Tuesday, tune, duty] }
+  - { name: Linking R, detail: "R is silent in \"car\" but comes back before a vowel, as in \"car is\".", examples: [far away, "here is"] }
+melody:
+  - Keep the pitch fairly level through a phrase, then move it on the last important word.
+  - Statements can rise at the end, especially in stories, to check the listener is following. Mix them with falls.
+sentences:
+  - { id: home, text: "Oh no, don't go home alone.", focus: [GOAT] }
+  - { id: gold, text: "She told me the old coat was gold.", focus: [GOAT], note: "\"Told\", \"old\" and \"gold\" start further back than \"coat\"." }
+  - { id: day, text: "They made a great cake for the eighth of May.", focus: [FACE] }
+  - { id: park, text: "Park the car past the last farm.", focus: [START, BATH], note: "Keep these forward. RP makes them much further back." }
+  - { id: dance, text: "I can't dance, but my aunt likes a chance to try.", focus: [BATH, PRICE], note: "\"Can't\" and \"aunt\" are long. \"Dance\" and \"chance\" have the vowel of \"trap\"." }
+  - { id: house, text: "How about a house out of town?", focus: [MOUTH] }
+  - { id: water, text: "It's better to get a little water in the city.", focus: [KIT, THOUGHT, happY], note: "Tap the T in \"better\", \"little\", \"water\" and \"city\"." }
+listening:
+  - { title: "IDEA: a young speaker from Sydney", url: "https://www.dialectsarchive.com/australia-52" }
+  - { title: "IDEA: a young speaker from Melbourne", url: "https://www.dialectsarchive.com/australia-34" }
+sources:
+  - { title: "Wikipedia: Australian English phonology", url: "https://en.wikipedia.org/wiki/Australian_English_phonology" }
