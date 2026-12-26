@@ -10,7 +10,7 @@ import { SETS, type LexicalSet } from '../phonetics/sets.ts'
 import { listenFor } from '../phonetics/listenFor.ts'
 import { transcribe, type Gap, type Word } from '../phonetics/transcribe.ts'
 import { comparable, familiarWord, mainChanges, shiftsBetween, type Shift } from '../phonetics/vowels.ts'
-import { accentLink, homeLink } from '../router.ts'
+import { HOME_LINK } from '../router.ts'
 
 const SECTIONS = [
   ['overview', 'Overview'], ['chart', 'Vowel shift'], ['vowels', 'Vowel sounds'],
@@ -106,14 +106,14 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
 
   return (
     <article>
-      <p className="back"><a href={homeLink(chosen?.id)}><span aria-hidden="true">← </span>All accents</a></p>
+      <p className="back"><a href={HOME_LINK}><span aria-hidden="true">← </span>All accents</a></p>
       <header className="intro">
         <p className="place">{pack.place}</p>
         <h1>{pack.name}</h1>
         {pack.draftLabel && <p><span className="draft">Draft</span></p>}
         <p className="lead">{pack.tagline}</p>
         {pack.status === 'draft' && <p>This guide is drawn from published descriptions of the accent. If a native speaker sounds different, trust them.</p>}
-        <FromPicker from={from} exclude={pack.id} link={(id) => accentLink(pack.id, id)} />
+        <FromPicker from={chosen} />
       </header>
 
       <nav aria-label="On this page" className="contents">
@@ -173,7 +173,8 @@ export function AccentPage({ entry, from: chosen }: { entry: AccentEntry; from?:
         {from && comparing && (
           <p>Moving from {from.name} to {pack.name}. Hollow circles are your vowels now, and dashed arrows show where they need to go. Each red label gives the sound you make now, then the one to aim for. Vowels in black stay as they are.</p>
         )}
-        {!from && <p>Choose your own accent at the top of the page to see what has to move.</p>}
+        {chosen?.id === pack.id && <p>You chose this as your own accent, so nothing has to move.</p>}
+        {!chosen && <p>Choose your own accent at the top of the page to see what has to move.</p>}
         <VowelChart pack={pack} from={comparing ? from : undefined} />
         <p className="hint">Positions are a simplified sketch based on phonetic symbols, not measurements of real speakers.</p>
 

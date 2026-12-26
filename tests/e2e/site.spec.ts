@@ -16,7 +16,13 @@ const test = base.extend<{ noErrors: void }>({
   }, { auto: true }],
 })
 
-const PAGES = ['#/', ...packs.flatMap(({ id }) => [`#/accent/${id}`, `#/accent/${id}?from=${id === 'rp' ? 'california' : 'rp'}`]), '#/accent/california?from=leeds', '#/nope']
+/** Each page to check, and the visitor's own accent if they've chosen one. */
+const PAGES: [path: string, own?: string][] = [
+  ['#/'], ...packs.flatMap(({ id }): [string, string?][] => [[`#/accent/${id}`], [`#/accent/${id}`, id === 'rp' ? 'california' : 'rp']]),
+  ['#/accent/california', 'leeds'], ['#/accent/leeds', 'leeds'], ['#/nope'],
+]
+/** Starts the test as someone who chose their accent on an earlier visit. */
+const speaks = (page: Page, id: string) => page.addInitScript((own) => localStorage.setItem('my-accent', own), id)
 const h1 = (page: Page) => page.getByRole('heading', { level: 1 })
 
 test('choose an accent, then set a starting accent @smoke', async ({ page }) => {
@@ -27,7 +33,7 @@ test('choose an accent, then set a starting accent @smoke', async ({ page }) => 
   await expect(page).toHaveTitle(/Yorkshire/)
   await expect(page.getByRole('heading', { name: 'Start with these vowels' })).toBeVisible()
   await page.getByLabel(/My own accent/).selectOption('rp')
-  await expect(page).toHaveURL(/from=rp/)
+  await expect(page).toHaveURL(/#\/accent\/leeds$/)
   await expect(page.getByRole('heading', { name: 'What to work on first' })).toBeVisible()
   await expect(page.locator('.vowels summary', { hasText: 'strut' })).toContainText('changes')
   await expect(page.locator('.vowels summary', { hasText: 'nurse' })).toContainText('same as yours')
@@ -57,9 +63,47 @@ test('the starting accents are grouped by region', async ({ page }) => {
   const groups = page.getByLabel(/My own accent/).locator('optgroup')
   expect(await groups.evaluateAll((all) => all.map((g) => (g as HTMLOptGroupElement).label))).toEqual(['Southern England', 'The Midlands', 'Northern England', 'Scotland and Wales', 'US', 'Australia'])
   await expect(groups.locator('option')).toHaveCount(packs.length)
-  await page.goto('./#/accent/australia')
-  await expect(h1(page)).toHaveText('Australian')
-  await expect(groups).toHaveCount(5) // no empty group when the only accent in it is the one on the page
+})
+
+test('my accent is remembered, and stays out of the URL', async ({ page, context }) => {
+  await page.goto('./')
+  const picker = page.getByLabel(/My own accent/)
+  await picker.selectOption('rp')
+  await expect(page).toHaveURL(/\/(#\/)?$/)
+  const later = await context.newPage()
+  await later.goto('./#/accent/leeds?from=california') // an older link: its accent is ignored
+  await expect(later.getByLabel(/My own accent/)).toHaveValue('rp')
+  await expect(later.getByRole('heading', { name: 'What to work on first' })).toBeVisible()
+  await later.getByLabel(/My own accent/).selectOption('')
+  await expect(picker).toHaveValue('') // open tabs keep up
+  await later.reload()
+  await expect(later.getByLabel(/My own accent/)).toHaveValue('')
+})
+
+test('changing my accent adds nothing to the history', async ({ page }) => {
+  await page.goto('./')
+  await page.getByRole('link', { name: /^RP/ }).click()
+  await page.getByLabel(/My own accent/).selectOption('leeds')
+  await page.goBack()
+  await expect(h1(page)).toHaveText(/Learn an accent/)
+  await expect(page.getByLabel(/My own accent/)).toHaveValue('leeds')
+})
+
+test('my accent works for the visit when storage is blocked', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError') } }))
+  await page.goto('./')
+  await page.getByLabel(/My own accent/).selectOption('rp')
+  await page.getByRole('link', { name: /Yorkshire \(Leeds\)/ }).click()
+  await expect(page.getByLabel(/My own accent/)).toHaveValue('rp')
+  await expect(page.getByRole('heading', { name: 'What to work on first' })).toBeVisible()
+})
+
+test("an accent's own speakers are told there is nothing to change", async ({ page }) => {
+  await speaks(page, 'leeds')
+  await page.goto('./#/accent/leeds')
+  await expect(page.getByLabel(/My own accent/)).toHaveValue('leeds')
+  await expect(page.getByText('You chose this as your own accent')).toBeVisible()
+  await expect(page.getByText('Choose your own accent at the top')).toHaveCount(0)
 })
 
 test('pages describe what is here, not what is planned', async ({ page }) => {
@@ -83,7 +127,8 @@ test('only accents that ask for it are labelled as drafts', async ({ page }) => 
 })
 
 test('vowel details open and explain the shift', async ({ page }) => {
-  await page.goto('./#/accent/leeds?from=rp')
+  await speaks(page, 'rp')
+  await page.goto('./#/accent/leeds')
   await page.locator('.vowels summary', { hasText: 'strut' }).click()
   const row = page.locator('.vowels li', { hasText: 'strut' }).first()
   await expect(row.getByText('Mouth shape')).toBeVisible()
@@ -138,7 +183,8 @@ test('the vowel charts are explained, and their comparison can be turned off', a
 })
 
 test('practice sentences say which words to listen for', async ({ page }) => {
-  await page.goto('./#/accent/rp?from=liverpool')
+  await speaks(page, 'liverpool')
+  await page.goto('./#/accent/rp')
   await expect(page.getByText('Pronunciations and sounds to listen for are as RP speakers say them. Highlighted words')).toBeVisible()
   const hint = page.locator('.sentences li .hint', { hasText: 'would' })
   await expect(hint).toHaveText('Listen for: the "u" /ʌ/ in butter, lovely and supper; the "uu" /ʊ/ in would; the "uh" /ə/ in some, butter, for and supper.')
@@ -149,7 +195,8 @@ test('practice sentences say which words to listen for', async ({ page }) => {
 })
 
 test('notation choice applies to the whole page', async ({ page }) => {
-  await page.goto('./#/accent/leeds?from=rp')
+  await speaks(page, 'rp')
+  await page.goto('./#/accent/leeds')
   const first = page.locator('.shifts li').first()
   await expect(first).toContainText('əʊ → oː, say "ohh"')
   await page.getByLabel('Simple', { exact: true }).check()
@@ -193,8 +240,10 @@ test('works with a keyboard alone', async ({ page, isMobile }) => {
   await expect(page.locator('.vowels details').first()).toHaveAttribute('open', '')
 })
 
-for (const path of PAGES) {
-  test(`quality: ${path}`, async ({ page }, info) => {
+for (const [path, own] of PAGES) {
+  const name = own ? `${path} from ${own}` : path
+  test(`quality: ${name}`, async ({ page }, info) => {
+    if (own) await speaks(page, own)
     await page.goto(`./${path}`)
     await expect(h1(page)).toBeVisible()
     if (path.includes('accent')) {
@@ -206,7 +255,7 @@ for (const path of PAGES) {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
     expect(overflow).toBeLessThanOrEqual(0)
     await expect(page.getByRole('button', { name: /^Listen to/ })).toHaveCount(0) // no clips yet, so no broken players
-    const file = `screenshots/${info.project.name}${path.replace(/[^a-z]+/g, '-')}.png`
+    const file = `screenshots/${info.project.name}${name.replace(/[^a-z]+/g, '-')}.png`
     await page.screenshot({ path: file, fullPage: true })
     await info.attach('page', { path: file, contentType: 'image/png' })
   })

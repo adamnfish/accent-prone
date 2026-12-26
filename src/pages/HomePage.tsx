@@ -1,7 +1,7 @@
 import { FromPicker } from '../components/FromPicker.tsx'
 import { accents, REGIONS } from '../packs/index.ts'
 import type { Pack } from '../packs/schema.ts'
-import { accentLink, homeLink } from '../router.ts'
+import { accentLink } from '../router.ts'
 
 export function HomePage({ from }: { from?: Pack }) {
   return (
@@ -26,7 +26,7 @@ export function HomePage({ from }: { from?: Pack }) {
               <ul className="accent-list">
                 {ready.map(({ pack }) => (
                   <li key={pack.id}>
-                    <a href={accentLink(pack.id, from?.id)}>
+                    <a href={accentLink(pack.id)}>
                       <strong>{pack.name}</strong>
                       <span>{pack.draftLabel && <><span className="draft">Draft</span>{' '}</>}{pack.tagline}</span>
                     </a>
@@ -41,7 +41,7 @@ export function HomePage({ from }: { from?: Pack }) {
       <section className="your-accent" aria-labelledby="yours">
         <h2 id="yours">What do you sound like now?</h2>
         <p>This is optional. If one of these is close to your own accent, we'll show what you need to change.</p>
-        <FromPicker from={from} link={homeLink} />
+        <FromPicker from={from} />
       </section>
     </>
   )
