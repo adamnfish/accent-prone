@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { AccentPage } from './pages/AccentPage.tsx'
 import { HomePage } from './pages/HomePage.tsx'
+import { useMyAccent } from './myAccent.ts'
 import { findAccent } from './packs/index.ts'
-import { homeLink, useRoute } from './router.ts'
+import { HOME_LINK, useRoute } from './router.ts'
 
 export function App() {
   const route = useRoute()
-  const from = findAccent(route.from)?.pack
+  const from = findAccent(useMyAccent())?.pack
   const accent = route.page === 'accent' ? findAccent(route.id) : undefined
   const main = useRef<HTMLElement>(null)
   const place = `${route.page}/${route.id ?? ''}`
@@ -24,12 +25,12 @@ export function App() {
     <>
       <button type="button" className="skip" onClick={() => main.current?.focus()}>Skip to content</button>
       <header className="site-header">
-        <a href={homeLink(from?.id)} className="brand">Accent Prone</a>
+        <a href={HOME_LINK} className="brand">Accent Prone</a>
       </header>
       <main ref={main} tabIndex={-1}>
         {accent ? <AccentPage key={accent.pack.id} entry={accent} from={from} />
           : route.page === 'home' ? <HomePage from={from} />
-            : <section className="intro"><h1>We don't have that page</h1><p><a href={homeLink(from?.id)}>Choose an accent</a></p></section>}
+            : <section className="intro"><h1>We don't have that page</h1><p><a href={HOME_LINK}>Choose an accent</a></p></section>}
       </main>
       <footer className="site-footer">
         <p>
