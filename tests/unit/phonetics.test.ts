@@ -146,8 +146,8 @@ describe('variants', () => {
     const pack = withVariants('PRICE', [{ before: 'open', ipa: 'ae' }])
     expect(ipa('my five fire rise nice side time', pack)).toBe('mae faev ˈfaeə ɹaez naɪs saɪd taɪm')
   })
-  it('"vowel" covers only a vowel in the same word', () => {
-    expect(ipa('happy area', withVariants('happY', [{ before: 'vowel', ipa: 'e' }]))).toBe('ˈhæpi ˈɛɹeə')
+  it('"vowel" covers a vowel in the same word, or after "the"', () => {
+    expect(ipa('happy Andy, the area', withVariants('happY', [{ before: 'vowel', ipa: 'e' }]))).toBe('ˈhæpi ˈændi ðe ˈɛɹeə')
   })
   it('matches a vowel before R to the letters before the R', () => {
     const pack = withVariants('NURSE', [{ spelt: ['e'], ipa: 'ɛː' }, { spelt: ['i'], ipa: 'ɪ' }])

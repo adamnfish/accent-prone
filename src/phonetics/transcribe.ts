@@ -107,8 +107,10 @@ function applyRules(input: Phone[], { vowels, rules }: Accent): Phone[] {
       const v = vowels[p.vowel]
       const variant = v.variants.find(({ before, spelt, except }) => !except.includes(p.text ?? '') && (spelt
         ? spelt.some((s) => p.spelling?.some((letters) => letters.includes(s)))
+        // "The" always runs into the next word, as in "the area".
+        : before === 'vowel' ? (sameWord || p.text === 'the') && next?.vowel !== undefined
         : before === 'open' ? !sameWord || next?.vowel !== undefined || next?.raw === 'r' || VOICED_FRICATIVES.has(next?.raw ?? '')
-        : sameWord && next !== undefined && (before === 'nasal' ? next.raw === 'm' || next.raw === 'n' : before === 'voiceless' ? VOICELESS.has(next.raw) : before === 'vowel' ? next.vowel !== undefined : next.raw === before)))
+        : sameWord && next !== undefined && (before === 'nasal' ? next.raw === 'm' || next.raw === 'n' : before === 'voiceless' ? VOICELESS.has(next.raw) : next.raw === before)))
       out.push({ ...p, ipa: variant?.ipa ?? v.ipa, respell: variant?.respell ?? v.respell })
       return
     }
