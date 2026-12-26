@@ -53,6 +53,13 @@
 - H is dropped in most conversation, but the guides keep it.
 - Least certain: the mouth-position cues, which don't come from the study, and how strongly to round "nurse".
 
+## East London
+
+- The first accent to use the dropped H, "fink" and "miwk" rules. The whole page describes a traditional accent, so younger Londoners will sound different.
+- "Old" and "goal" have their own vowel before L. Words where a syllable starts with the L ("holy", "slowly") are listed as exceptions, and rarer ones may be missing.
+- "Feel" and "fill", or "fool" and "full", can sound alike. The page says so, but the guides keep them apart.
+- Least certain: how strongly to glide "fleece" and "goose", and whether "mouth" should be completely flat.
+
 ## Stress
 
 - About 200 words now have separate British and American stress ("ballet", "cafe", "resource"). Words both countries say both ways, such as "import", are not split.

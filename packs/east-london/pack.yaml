@@ -1,0 +1,78 @@
+id: east-london
+name: East London
+region: UK
+place: The East End, and nearby parts of Essex such as Dagenham
+status: draft
+draftLabel: true
+tagline: Wide, sliding vowels, swallowed Ts, and "fink" for "think"
+summary:
+  - This is the traditional London accent often called Cockney, at everyday strength. You'll hear it in the East End and out into Essex, more from older speakers than younger ones.
+  - Long vowels start lower and travel further than in RP. The consonants matter just as much, because T, H, L and "th" all change.
+anchor:
+  text: My mate's out, but he'll be home later.
+  why: It has the wide glides of "my", "mate" and "home", the flat vowel of "out", and the swallowed T of "but" and "later".
+posture:
+  placement: Bright and forward, with a little sound in the nose.
+  jaw: Busy. It drops for the start of "face", "goat" and "price", then closes quickly.
+  lips: Fairly relaxed. They round firmly for "thought" and for an L at the end of a word.
+  tongue: Low and forward to start most glides. The tip often stays down where RP would tap out a T or an L.
+signature: [FACE, PRICE, MOUTH, GOAT, THOUGHT]
+vowels:
+  KIT: { ipa: ɪ, respell: i, shape: "Tongue high and forward but loose. Short.", examples: [kit, ship, listen] }
+  DRESS: { ipa: ɛ, narrow: ɛ̝, respell: e, shape: "Tongue forward, jaw a little more closed than in RP. Short.", examples: [dress, bed, many] }
+  TRAP: { ipa: æ, narrow: æ̝, respell: a, shape: "Tongue low and forward, jaw not quite as open as in RP. Short.", examples: [trap, back, man], tip: "It can sit close to \"dress\", and it stretches before a D or N, as in \"bad\" and \"man\"." }
+  LOT: { ipa: ɒ, respell: o, shape: "Low and back, jaw open, lips lightly rounded. Short.", examples: [lot, stop, what] }
+  STRUT: { ipa: ʌ, narrow: ɐ̟, respell: u, shape: "Jaw open, tongue low and further forward than in RP. Short.", examples: [strut, cup, love], tip: "Strong accents bring it close to the \"a\" in Yorkshire \"cat\"." }
+  FOOT: { ipa: ʊ, respell: uu, shape: "Tongue high and slightly back, lips softly rounded. Short.", examples: [foot, put, good] }
+  BATH: { ipa: ɑː, respell: ahh, shape: "Tongue low and right at the back, jaw open. Long.", examples: [bath, dance, laugh] }
+  CLOTH: { ipa: ɒ, respell: o, shape: "The same as \"lot\". Short and lightly rounded.", examples: [cloth, off, coffee] }
+  NURSE: { ipa: ɜː, respell: uhh, shape: "Tongue in the middle, lips relaxed. Long, with no R.", examples: [nurse, bird, work] }
+  FLEECE: { ipa: əi, respell: uhee, shape: "Start with a quick \"uh\", then slide up to \"ee\".", examples: [fleece, see, people], tip: "Keep the start light. Before a final L, as in \"feel\", it shortens and sounds close to \"fill\"." }
+  FACE: { ipa: æɪ, respell: aee, shape: "Start with the open vowel of \"trap\", then glide up.", examples: [face, day, great], tip: "To an RP ear, \"mate\" is on the way to \"might\"." }
+  PALM: { ipa: ɑː, respell: ahh, shape: "Tongue low and right at the back, jaw open. Long.", examples: [palm, father, calm] }
+  THOUGHT: { ipa: oː, respell: aww, shape: "Round the lips firmly and raise the back of the tongue. Long.", examples: [thought, water, talk], tip: "At the end of a word, as in \"law\", let it open into \"uh\"." }
+  GOAT:
+    ipa: ʌʊ
+    narrow: ɐʊ
+    respell: ow
+    shape: "Start with the open vowel of \"strut\", then glide up and back."
+    examples: [goat, home, know]
+    tip: Keep the lips fairly loose at the end.
+    variants:
+      - { before: l, except: [holy, holier, holiest, holiness, polo, solo, solos, polar, solar, molar, molars, cola, poland, roland, nolan, ebola, angola, motorola, slowly, lowly, narrowly, colon, colons, foliage, polio, portfolio, portfolios, petroleum], ipa: ɒʊ, respell: oh, note: "Before L, as in \"old\" and \"goal\", start further back with rounded lips. So \"goal\" doesn't have the vowel of \"go\"." }
+  GOOSE: { ipa: əʉ, respell: uhoo, shape: "Start with a quick \"uh\", then slide up to a forward \"oo\".", examples: [goose, food, blue], tip: "Before a final L, as in \"school\", it stays back and sounds close to \"full\"." }
+  PRICE: { ipa: ɑɪ, respell: ahee, shape: "Start low and at the back of the mouth, then glide up and forward.", examples: [price, my, high], tip: "Strong accents round the lips at the start, so \"nice\" heads towards \"noice\"." }
+  CHOICE: { ipa: ɔɪ, narrow: ɔ̝ɪ, respell: oy, shape: "Start with rounded lips and the back of the tongue raised, then glide forward.", examples: [choice, boy, noise] }
+  MOUTH: { ipa: æː, narrow: æ̝ː, respell: aa, shape: "Take the vowel of \"trap\" and hold it, with little or no glide.", examples: [mouth, now, house], tip: "Some speakers add a small \"uh\" or \"oo\" at the end. Don't start it at the back." }
+  NEAR: { ipa: ɪə, respell: eeuh, shape: "Start near \"ee\", then relax to \"uh\". No R.", examples: [near, here, beer] }
+  SQUARE: { ipa: eə, respell: ehuh, shape: "Start a little higher than \"dress\", then relax to \"uh\". No R.", examples: [square, hair, where], tip: "In the middle of a phrase, one long steady vowel is common too." }
+  START: { ipa: ɑː, respell: ahh, shape: "Tongue low and right at the back, jaw open. Long, with no R.", examples: [start, car, heart] }
+  NORTH: { ipa: oː, respell: aww, shape: "Round the lips firmly and raise the back of the tongue. Long, with no R.", examples: [north, short, warm] }
+  FORCE: { ipa: oː, respell: aww, shape: "The same as \"north\".", examples: [force, four, door], tip: "At the end of a word, as in \"door\", let it open into \"uh\"." }
+  CURE: { ipa: oː, respell: aww, shape: "The same as \"north\".", examples: [cure, tour, pure] }
+  happY: { ipa: i, respell: ee, shape: "A light \"ee\". Strong accents slide into it from \"uh\".", examples: [happy, city, coffee] }
+  lettER: { ipa: ə, narrow: ɐ, respell: uh, shape: "Relaxed, with the jaw a little more open than in RP. No R.", examples: [letter, sugar, doctor], tip: "At the end of a phrase it can open right up, close to \"strut\"." }
+  commA: { ipa: ə, respell: uh, shape: "Completely relaxed. Barely open the mouth.", examples: [comma, about, sofa] }
+rules: { hDropping: true, thFronting: true, lVocalisation: true, glottalT: widespread, gDropping: true }
+consonants:
+  - { name: Swallowed T, detail: "Between vowels and at the end of a word, catch the T in your throat instead of tapping the tongue. The phonetic symbol is ʔ.", examples: [water, better, what] }
+  - { name: Dropped H, detail: "Leave it off in casual speech. Speakers often bring it back for emphasis.", examples: [house, happy, behind] }
+  - { name: "F and V for \"th\"", detail: "\"Think\" becomes \"fink\" and \"brother\" becomes \"bruvver\". At the start of small words like \"the\" and \"that\", keep the usual sound or make it close to a D.", examples: [think, mouth, brother] }
+  - { name: L that turns into W, detail: "At the end of a word or before a consonant, round the lips and leave the tongue tip down.", examples: [milk, feel, people] }
+  - { name: "\"Ch\" for T plus \"y\"", detail: "\"Tuesday\" starts like \"choose\", and \"duty\" starts like \"jewel\". Our guides don't show this.", examples: [Tuesday, tune, duty] }
+  - { name: "\"In\" for \"ing\"", detail: "The ending is usually \"in\". \"Nothing\" and \"something\" can end in \"ink\" instead.", examples: [working, going] }
+melody:
+  - Hit the stressed words hard and let the small words tumble out between them.
+  - Statements usually fall firmly at the end. Stretch the last stressed vowel so its glide can be heard.
+sentences:
+  - { id: mate, text: "Wait for Jake, mate, the train's late again.", focus: [FACE], note: "Every one of these starts with an open mouth." }
+  - { id: house, text: "I found out about the house down south.", focus: [MOUTH, PRICE], note: "Keep \"found\", \"out\" and \"down\" flat and forward." }
+  - { id: home, text: "Don't go home on your own, Joan.", focus: [GOAT] }
+  - { id: cold, text: "The old man told me it was cold on the coast.", focus: [GOAT, TRAP], note: "\"Old\", \"told\" and \"cold\" start further back than \"coast\"." }
+  - { id: water, text: "I thought I ordered a bottle of water for my daughter.", focus: [THOUGHT, NORTH], note: "Swallow the T in \"bottle\", \"water\" and \"daughter\"." }
+  - { id: brother, text: "My brother thinks nothing of a month up north.", focus: [STRUT, NORTH], note: "Turn each \"th\" into F or V, but leave \"the\" alone." }
+  - { id: shoes, text: "These new shoes are easy to lose.", focus: [GOOSE, FLEECE], note: "Give each long vowel its quick \"uh\" at the start." }
+listening:
+  - { title: "IDEA: a speaker from Dagenham and south London", url: "https://www.dialectsarchive.com/england-42" }
+sources:
+  - { title: "Wikipedia: Cockney", url: "https://en.wikipedia.org/wiki/Cockney" }

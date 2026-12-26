@@ -14,6 +14,7 @@ const leeds = byId.leeds!
 const liverpool = byId.liverpool!
 const cali = byId.california!
 const valleys = byId.valleys!
+const eastLondon = byId['east-london']!
 const words = (text: string, pack: Pack) => transcribe(text, pack, lexicon).filter((t): t is Word => t.kind === 'word')
 const ipa = (text: string, pack: Pack) => words(text, pack).map((w) => w.ipa).join(' ')
 const withRules = (rules: Partial<Pack['rules']>): Pack => ({ ...rp, rules: { ...rp.rules, ...rules } })
@@ -64,6 +65,9 @@ describe('transcribe', () => {
     [valleys, 'Come home, love.', 'kəm hoːm ləv'],
     [valleys, 'My nurse is working at the house.', 'məɪ nøːs ɪz ˈwøːkɪn ət ðə həʊs'],
     [valleys, 'A last dance near the door.', 'ə laːst dans niːə ðə doː'],
+    [eastLondon, 'My brother thinks the bottle is old.', 'mɑɪ ˈbɹʌvə fɪŋks ðə ˈbɒʔəl ɪz ɒʊod'],
+    [eastLondon, 'Put the milk outside the house.', 'pʊʔ ðə mɪok ˈæːʔˈsɑɪd ðə æːs'],
+    [eastLondon, 'Slowly go home.', 'ˈslʌʊli ɡʌʊ ʌʊm'],
     [cali, 'New water in the car.', 'nu ˈwɑɾɚ ɪn ðə kɑɹ'],
     [cali, 'My hand and bad back.', 'maɪ hɛənd ənd bæd bæk'],
     [cali, 'A very happy hurry.', 'ə ˈvɛɹi ˈhæpi ˈhɝi'],
