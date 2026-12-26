@@ -66,6 +66,13 @@
 - "Bad", "man" and "bag" are stretched, but the guides don't show it because our dictionary can't separate them from words like "family".
 - Least certain: how far to lower the final "uh" in "letter", and how often to tap T.
 
+## Southern US
+
+- Southern accents vary by region, age and community. The page describes a modern, inland accent that pronounces R, and says so.
+- "Pen" sounds like "pin" and "ride" loses its glide, while "right" keeps it. Both come from rules that look at the next sound.
+- The dictionary puts some words like "cost" and "boss" with "lot". The pack moves the common ones to "cloth", but others are likely.
+- Least certain: how much to stretch short vowels. The guides use plain symbols and leave the drawl to the notes.
+
 ## Stress
 
 - About 200 words now have separate British and American stress ("ballet", "cafe", "resource"). Words both countries say both ways, such as "import", are not split.

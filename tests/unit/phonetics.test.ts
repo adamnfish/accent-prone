@@ -16,6 +16,7 @@ const cali = byId.california!
 const valleys = byId.valleys!
 const eastLondon = byId['east-london']!
 const australia = byId.australia!
+const southernUs = byId['southern-us']!
 const words = (text: string, pack: Pack) => transcribe(text, pack, lexicon).filter((t): t is Word => t.kind === 'word')
 const ipa = (text: string, pack: Pack) => words(text, pack).map((w) => w.ipa).join(' ')
 const withRules = (rules: Partial<Pack['rules']>): Pack => ({ ...rp, rules: { ...rp.rules, ...rules } })
@@ -72,6 +73,8 @@ describe('transcribe', () => {
     [australia, 'No mate, the car is over there.', 'nəʉ mæɪt ðə kɐːɹ ɪz ˈəʉvə ðeː'],
     [australia, "I can't dance on the old demand.", 'ɑe kɐːnt dæns ɔn ði ɔʊld dɪˈmænd'],
     [australia, 'He waited for water.', 'hiː ˈwæɪɾəd fə ˈwoːɾə'],
+    [southernUs, 'My wife tried ten nice pies.', 'maː waɪf tɹaːd tɪn naɪs paːz'],
+    [southernUs, 'The boss said nothing on Friday.', 'ðə bɔs sɛd ˈnʌθɪn ɔn ˈfɹaːɾi'],
     [cali, 'New water in the car.', 'nu ˈwɑɾɚ ɪn ðə kɑɹ'],
     [cali, 'My hand and bad back.', 'maɪ hɛənd ənd bæd bæk'],
     [cali, 'A very happy hurry.', 'ə ˈvɛɹi ˈhæpi ˈhɝi'],
