@@ -79,6 +79,13 @@
 - H is often dropped, but the guides keep it.
 - Least certain: the melody, which published descriptions disagree about, and which words have a long "bath" vowel.
 
+## Scottish (Edinburgh)
+
+- "Fern", "fir" and "fur" have different vowels. The pack works out which from the spelling, so it needed no change to the dictionary. Words with unusual spellings can go wrong.
+- "Five" and "nice" have different vowels, which depends on the next sound. "Tied" should follow "tie" but the guides treat it like "tide".
+- The dictionary doesn't record "wh" or the sound in "loch", so the guides leave them out and the notes describe them.
+- Least certain: the final vowel of "happy", and how many younger speakers still separate "fir" and "fur".
+
 ## Stress
 
 - About 200 words now have separate British and American stress ("ballet", "cafe", "resource"). Words both countries say both ways, such as "import", are not split.

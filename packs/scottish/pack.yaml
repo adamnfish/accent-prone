@@ -1,0 +1,86 @@
+id: scottish
+name: Scottish (Edinburgh)
+region: UK
+place: Edinburgh and the towns around it
+status: draft
+draftLabel: true
+tagline: Pure vowels, a clear R, and three different sounds in "fern", "fir" and "fur"
+summary:
+  - This is a clear, educated Edinburgh accent, sometimes called Standard Scottish English. Glasgow, Aberdeen and the Highlands all sound different, and so does Edinburgh's own broader speech.
+  - There are fewer vowels than in most English accents, so "pull" and "pool" sound the same. Every R is pronounced, and the vowels before it stay distinct.
+anchor:
+  text: The first person in the world to go home.
+  why: It has the three R vowels of "first", "person" and "world", the pure "oh" of "go" and "home", and a clear R in each.
+posture:
+  placement: Forward and crisp, just behind the teeth.
+  jaw: Fairly firm. It moves quickly and doesn't hang open.
+  lips: Neat and active, with little spreading.
+  tongue: Forward for "goose" and "foot", with the tip ready to touch behind the teeth for R.
+signature: [NURSE, GOAT, FACE, GOOSE, FOOT]
+vowels:
+  KIT: { ipa: ɪ, narrow: ɪ̞, respell: i, shape: "Tongue forward but loose, jaw a little lower than in RP. Short.", examples: [kit, ship, listen], tip: "Strong accents lower it further, so \"fish\" heads towards \"fesh\"." }
+  DRESS: { ipa: ɛ, respell: e, shape: "Tongue forward, jaw half open. Short.", examples: [dress, bed, many] }
+  TRAP: { ipa: a, narrow: ä, respell: a, shape: "Tongue low and central, jaw open.", examples: [trap, hand, cat], tip: "\"Sam\" and \"psalm\" sound the same." }
+  LOT: { ipa: ɔ, respell: o, shape: "Tongue back, jaw half open, lips rounded.", examples: [lot, stop, what] }
+  STRUT: { ipa: ʌ, respell: u, shape: "Tongue pulled back, jaw half open, lips relaxed. Short.", examples: [strut, cup, love] }
+  FOOT: { ipa: u, narrow: ʉ, respell: oo, shape: "The same as \"goose\": tongue high and well forward, lips rounded. Short.", examples: [foot, put, good], tip: "\"Pull\" and \"pool\" sound the same, and so do \"look\" and \"Luke\"." }
+  BATH: { ipa: a, narrow: ä, respell: a, shape: "The same vowel as \"trap\".", examples: [bath, dance, laugh] }
+  CLOTH: { ipa: ɔ, respell: o, shape: "The same as \"lot\".", examples: [cloth, off, coffee] }
+  NURSE:
+    ipa: ʌɹ
+    respell: ur
+    shape: "When it's spelt with a U or O, as in \"nurse\" and \"word\", say the vowel of \"strut\", then a clear R."
+    examples: [nurse, fur, work]
+    tip: "Keep the vowel and the R as two separate sounds."
+    variants:
+      - { spelt: [e], ipa: ɛɹ, respell: err, note: "When it's spelt with an E, as in \"fern\", \"her\" and \"learn\", say the vowel of \"dress\", then R." }
+      - { spelt: [i, y], ipa: ɪɹ, respell: irr, note: "When it's spelt with an I, as in \"fir\", \"bird\" and \"first\", say the vowel of \"kit\", then R. Many speakers use the vowel of \"fur\" here instead." }
+  FLEECE: { ipa: i, respell: ee, shape: "Tongue high and forward, lips spread. Pure, with no glide.", examples: [fleece, see, people], tip: "Keep it short in words like \"need\" and \"feet\", and longer at the end of a word or before V, Z or R." }
+  FACE: { ipa: e, respell: ay, shape: "Tongue forward at middle height. Hold it still, with no glide.", examples: [face, day, great] }
+  PALM: { ipa: a, narrow: ä, respell: a, shape: "The same vowel as \"trap\".", examples: [palm, father, half] }
+  THOUGHT: { ipa: ɔ, respell: o, shape: "The same as \"lot\".", examples: [thought, law, water], tip: "\"Cot\" and \"caught\" sound the same for most speakers, though not all." }
+  GOAT: { ipa: o, respell: oh, shape: "Round the lips, set the tongue back at middle height, and hold it still.", examples: [goat, home, know] }
+  GOOSE: { ipa: u, narrow: ʉ, respell: oo, shape: "Tongue high and well forward, lips rounded. Pure, with no glide.", examples: [goose, food, blue] }
+  PRICE:
+    ipa: ʌɪ
+    respell: uy
+    shape: "Start with the vowel of \"strut\", then glide up quickly. Short."
+    examples: [price, time, side]
+    variants:
+      - { before: open, ipa: ae, respell: eye, note: "At the end of a word, or before V, Z, R or \"uh\", as in \"my\", \"five\" and \"fire\", make it longer and start with the vowel of \"trap\". \"Tied\" has this sound too, because it comes from \"tie\"." }
+  CHOICE: { ipa: ɔɪ, respell: oy, shape: "Start back with rounded lips, then glide forward.", examples: [choice, boy, noise] }
+  MOUTH: { ipa: ʌʉ, respell: uoo, shape: "Start with the vowel of \"strut\", then glide up to an \"oo\" made well forward.", examples: [mouth, now, house] }
+  NEAR: { ipa: iɹ, respell: eer, shape: "Say a pure \"ee\", then a clear R.", examples: [near, here, beer] }
+  SQUARE: { ipa: eɹ, respell: air, shape: "Say the vowel of \"face\", then a clear R.", examples: [square, hair, where] }
+  START: { ipa: aɹ, narrow: äɹ, respell: ar, shape: "Say the vowel of \"trap\", then a clear R.", examples: [start, car, heart] }
+  NORTH: { ipa: ɔɹ, respell: or, shape: "Say the vowel of \"lot\", then a clear R.", examples: [north, short, warm] }
+  FORCE: { ipa: oɹ, respell: ohr, shape: "Say the vowel of \"goat\", then a clear R.", examples: [force, four, door], tip: "So \"hoarse\" and \"horse\" sound different." }
+  CURE: { ipa: uɹ, narrow: ʉɹ, respell: oor, shape: "Say the vowel of \"goose\", then a clear R.", examples: [cure, tour, poor] }
+  happY: { ipa: i, respell: ee, shape: "A short, light \"ee\".", examples: [happy, city, coffee], tip: "Many speakers use the vowel of \"face\" instead, so \"happy\" ends in \"ay\"." }
+  lettER: { ipa: əɹ, narrow: ɜɹ, respell: uhr, shape: "A relaxed \"uh\", then a clear R.", examples: [letter, sugar, doctor] }
+  commA: { ipa: ə, respell: uh, shape: "Relaxed, with the jaw a little open.", examples: [comma, about, sofa] }
+rules: { pronouncedR: true }
+exceptions: { poor: CURE, poorer: CURE, poorly: CURE, sure: CURE, surely: CURE, for: NORTH, important: FORCE, scoring: FORCE, afford: FORCE, supporter: FORCE, forced: FORCE, forces: FORCE, tories: FORCE, historian: FORCE, memorial: FORCE }
+consonants:
+  - { name: Clear R, detail: "Say every R that's written. Between vowels it's often one quick tap of the tongue, and elsewhere it can be smooth. Save the rolled R for special effect.", examples: [car, very, first] }
+  - { name: "Breathy \"wh\"", detail: "Blow a little air before the W, so \"which\" and \"witch\" sound different. Our guides don't show this.", examples: [what, where, white] }
+  - { name: "The sound in \"loch\"", detail: "Raise the back of the tongue as if for K, but let the air scrape through. Our guides write it as a K.", examples: [loch] }
+  - { name: Dark L, detail: "Pull the back of the tongue up for every L, even at the start of a word.", examples: [like, milk, feel] }
+  - { name: Swallowed T, detail: "Common in casual speech, when T follows a vowel. Our guides keep the T, to suit careful speech.", examples: [water, better, that] }
+melody:
+  - Let the pitch step down through the phrase, with a clear fall on the last stressed word.
+  - Keep stressed syllables short and crisp, except where the vowel comes before V, Z or R or ends the word.
+sentences:
+  - { id: bird, text: "The girl heard the first bird early on Thursday.", focus: [NURSE], note: "Three different vowels: \"girl\", \"first\" and \"bird\", then \"heard\" and \"early\", then \"Thursday\"." }
+  - { id: home, text: "Don't go home alone on the old road.", focus: [GOAT], note: "Hold every \"oh\" completely still." }
+  - { id: book, text: "Look, the good cook took two blue books.", focus: [FOOT, GOOSE], note: "Every one of these has the same vowel." }
+  - { id: day, text: "They made a great cake for the same day.", focus: [FACE] }
+  - { id: five, text: "I tried to buy five nice pies in time.", focus: [PRICE], note: "\"I\", \"buy\" and \"five\" are longer and more open than \"nice\" and \"time\"." }
+  - { id: door, text: "Four more horses stood at the north door.", focus: [FORCE, NORTH], note: "\"Horses\" and \"north\" are more open than \"four\", \"more\" and \"door\"." }
+  - { id: hand, text: "My father had half a glass in his hand.", focus: [TRAP, BATH, PALM], note: "One vowel does all the work." }
+listening:
+  - { title: "IDEA: a young speaker from Edinburgh", url: "https://www.dialectsarchive.com/scotland-23" }
+  - { title: "IDEA: a second speaker from Edinburgh", url: "https://www.dialectsarchive.com/scotland-24" }
+sources:
+  - { title: "Wikipedia: Scottish English", url: "https://en.wikipedia.org/wiki/Scottish_English" }
+  - { title: "Wikipedia: Scottish vowel length rule", url: "https://en.wikipedia.org/wiki/Scottish_vowel_length_rule" }
