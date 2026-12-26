@@ -31,7 +31,7 @@ Switches under `rules`, all off unless you set them:
 | `tFlapping` | "water" with a tapped T |
 | `glottalT` | `none`, `final` ("late") or `widespread` (also "water") |
 | `softStops` | K in "back" rasps and T in "right" hisses |
-| `hardNG` | "long" ends in a real G |
+| `hardNG` | "long" ends in a real G, and "singer" rhymes with "finger" |
 | `hDropping`, `gDropping`, `thFronting`, `lVocalisation` | "'ouse", "goin'", "fink", "miwk" |
 
 Use `exceptions` to move single words to another group, such as `half: PALM` in Leeds. Use a sentence's `overrides` for anything the rules can't produce.
