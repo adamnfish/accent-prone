@@ -17,12 +17,12 @@ export function HomePage({ from }: { from?: Pack }) {
 
       <section aria-labelledby="choose">
         <h2 id="choose">Which accent do you want to practise?</h2>
-        {REGIONS.map((region) => {
+        {REGIONS.map((region, i) => {
           const ready = accents.filter((a) => a.pack.region === region)
           if (!ready.length) return null
           return (
-            <section key={region} className="region" aria-labelledby={`region-${region}`}>
-              <h3 id={`region-${region}`}>{region}</h3>
+            <section key={region} className="region" aria-labelledby={`region-${i}`}>
+              <h3 id={`region-${i}`}>{region}</h3>
               <ul className="accent-list">
                 {ready.map(({ pack }) => (
                   <li key={pack.id}>

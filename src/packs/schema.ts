@@ -45,7 +45,7 @@ export const rulesSchema = z.strictObject({
 export const packSchema = z.strictObject({
   id: text.regex(/^[a-z0-9-]+$/),
   name: text,
-  region: z.enum(['UK', 'US', 'Australia']),
+  region: z.enum(['Southern England', 'The Midlands', 'Northern England', 'Scotland and Wales', 'US', 'Australia']),
   place: text,
   /** Lower numbers are listed first. Packs with the same number are listed by name. */
   order: z.number().int().default(100),
