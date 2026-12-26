@@ -99,6 +99,9 @@ describe('transcribe', () => {
     expect(ipa('thirty', rp)).toBe('ˈθɜːti')
     expect(ipa('thirty', cali)).toBe('ˈθɝɾi')
   })
+  it('only taps T and D inside a word or at its end', () => {
+    expect(ipa('go to the demand, get a red apple', cali)).toBe('ɡoʊ tə ðə dɪˈmɛənd ɡɛɾ ə ɹɛd ˈæpəl')
+  })
   it('never stresses "uh"', () => {
     const bad = [...lexicon].filter(([word, code]) => word !== 'the' && code.includes("'2"))
     expect(bad.map(([w]) => w)).toEqual([])
@@ -134,6 +137,22 @@ describe('single rules', () => {
     [{ gDropping: true }, 'going king', 'ˈɡəʊɪn kɪŋ'],
     [{ hardNG: true }, 'singer finger sings length think', 'ˈsɪŋɡə ˈfɪŋɡə sɪŋɡz lɛŋkθ θɪŋk'],
   ])('%o: %s', (rules, text, expected) => expect(ipa(text, withRules(rules))).toBe(expected))
+})
+
+describe('variants', () => {
+  const withVariants = (set: LexicalSet, variants: Partial<Pack['vowels']['KIT']['variants'][number]>[]): Pack =>
+    ({ ...rp, vowels: { ...rp.vowels, [set]: { ...rp.vowels[set], variants: variants.map((v) => ({ except: [], respell: 'x', note: 'x', ...v })) } } }) as Pack
+  it('"open" covers the end of a word, vowels, V, Z and R', () => {
+    const pack = withVariants('PRICE', [{ before: 'open', ipa: 'ae' }])
+    expect(ipa('my five fire rise nice side time', pack)).toBe('mae faev ˈfaeə ɹaez naɪs saɪd taɪm')
+  })
+  it('"vowel" covers only a vowel in the same word', () => {
+    expect(ipa('happy area', withVariants('happY', [{ before: 'vowel', ipa: 'e' }]))).toBe('ˈhæpi ˈɛɹeə')
+  })
+  it('matches a vowel before R to the letters before the R', () => {
+    const pack = withVariants('NURSE', [{ spelt: ['e'], ipa: 'ɛː' }, { spelt: ['i'], ipa: 'ɪ' }])
+    expect(ipa('nurse service whirled heard journey', pack)).toBe('nɜːs ˈsɛːvɪs wɪld hɛːd ˈdʒɜːni')
+  })
 })
 
 describe('shifts', () => {

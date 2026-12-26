@@ -59,7 +59,11 @@ export function layoutChart(pack: Pack, from: Pack | undefined, gliding: boolean
     requests.push({ key, word: word(s.set), ipa: `${s.from} → ${s.to}`, moved: true, target })
   }
   const circles = [...dots.map((d) => ({ at: d.at, r: 8 })), ...moves.map((m) => ({ at: m.a, r: 13 }))]
-  return { dots, glides, moves, labels: arrange(requests, moves.filter((m) => m.far), glides, circles) }
+  const arrows = moves.filter((m) => m.far)
+  const labels = arrange(requests, arrows, glides, circles)
+  // On a crowded chart, look further out for spots that leave every arrow in view.
+  const crowded = labels.some((l) => [...arrows, ...glides].some((line) => covered(line, l.box) > 0))
+  return { dots, glides, moves, labels: crowded ? arrange(requests, arrows, glides, circles, true) : labels }
 }
 
 const between = ({ a, b }: Line, t: number): Spot => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t })
@@ -84,14 +88,15 @@ const LINE_HEIGHT = 25
 const LEADER_FROM = 16
 
 /** Tries many spots around each vowel or arrow and keeps the one that hides least and sits closest. */
-function arrange(requests: Request[], moves: Line[], glides: Line[], circles: { at: Spot; r: number }[]): Label[] {
+function arrange(requests: Request[], moves: Line[], glides: Line[], circles: { at: Spot; r: number }[], wide = false): Label[] {
+  const distances = wide ? [14, 19, 24, 32, 40, 50, 60, 72, 85, 100, 115, 150, 190, 240] : [14, 24, 40, 60, 85, 115]
   const edges = CORNERS.map((a, i) => ({ a, b: CORNERS[(i + 1) % CORNERS.length]! }))
   const options = requests.map((request) => {
     const width = [...`${request.word} ${request.ipa}`.normalize('NFC')].length * 11.5 + 6
     const isArrow = request.target.a.x !== request.target.b.x || request.target.a.y !== request.target.b.y
     return (isArrow ? [0.5, 0.35, 0.65, 0.2, 0.8] : [0]).flatMap((t) => {
       const p = between(request.target, t)
-      return [14, 24, 40, 60, 85, 115].flatMap((d) => [-1, -0.5, 0, 0.5, 1].flatMap((i) => [-1, -0.5, 0, 0.5, 1].flatMap((j) => {
+      return distances.flatMap((d) => [-1, -0.5, 0, 0.5, 1].flatMap((i) => [-1, -0.5, 0, 0.5, 1].flatMap((j) => {
         if (Math.max(Math.abs(i), Math.abs(j)) < 1) return []
         const x = p.x + i * (width / 2 + d)
         const y = p.y + j * (LINE_HEIGHT / 2 + d)
@@ -99,6 +104,7 @@ function arrange(requests: Request[], moves: Line[], glides: Line[], circles: { 
         if (box.left < 2 || box.right > W - 2 || box.top < 32 || box.bottom > H - 2) return []
         // "High" and "Low" sit in the left margin.
         if (box.left < 54 && [76, 396].some((level) => Math.abs(y - level) < 30)) return []
+        if (wide && [...moves, ...glides].some((line) => covered(line, box) > 0)) return []
         const reach = gap(box, p)
         const leader = reach > LEADER_FROM ? { a: nearest(box, p), b: p } : undefined
         const cost = reach + Math.abs(t - 0.5) * (isArrow ? 10 : 0) + (leader ? 12 : 0)
@@ -110,7 +116,7 @@ function arrange(requests: Request[], moves: Line[], glides: Line[], circles: { 
           + (circles.some((c) => gap(box, c.at) < reach - 4 && !onTarget(request.target, c.at)) ? 15 : 0)
         return [{ box, leader, cost }]
       })))
-    }).sort((a, b) => a.cost - b.cost).slice(0, 120)
+    }).sort((a, b) => a.cost - b.cost).slice(0, wide ? 400 : 120)
   })
   const clash = (a: { box: Box; leader?: Line }, b: { box: Box; leader?: Line }) =>
     (overlaps(a.box, b.box) ? 1000 : 0)

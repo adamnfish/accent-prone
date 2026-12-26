@@ -41,9 +41,10 @@ export const precise = (v: Vowel) => v.narrow ?? v.ipa
 
 /**
  * American transcriptions leave out length marks by convention, so a missing mark there says
- * nothing about length. Only compare length when both accents use it.
+ * nothing about length. Only compare length when both accents use it. One or two marks, as on the
+ * Southern US "my", don't count as using it.
  */
-const marksLength = (p: Pack) => SETS.some((s) => p.vowels[s].ipa.includes('ː'))
+const marksLength = (p: Pack) => SETS.filter((s) => p.vowels[s].ipa.includes('ː')).length > 2
 export function comparable(a: Pack, b: Pack): (ipa: string) => string {
   return marksLength(a) === marksLength(b) ? (ipa) => ipa : (ipa) => ipa.replaceAll('ː', '')
 }
