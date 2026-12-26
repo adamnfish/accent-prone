@@ -135,6 +135,16 @@ function encode(ph: Phone[], vowel: (i: number, n: number) => string, softYod: (
   return out
 }
 
+/** "Wanted" and "horses" end in the weak "i", whichever symbol the dictionaries chose. The end of "thirty" is never stressed. */
+function weakEnding(word: string, code: string): string {
+  const ending = /[td]ed$/.test(word) ? /(?<=[td])[A2](?=d$)/ : /es$/.test(word) ? /(?<=[szʃʒʧʤ])[A2](?=z$)/ : undefined
+  const relaxed = code.replaceAll(`,${CODE.happY}`, CODE.happY)
+  return ending ? relaxed.replace(ending, WEAK_KIT) : relaxed
+}
+
+/** How many T sounds an American variant writes as D, as in "thirdy". */
+const tapped = (ph: Phone[], rp: string[]) => Math.max(0, rp.filter((x) => x === 't').length - ph.filter((x) => x.p === 'T').length)
+
 const stressOf = (ph: Phone[]) => ph.filter(isCmuVowel).map((x) => x.stress)
 const withStress = (ph: Phone[], stress: string[]) => {
   let n = 0
@@ -146,14 +156,17 @@ export function buildLexicon(): Map<string, string> {
   const cmu = readCmu()
   const brit = readBritfone()
   const out = new Map<string, string>()
-  const both = (british: string, american: string) => (british === american ? british : `${british}|${american}`)
+  const both = (word: string, ...codes: [string, string]) => {
+    const [british, american] = codes.map((c) => weakEnding(word, c)) as [string, string]
+    return british === american ? british : `${british}|${american}`
+  }
   /** Words whose stress differs, so that "cafes" can follow "cafe". */
   const moved = new Map<string, { british: string[]; american: string[] }>()
 
   for (const [word, usVariants] of cmu) {
     for (const { phones: rp, stress } of brit.get(word) ?? []) {
       const rpVowels = rp.flatMap((x, i) => (RP_VOWEL.test(x) ? [{ v: x, yod: rp[i - 1] === 'j' }] : []))
-      const fits = usVariants.filter((v) => stressOf(v).length === rpVowels.length)
+      const fits = usVariants.filter((v) => stressOf(v).length === rpVowels.length).sort((a, b) => tapped(a, rp) - tapped(b, rp))
       const main = stress.indexOf('1')
       // If any American variant has the British stress, the difference isn't regional ("import" the noun and the verb).
       const shared = fits.find((v) => stressOf(v)[main] === '1')
@@ -172,7 +185,7 @@ export function buildLexicon(): Map<string, string> {
           (n) => rpVowels[n]!.yod && ['T', 'D', 'N', 'S', 'Z', 'L', 'TH'].includes(ph[vowelAt[n]! - 1]?.p ?? ''))
       }
       if (stressOf(british).indexOf('1') !== stressOf(american).indexOf('1')) moved.set(word, { british: stressOf(british), american: stressOf(american) })
-      out.set(word, both(code(british, false), code(american, true)))
+      out.set(word, both(word, code(british, false), code(american, true)))
       break
     }
   }
@@ -203,7 +216,7 @@ export function buildLexicon(): Map<string, string> {
     const stress = stressOf(us!)
     const follows = shift && stress.indexOf('1') === shift.american.indexOf('1')
     const british = follows ? withStress(us!, [...shift.british, ...stress.slice(shift.british.length)].slice(0, stress.length)) : us!
-    const pair = both(code(british, stemBritish), code(us!, stemAmerican))
+    const pair = both(word, code(british, stemBritish), code(us!, stemAmerican))
     out.set(word, (guessed ? '?' : '') + pair)
   }
   for (const [word, [onset, vowel, coda]] of Object.entries(FULL_FORMS)) {

@@ -33,7 +33,7 @@ export const rulesSchema = z.strictObject({
   glottalT: z.enum(['none', 'final', 'widespread']).default('none'),
   /** K and T after a stressed vowel let air through, as in Liverpool. */
   softStops: z.boolean().default(false),
-  /** "long" ends in a real G. */
+  /** "long" ends in a real G, and "singer" rhymes with "finger". */
   hardNG: z.boolean().default(false),
   hDropping: z.boolean().default(false),
   gDropping: z.boolean().default(false),

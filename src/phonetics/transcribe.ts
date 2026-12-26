@@ -125,7 +125,9 @@ function applyRules(input: Phone[], { vowels, rules }: Accent): Phone[] {
     if (raw === 'ŋ' && rules.gDropping && !sameWord && prev?.vowel === 'KIT' && prev.stress === '') raw = 'n'
     if (rules.softStops && (raw === 'k' || raw === 't') && prev?.vowel && prev.word === p.word && prev.stress !== ''
       && (!sameWord || (next?.vowel !== undefined && next.stress === ''))) raw = raw === 'k' ? 'x' : 'θ̠'
-    if (raw === 'ŋ' && rules.hardNG && !sameWord) {
+    // "singer" and "sings" keep the G of "sing". "Finger" already has one, and "length" has none.
+    const keepsG = !sameWord || (prev?.stress !== '' && next?.raw !== 'g' && !VOICELESS.has(next?.raw ?? ''))
+    if (raw === 'ŋ' && rules.hardNG && keepsG) {
       out.push({ ...p, raw, ipa: 'ŋ', respell: 'ng' }, { ...p, raw: 'g', ipa: 'ɡ', respell: 'g' })
       return
     }

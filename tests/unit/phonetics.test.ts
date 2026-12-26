@@ -87,6 +87,14 @@ describe('transcribe', () => {
     expect(ipa('themed', rp)).toBe('θiːmd')
     expect(ipa("That's caned", rp)).toBe('ðæts keɪnd')
   })
+  it('ends "wanted" and "horses" with a weak vowel', () => {
+    expect(ipa('wanted started waited horses', rp)).toBe('ˈwɒntɪd ˈstɑːtɪd ˈweɪtɪd ˈhɔːsɪz')
+    expect(ipa('wanted started waited horses', cali)).toBe('ˈwɑntəd ˈstɑɹɾəd ˈweɪɾəd ˈhɔɹsəz')
+  })
+  it('keeps the T in "thirty", unless the accent taps it', () => {
+    expect(ipa('thirty', rp)).toBe('ˈθɜːti')
+    expect(ipa('thirty', cali)).toBe('ˈθɝɾi')
+  })
   it('never stresses "uh"', () => {
     const bad = [...lexicon].filter(([word, code]) => word !== 'the' && code.includes("'2"))
     expect(bad.map(([w]) => w)).toEqual([])
@@ -113,13 +121,14 @@ describe('transcribe', () => {
   it('capitalises the stressed syllable in the simple guide', () => expect(words('about', rp)[0]!.respell).toBe('uh-BOWT'))
 })
 
-describe('rules for accents still to come', () => {
+describe('single rules', () => {
   it.each([
     [{ hDropping: true }, 'house', 'aʊs'],
     [{ thFronting: true }, 'think brother', 'fɪŋk ˈbɹʌvə'],
     [{ glottalT: 'widespread' as const }, 'water', 'ˈwɔːʔə'],
     [{ lVocalisation: true }, 'milk', 'mɪok'],
     [{ gDropping: true }, 'going king', 'ˈɡəʊɪn kɪŋ'],
+    [{ hardNG: true }, 'singer finger sings length think', 'ˈsɪŋɡə ˈfɪŋɡə sɪŋɡz lɛŋkθ θɪŋk'],
   ])('%o: %s', (rules, text, expected) => expect(ipa(text, withRules(rules))).toBe(expected))
 })
 

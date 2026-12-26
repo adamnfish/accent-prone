@@ -1,5 +1,8 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test as base, type Page } from '@playwright/test'
+import { loadPacks } from '../../scripts/load-packs.ts'
+
+const packs = loadPacks().map((p) => p.pack)
 
 /** Every test also fails on console errors and failed requests. */
 const test = base.extend<{ noErrors: void }>({
@@ -13,7 +16,7 @@ const test = base.extend<{ noErrors: void }>({
   }, { auto: true }],
 })
 
-const PAGES = ['#/', '#/accent/rp', '#/accent/leeds', '#/accent/california', '#/accent/leeds?from=rp', '#/accent/liverpool', '#/accent/liverpool?from=rp', '#/accent/valleys', '#/accent/valleys?from=rp', '#/accent/california?from=leeds', '#/accent/rp?from=california', '#/nope']
+const PAGES = ['#/', ...packs.flatMap(({ id }) => [`#/accent/${id}`, `#/accent/${id}?from=${id === 'rp' ? 'california' : 'rp'}`]), '#/accent/california?from=leeds', '#/nope']
 const h1 = (page: Page) => page.getByRole('heading', { level: 1 })
 
 test('choose an accent, then set a starting accent @smoke', async ({ page }) => {
@@ -41,9 +44,11 @@ test('starting accent chosen on the home page carries through', async ({ page })
   await expect(page.getByLabel(/My own accent/)).toHaveValue('california')
 })
 
-test('RP is listed first', async ({ page }) => {
+test('every accent is listed, with RP first', async ({ page }) => {
   await page.goto('./')
-  await expect(page.locator('.accent-list strong')).toHaveText(['RP', 'Liverpool', 'Welsh (South Wales Valleys)', 'Yorkshire (Leeds)', 'California'])
+  const names = page.locator('.accent-list strong')
+  await expect(names.first()).toHaveText('RP')
+  expect((await names.allTextContents()).sort()).toEqual(packs.map((p) => p.name).sort())
   await expect(page.getByLabel(/My own accent/).locator('option').nth(1)).toHaveText('RP')
 })
 
@@ -56,8 +61,10 @@ test('pages describe what is here, not what is planned', async ({ page }) => {
 })
 
 test('only accents that ask for it are labelled as drafts', async ({ page }) => {
+  const labelled = packs.filter((p) => p.draftLabel)
   await page.goto('./')
-  await expect(page.locator('.accent-list li', { hasText: 'Draft' }).locator('strong')).toHaveText(['Welsh (South Wales Valleys)'])
+  await expect(page.locator('.accent-list li', { hasText: 'Draft' }).locator('strong')).toHaveCount(labelled.length)
+  for (const { name } of labelled) await expect(page.locator('.accent-list li', { hasText: name })).toContainText('Draft')
   await page.goto('./#/accent/valleys')
   await expect(page.locator('header .draft')).toHaveText('Draft')
   await page.goto('./#/accent/leeds')
