@@ -1,0 +1,87 @@
+id: southern-us
+name: Southern US
+region: US
+place: Inland cities and towns, from Tennessee to Georgia and Alabama
+status: draft
+draftLabel: true
+tagline: A long, open "my", stretched short vowels, and "pin" for "pen"
+summary:
+  - This is a modern accent from the inland South, around cities such as Nashville and Birmingham, Alabama. Southern accents vary a lot, and New Orleans, coastal and Black Southern accents each have their own sound.
+  - It pronounces every R. The dropped R of old films about the Deep South belongs to an older accent.
+anchor:
+  text: My friend Ben tried nine kinds of pie.
+  why: It has the long, open vowel of "my", "tried", "nine" and "pie", and the "pin" vowel in "friend" and "Ben".
+posture:
+  placement: Relaxed and wide, with some sound in the nose.
+  jaw: Loose and slow. It keeps moving through short vowels.
+  lips: Gently spread. Rounding is light and comes late in the vowel.
+  tongue: Forward for most vowels, and strongly bunched for every R.
+signature: [PRICE, DRESS, FACE, GOAT, THOUGHT]
+vowels:
+  KIT: { ipa: ɪ, narrow: ɪə, respell: i, shape: "Tongue high and forward, relaxing towards \"uh\" as you finish.", examples: [kit, ship, listen], tip: "Stretch this most in stressed one-syllable words, so \"kid\" is nearly \"kee-uhd\". In quick speech, keep it short." }
+  DRESS:
+    ipa: ɛ
+    narrow: eə
+    respell: e
+    shape: "Start with the tongue fairly high, then relax towards \"uh\"."
+    examples: [dress, bed, ten]
+    tip: "Stretch this most in stressed one-syllable words, so \"bed\" is nearly \"bay-uhd\"."
+    variants:
+      - { before: nasal, ipa: ɪ, respell: i, note: "Before N or M, use the vowel of \"kit\". \"Pen\" and \"pin\" sound the same, and so do \"hem\" and \"him\"." }
+  TRAP: { ipa: æ, narrow: æ̝ə, respell: a, shape: "Start forward and a little higher than you'd expect, then relax towards \"uh\".", examples: [trap, back, man], tip: "The more you stress the word, the more it stretches." }
+  LOT: { ipa: ɑ, respell: ah, shape: "Tongue low and back, jaw open, lips unrounded.", examples: [lot, stop, hot] }
+  STRUT: { ipa: ʌ, narrow: ɜ̟, respell: u, shape: "Tongue in the middle, jaw half open, lips relaxed. Short.", examples: [strut, cup, what] }
+  FOOT: { ipa: ʊ, narrow: ʊ̟, respell: uu, shape: "Tongue high and nearly central, with very light rounding. Short.", examples: [foot, put, good] }
+  BATH: { ipa: æ, narrow: æ̝ə, respell: a, shape: "The same as \"trap\": start a little high, then relax towards \"uh\".", examples: [bath, laugh, class] }
+  CLOTH: { ipa: ɔ, narrow: ɑɒ, respell: aw, shape: "The same as \"thought\": start open, then round the lips.", examples: [cloth, off, coffee] }
+  NURSE: { ipa: ɝ, respell: er, shape: "Bunch the tongue tightly in the middle of the mouth and hold it. The whole vowel is an R.", examples: [nurse, bird, work] }
+  FLEECE: { ipa: i, narrow: ɪi, respell: ee, shape: "Start just below \"ee\", then slide up into it.", examples: [fleece, see, people] }
+  FACE: { ipa: ɛɪ, respell: ay, shape: "Start with the jaw half open, then glide up slowly.", examples: [face, day, great], tip: "Start lower than in most American accents, but don't go as low as Australian." }
+  PALM: { ipa: ɑ, respell: ah, shape: "The same as \"lot\": low, back and unrounded.", examples: [palm, father, calm] }
+  THOUGHT: { ipa: ɔ, narrow: ɑɒ, respell: aw, shape: "Start low and open at the back, then round the lips as you finish.", examples: [thought, law, talk], tip: "Keep it apart from \"lot\". In \"caught\", the lips move. In \"cot\", they don't." }
+  GOAT: { ipa: oʊ, narrow: əʉ, respell: oh, shape: "Start in the middle of the mouth with loose lips, then glide up to an \"oo\" made well forward.", examples: [goat, home, know] }
+  GOOSE: { ipa: u, narrow: ʉ, respell: oo, shape: "Push the body of the tongue forward, with the lips only lightly rounded.", examples: [goose, food, blue] }
+  PRICE:
+    ipa: aː
+    respell: ahh
+    shape: "Open the jaw, keep the tongue low and forward, and hold it. No glide up."
+    examples: [price, my, time]
+    tip: "Keep it further forward than \"lot\", so \"ride\" and \"rod\" stay apart."
+    variants:
+      - { before: voiceless, ipa: aɪ, respell: eye, note: "Before P, T, K, F and S sounds, as in \"right\" and \"nice\", keep a glide. In the mountains and parts of Texas, many speakers drop it here too." }
+  CHOICE: { ipa: ɔɪ, respell: oy, shape: "Start back with rounded lips, then glide forward.", examples: [choice, boy, noise], tip: "Before L, as in \"oil\", the glide can almost disappear." }
+  MOUTH: { ipa: æʊ, respell: aoo, shape: "Start with the vowel of \"trap\", then glide back as the lips round.", examples: [mouth, now, house] }
+  NEAR: { ipa: ɪɹ, respell: eer, shape: "Start high and forward, then bunch the tongue into a strong R.", examples: [near, here, beer] }
+  SQUARE: { ipa: ɛɹ, narrow: e̞ɹ, respell: air, shape: "Start forward and fairly high, then bunch into a strong R.", examples: [square, hair, very] }
+  START: { ipa: ɑɹ, respell: ar, shape: "Start low and open at the back, then bunch into a strong R.", examples: [start, car, heart] }
+  NORTH: { ipa: ɔɹ, respell: or, shape: "Round the lips at the back, then bunch into a strong R.", examples: [north, short, orange] }
+  FORCE: { ipa: ɔɹ, respell: or, shape: "The same as \"north\".", examples: [force, four, door] }
+  CURE: { ipa: ʊɹ, respell: oor, shape: "Start high and slightly back, then bunch into a strong R.", examples: [cure, tour, pure] }
+  happY: { ipa: i, respell: ee, shape: "A short, light \"ee\".", examples: [happy, city, coffee], tip: "Older speakers often use the vowel of \"kit\"." }
+  lettER: { ipa: ɚ, respell: er, shape: "A short, relaxed version of the vowel in \"nurse\", with the R kept.", examples: [letter, sugar, doctor] }
+  commA: { ipa: ə, respell: uh, shape: "Completely relaxed. Barely open the mouth.", examples: [comma, about, sofa] }
+rules: { pronouncedR: true, americanWords: true, yodDropping: true, weakVowelMerger: true, tFlapping: true, gDropping: true }
+# Our dictionary puts these with "lot", but the South says them with the vowel of "cloth".
+exceptions: { coffee: CLOTH, "on": CLOTH, cost: CLOTH, costs: CLOTH, boss: CLOTH, cough: CLOTH, coughing: CLOTH, soft: CLOTH, soften: CLOTH, dogs: CLOTH, frog: CLOTH, fog: CLOTH, hog: CLOTH, boston: CLOTH }
+consonants:
+  - { name: Strong R, detail: "Bunch the tongue and say every R that's written, including at the end of a word.", examples: [car, nurse, better] }
+  - { name: "\"In\" for \"ing\"", detail: "The ending is usually \"in\".", examples: [working, going, nothing] }
+  - { name: Tapped T, detail: "Between vowels, T becomes a quick tap of the tongue, close to a light D. The phonetic symbol is ɾ.", examples: [water, better, city] }
+  - { name: Breathy W, detail: "Some speakers blow a little air before a W spelt \"wh\", so \"which\" and \"witch\" differ. Our guides don't show this.", examples: [what, white, when] }
+  - { name: Z that turns into D, detail: "Before N, Z can become D: \"wadn't\" for \"wasn't\", \"bidness\" for \"business\". Our guides don't show this.", examples: ["wasn't", "isn't", business] }
+melody:
+  - Take your time over stressed vowels. The drawl comes from letting them move, not from slowing down every word.
+  - Let the pitch rise and fall within one stressed vowel, often on the most important word in the phrase.
+sentences:
+  - { id: time, text: "I tried to find my wife's prize five times.", focus: [PRICE], note: "\"Wife's\" keeps its glide. The rest stay open and still." }
+  - { id: night, text: "The light was bright on Friday night.", focus: [PRICE], note: "Only \"Friday\" loses the glide." }
+  - { id: ten, text: "Send ten men to mend the fence.", focus: [DRESS], note: "Every one of these has the vowel of \"kit\"." }
+  - { id: bed, text: "Fred said the red bed was dead cheap.", focus: [DRESS], note: "Let each \"e\" relax towards \"uh\"." }
+  - { id: home, text: "Joe drove home down the old south road.", focus: [GOAT, MOUTH] }
+  - { id: dog, text: "The dog was off the porch all morning.", focus: [CLOTH, THOUGHT, FORCE] }
+  - { id: day, text: "They say it may rain later today.", focus: [FACE] }
+listening:
+  - { title: "IDEA: a young speaker from Murfreesboro, Tennessee", url: "https://www.dialectsarchive.com/tennessee-12" }
+  - { title: "IDEA: a speaker from Birmingham, Alabama", url: "https://www.dialectsarchive.com/alabama-2" }
+sources:
+  - { title: "Wikipedia: Southern accent (United States)", url: "https://en.wikipedia.org/wiki/Southern_accent_(United_States)" }
