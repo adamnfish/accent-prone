@@ -1,0 +1,71 @@
+id: bristol
+name: West Country (Bristol)
+region: UK
+place: Bristol and the towns around it
+status: draft
+draftLabel: true
+tagline: A strong R in "car", an open "bath", and an L in unexpected places
+summary:
+  - This is a Bristol city accent. It shares its strong R with the rest of the West Country, but Devon and Cornwall sound different, and rural speech is often broader.
+  - The R does most of the work. It's pronounced wherever it's written, and it colours the vowel before it.
+anchor:
+  text: Park the car over there, my lover.
+  why: It has an R at the end of "car", "over", "there" and "lover", and the forward, open vowel of "park".
+posture:
+  placement: Low and relaxed, towards the middle of the mouth.
+  jaw: Loose, and fairly open for "bath" and "start".
+  lips: Relaxed, with light rounding.
+  tongue: The tip curls up or the body bunches for every R. Start moving towards it early in the vowel.
+signature: [START, NURSE, lettER, BATH, PRICE]
+vowels:
+  KIT: { ipa: ɪ, respell: i, shape: "Tongue high and forward but loose. Short.", examples: [kit, ship, listen] }
+  DRESS: { ipa: ɛ, respell: e, shape: "Tongue forward, jaw half open. Short.", examples: [dress, bed, many] }
+  TRAP: { ipa: a, respell: a, shape: "Tongue low and forward, jaw open. Short.", examples: [trap, hand, cat] }
+  LOT: { ipa: ɑ, respell: o, shape: "Low and back, jaw open, lips barely rounded. Short.", examples: [lot, stop, what] }
+  STRUT: { ipa: ʌ, narrow: ɜ̞, respell: u, shape: "Tongue in the middle, jaw half open, lips relaxed. Short.", examples: [strut, cup, love] }
+  FOOT: { ipa: ʊ, respell: uu, shape: "Tongue high and slightly back, lips softly rounded. Short.", examples: [foot, put, good] }
+  BATH: { ipa: aː, respell: ahh, shape: "Take the vowel of \"trap\" and hold it. Keep it well forward of RP.", examples: [bath, dance, laugh], tip: "Many speakers don't hold it much longer than \"trap\"." }
+  CLOTH: { ipa: ɑ, respell: o, shape: "The same as \"lot\". Short and barely rounded.", examples: [cloth, off, coffee] }
+  NURSE: { ipa: ɝː, respell: urr, shape: "Curl or bunch the tongue in the middle of the mouth and hold it. The whole vowel is an R.", examples: [nurse, bird, work] }
+  FLEECE: { ipa: iː, respell: ee, shape: "Tongue high and forward, lips spread. Long.", examples: [fleece, see, people] }
+  FACE: { ipa: ɛɪ, respell: ay, shape: "Start with the jaw half open, then glide up.", examples: [face, day, great] }
+  PALM: { ipa: aː, respell: ahh, shape: "Take the vowel of \"trap\" and hold it.", examples: [palm, father, calm] }
+  THOUGHT: { ipa: ɔː, respell: aww, shape: "Tongue back, lips rounded. Long.", examples: [thought, law, water] }
+  GOAT: { ipa: ɔʊ, respell: oh, shape: "Start back with rounded lips, then glide up.", examples: [goat, home, know] }
+  GOOSE: { ipa: uː, narrow: ʉː, respell: oo, shape: "Tongue high and well forward, lips lightly rounded. Long.", examples: [goose, food, blue] }
+  PRICE: { ipa: ɑɪ, respell: ahee, shape: "Start low and towards the back, then glide up and forward.", examples: [price, my, high], tip: "Strong accents start with rounded lips, or from \"uh\"." }
+  CHOICE: { ipa: ɔɪ, respell: oy, shape: "Start back with rounded lips, then glide forward.", examples: [choice, boy, noise] }
+  MOUTH: { ipa: æʊ, respell: aoo, shape: "Start with the tongue forward, near \"trap\", then glide up as the lips round.", examples: [mouth, now, house] }
+  NEAR: { ipa: ɪəɹ, respell: eer, shape: "Start near \"ee\", then curl into a strong R.", examples: [near, here, beer] }
+  SQUARE: { ipa: ɛːɹ, respell: air, shape: "Hold the vowel of \"dress\", then curl into a strong R.", examples: [square, hair, where] }
+  START: { ipa: aːɹ, respell: arr, shape: "Take the vowel of \"trap\", hold it, and curl into a strong R.", examples: [start, car, heart] }
+  NORTH: { ipa: ɔːɹ, respell: orr, shape: "Round the lips at the back, then curl into a strong R.", examples: [north, short, warm] }
+  FORCE: { ipa: ɔːɹ, respell: orr, shape: "The same as \"north\".", examples: [force, four, door] }
+  CURE: { ipa: ɔːɹ, respell: orr, shape: "The same as \"north\".", examples: [cure, tour, poor] }
+  happY: { ipa: i, respell: ee, shape: "A light \"ee\", often held at the end of a phrase.", examples: [happy, city, coffee] }
+  lettER: { ipa: ɚ, respell: er, shape: "A short, relaxed version of the vowel in \"nurse\", with the R kept.", examples: [letter, sugar, doctor] }
+  commA: { ipa: ə, respell: uh, shape: "Completely relaxed. Barely open the mouth.", examples: [comma, about, sofa], tip: "This is where the \"Bristol L\" appears. See the consonants below." }
+rules: { pronouncedR: true, gDropping: true, glottalT: final }
+consonants:
+  - { name: Strong R, detail: "Say every R that's written, including at the end of a word. Curl the tongue tip back for a stronger accent.", examples: [car, nurse, better] }
+  - { name: The Bristol L, detail: "Some speakers add an L to words that end in \"uh\", so \"idea\" sounds like \"ideal\". It's a famous joke about the accent, so use it rarely. Our guides don't show this.", examples: [idea, area, America] }
+  - { name: Dark L, detail: "Pull the tongue back for an L at the end of a word. It can turn into a W.", examples: [milk, feel, people] }
+  - { name: Swallowed T, detail: "At the end of a word, catch the T in your throat. The phonetic symbol is ʔ.", examples: [that, what, late] }
+  - { name: "\"In\" for \"ing\"", detail: "The ending is usually \"in\".", examples: [working, going] }
+  - { name: Dropped H, detail: "Common in casual speech. Our guides keep the H.", examples: [house, happy] }
+melody:
+  - Take an easy, unhurried pace, and stretch the vowels that end in R.
+  - Let the pitch swing up on the stressed word, then fall away.
+sentences:
+  - { id: park, text: "The farmer parked his car in the dark barn.", focus: [START, lettER] }
+  - { id: bird, text: "Her first word at work was a surly murmur.", focus: [NURSE] }
+  - { id: bath, text: "He had a bath after dancing on the grass.", focus: [BATH, TRAP], note: "Keep \"bath\" at the front of the mouth, close to \"had\"." }
+  - { id: door, text: "There were four more chairs by the front door.", focus: [FORCE, SQUARE] }
+  - { id: ride, text: "I might ride my bike down to the south side.", focus: [PRICE, MOUTH] }
+  - { id: home, text: "Go home over the old stone road.", focus: [GOAT] }
+  - { id: near, text: "It's clear the beer is better here.", focus: [NEAR, lettER] }
+listening:
+  - { title: "IDEA: a speaker from Bristol", url: "https://www.dialectsarchive.com/england-108" }
+  - { title: "IDEA: a second speaker from Bristol", url: "https://www.dialectsarchive.com/england-112" }
+sources:
+  - { title: "Wikipedia: West Country English", url: "https://en.wikipedia.org/wiki/West_Country_English" }

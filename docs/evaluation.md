@@ -86,6 +86,13 @@
 - The dictionary doesn't record "wh" or the sound in "loch", so the guides leave them out and the notes describe them.
 - Least certain: the final vowel of "happy", and how many younger speakers still separate "fir" and "fur".
 
+## Bristol
+
+- The first British accent to use the rule that pronounces every R.
+- The page mentions the "Bristol L" but the guides don't add it, because it's rare and easily becomes a joke.
+- Published descriptions cover the West Country as a whole more than Bristol, so check this pack against local speakers.
+- Least certain: the "goat" and "mouth" vowels, and how much longer "bath" is than "trap".
+
 ## Stress
 
 - About 200 words now have separate British and American stress ("ballet", "cafe", "resource"). Words both countries say both ways, such as "import", are not split.

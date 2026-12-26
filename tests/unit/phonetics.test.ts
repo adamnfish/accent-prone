@@ -19,6 +19,7 @@ const australia = byId.australia!
 const southernUs = byId['southern-us']!
 const birmingham = byId.birmingham!
 const scottish = byId.scottish!
+const bristol = byId.bristol!
 const words = (text: string, pack: Pack) => transcribe(text, pack, lexicon).filter((t): t is Word => t.kind === 'word')
 const ipa = (text: string, pack: Pack) => words(text, pack).map((w) => w.ipa).join(' ')
 const withRules = (rules: Partial<Pack['rules']>): Pack => ({ ...rp, rules: { ...rp.rules, ...rules } })
@@ -83,6 +84,8 @@ describe('transcribe', () => {
     [scottish, 'Five nice horses by the door.', 'faev nʌɪs ˈhɔɹsɪz bae ðə doɹ'],
     [scottish, 'Look at the poor bird in the world.', 'luk ət ðə puɹ bɪɹd ɪn ðə wʌɹld'],
     [scottish, 'Fire service.', 'ˈfaeəɹ ˈsɛɹvɪs'],
+    [bristol, 'Park the car over there.', 'paːɹk ðə kaːɹ ˈɔʊvɚ ðɛːɹ'],
+    [bristol, "That's a better bath.", 'ðats ə ˈbɛtɚ baːθ'],
     [cali, 'New water in the car.', 'nu ˈwɑɾɚ ɪn ðə kɑɹ'],
     [cali, 'My hand and bad back.', 'maɪ hɛənd ənd bæd bæk'],
     [cali, 'A very happy hurry.', 'ə ˈvɛɹi ˈhæpi ˈhɝi'],
