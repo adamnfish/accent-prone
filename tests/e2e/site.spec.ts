@@ -147,6 +147,15 @@ test('transcribes a pasted script and flags problems @smoke', async ({ page }) =
   await expect(result.getByRole('listitem').filter({ hasText: 'read: can be said two ways' })).toBeVisible()
 })
 
+test('writes numbers in a script as words', async ({ page }) => {
+  await page.goto('./#/accent/rp')
+  await page.getByRole('textbox').fill('I was 42 in 1945.')
+  await page.getByRole('button', { name: 'Show pronunciation' }).click()
+  const result = page.getByRole('region', { name: 'Your lines with pronunciation' })
+  await expect(result.locator('.spelling')).toHaveText(['I', 'was', 'forty-', 'two', 'in', 'nineteen', 'forty-', 'five.'])
+  await expect(result.getByText('not found')).toHaveCount(0)
+})
+
 test('says so when the dictionary fails, and recovers', async ({ page }) => {
   await page.goto('./#/accent/rp')
   await page.evaluate(() => {

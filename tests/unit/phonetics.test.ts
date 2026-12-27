@@ -89,7 +89,7 @@ describe('transcribe', () => {
     [bristol, 'Park the car over there.', 'paːɹk ðə kaːɹ ˈɔʊvɚ ðɛːɹ'],
     [bristol, "That's a better bath.", 'ðats ə ˈbɛtɚ baːθ'],
     [manchester, "The singer's really happy.", 'ðə ˈsɪŋɡəz ˈɹɪəlɛ ˈhapɛ'],
-    [manchester, 'One late cup in the area.', 'wɒn lɛɪʔ kʊp ɪn ði ˈɛɹiə'],
+    [manchester, 'One late cup in the area.', 'wɒn lɛɪʔ kʊp ɪn ði ˈɛːɹiə'],
     [newcastle, 'Her five nice knives.', 'høː faɪv nɛɪs naɪvz'],
     [newcastle, 'Half the wanted boats came late.', 'hɑːf ðə ˈwɒntəd boːts keːm leːt'],
     [cali, 'New water in the car.', 'nu ˈwɑɾɚ ɪn ðə kɑɹ'],
@@ -125,6 +125,25 @@ describe('transcribe', () => {
   })
   it('only taps T and D inside a word or at its end', () => {
     expect(ipa('go to the demand, get a red apple', cali)).toBe('ɡoʊ tə ðə dɪˈmɛənd ɡɛɾ ə ɹɛd ˈæpəl')
+  })
+  it.each([
+    [leeds, "Half's calves, aunts' halves.", 'haːfs kaːvz aːnts haːvz'],
+    [scottish, 'surly surer', 'ˈsʌɹli ˈʃuɹəɹ'],
+    [southernUs, 'costly bosses', 'ˈkɔstli ˈbɔsəz'],
+    [scottish, 'tied tide cried sighed bride', 'taed tʌɪd kɹaed saed bɹʌɪd'],
+    [rp, 'Dr. Evans', 'ˈdɒktəɹ ˈɛvənz'],
+    [rp, "I'd've gone, innit, 'cause I'm 'ere with 'em.", 'ˈaɪdəv ɡɒn ˈɪnɪt kɒz aɪm ɪə wɪð əm'],
+    [rp, 'The cause was lost', 'ðə kɔːz wəz lɒst'],
+    [rp, 'at five a.m.', 'ət faɪv eɪ ɛm'],
+    [rp, 'She will go', 'ʃiː wɪl ɡəʊ'],
+  ])('$0.id: reads "%s"', (pack, text, expected) => expect(ipa(text, pack)).toBe(expected))
+  it.each([
+    ['various houses', 'ˈvɛːɹiəs ˈhaʊzɪz'], ['medium serial historian', 'ˈmiːdiəm ˈsɪəɹiəl hɪˈstɔːɹiən'],
+    ['tunic', 'ˈtjuːnɪk'], ['dodgy duvet councillor', 'ˈdɒdʒi ˈduːveɪ ˈkaʊnslə'], ['visualisation', 'ˌvɪʒuːəlaɪˈzeɪʃən'],
+    ['lead live', 'liːd lɪv'], ['tunics duvets', 'ˈtjuːnɪks ˈduːveɪz'], ['military', 'ˈmɪlɪtəɹi'],
+  ])('uses the British vowels of "%s"', (text, expected) => expect(ipa(text, rp)).toBe(expected))
+  it("keeps American vowels where Britain's are weaker", () => {
+    expect([ipa('military', rp), ipa('military', cali)]).toEqual(['ˈmɪlɪtəɹi', 'ˈmɪləˌtɛɹi'])
   })
   it('never stresses "uh"', () => {
     const bad = [...lexicon].filter(([word, code]) => word !== 'the' && code.includes("'2"))
@@ -171,7 +190,7 @@ describe('variants', () => {
     expect(ipa('my five fire rise nice side time', pack)).toBe('mae faev ˈfaeə ɹaez naɪs saɪd taɪm')
   })
   it('"vowel" covers a vowel in the same word, or after "the"', () => {
-    expect(ipa('happy Andy, the area', withVariants('happY', [{ before: 'vowel', ipa: 'e' }]))).toBe('ˈhæpi ˈændi ðe ˈɛɹeə')
+    expect(ipa('happy Andy, the area', withVariants('happY', [{ before: 'vowel', ipa: 'e' }]))).toBe('ˈhæpi ˈændi ðe ˈɛːɹeə')
   })
   it('matches a vowel before R to the letters before the R', () => {
     const pack = withVariants('NURSE', [{ spelt: ['e'], ipa: 'ɛː' }, { spelt: ['i'], ipa: 'ɪ' }])

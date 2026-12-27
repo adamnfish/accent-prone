@@ -22,11 +22,8 @@ Give the student a short script and an accent they don't know, and watch without
 
 ## Improve the guides
 
-- **Fix British words that follow American vowels.** "Area" and "various" get the short vowel of "dress" in British accents, because only the American dictionary has them. Look for others with a vowel before R.
-- **Fix "houses".** It has an S in the middle instead of a Z, because the consonants come from the American dictionary.
 - **Let students choose how casual to be.** East London drops its H in the guides, while Liverpool, Birmingham, Manchester, Bristol and the Valleys keep it and mention dropping it in the notes. One setting for H, "in" for "ing" and swallowed Ts would treat them all alike.
 - **Add rules for sounds that only the notes describe:** "Tuesday" as "Choosday", the breathy "wh" in "which", the end of "loch", Newcastle's tight P, T and K, and the Bristol L.
-- **Handle endings such as "tied".** It should keep the vowel of "tie" in the Scottish and Newcastle guides, but the rules can't see that "-ed" was added.
 - **Speed up crowded vowel charts.** The busiest comparisons, such as East London to Scottish, took over half a second to lay out on a Raspberry Pi. Check them on an older phone.
 
 ## Which accents next?
@@ -72,7 +69,7 @@ Probably the most useful feature to add. We'd prefer generated audio to recordin
 
 - **Record and compare:** students record themselves and play it back beside a model clip, all in the browser. Needs audio first.
 - **A methodology page,** once the trial shows which parts of the method work.
-- **Splitting the dictionary,** if the 785 KB download is still slow on phones.
+- **Splitting the dictionary,** if the 820 KB download is still slow on phones.
 
 ## Design decisions to keep
 

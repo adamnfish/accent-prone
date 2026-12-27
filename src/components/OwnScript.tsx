@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { Pack } from '../packs/schema.ts'
+import { spellNumbers } from '../phonetics/numbers.ts'
 import { parseLexicon, transcribe, type Lexicon, type Word } from '../phonetics/transcribe.ts'
 import { comparable } from '../phonetics/vowels.ts'
 import { Guide, type Show } from './Guide.tsx'
@@ -23,7 +24,7 @@ export function OwnScript({ pack, from, show }: { pack: Pack; from?: Pack; show:
 
   const lines = useMemo(() => {
     if (!lexicon) return []
-    return text.split(/\n+/).filter((l) => l.trim()).map((l) => ({ tokens: transcribe(l, pack, lexicon), compare: from && transcribe(l, from, lexicon) }))
+    return spellNumbers(text).split(/\n+/).filter((l) => l.trim()).map((l) => ({ tokens: transcribe(l, pack, lexicon), compare: from && transcribe(l, from, lexicon) }))
   }, [text, lexicon, pack, from])
 
   const problems = useMemo(() => {
@@ -59,7 +60,7 @@ export function OwnScript({ pack, from, show }: { pack: Pack; from?: Pack; show:
       <div role="status" className="script-status">
         {state === 'loading' && <p className="loading"><span className="spinner" aria-hidden="true" />Loading the dictionary…</p>}
         {state === 'failed' && <p>The dictionary didn't load. Check your connection, then try again.</p>}
-        {list('unknown').length > 0 && <p>Not in our dictionary: <strong>{list('unknown').map((p) => p.text).join(', ')}</strong>. Try spelling out numbers, or swap in a word that rhymes.</p>}
+        {list('unknown').length > 0 && <p>Not in our dictionary: <strong>{list('unknown').map((p) => p.text).join(', ')}</strong>. Try swapping in a word that rhymes.</p>}
       </div>
       {lines.length > 0 && (
         <section aria-label="Your lines with pronunciation" className="script-result">
