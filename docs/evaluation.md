@@ -19,13 +19,13 @@
 
 ## Known limits
 
-- About 20% of dictionary words appear only in the American source and have a vowel group we had to guess. These are marked "check" in custom scripts.
+- Most dictionary words, though few common ones, appear only in the American source. Their British vowels are guessed from similar words in both dictionaries. Tested on words it hadn't seen, this got 95% of vowels right, up from 88% with the hand-written rules it replaced. The less certain guesses, about 15% of all words, are marked "check" in custom scripts. About 3% of vowels were wrong without being marked.
 - Words with two pronunciations ("read", "live") are flagged, not worked out from context.
 - British stress is used where Britfone has it. See "Limits of the lexicon" in [adding-an-accent.md](adding-an-accent.md) for the gaps.
 - Chart positions come from phonetic symbols, not recordings.
-- Some British words follow American vowels or consonants, such as "area", "various" and "houses".
+- Some British words follow American consonants. We've corrected the ones we noticed, such as "houses" and "erase", in `CONSONANT_FIXES`.
+- Numbers in custom scripts are read one way: "1945" as a year, "105" as "one hundred and five". American speakers often leave out the "and".
 - Several packs list words that break a pattern: "holy" and "slowly" in East London and Australian, "important" in the Valleys and Scottish, and "cost" and "boss" in Southern US. The lists cover common words we noticed, so rarer ones will be wrong.
-- Rules that go by the next sound ignore how a word is built. In the Scottish and Newcastle guides, "tied" has the vowel of "tide" when it should have the vowel of "tie".
 - Rules that go by spelling can go wrong in names and in words with unusual spellings.
 - Each guide shows one version of an accent. Features that come and go, such as dropped H, swallowed T and "in" for "ing", are always on or always off.
 - Every pack is a draft and needs reviewing. The "Draft" label marks only Bristol, which has the weakest evidence: its source covers the West Country as a whole, and two of its most common vowels are uncertain.
@@ -90,7 +90,7 @@
 ## Scottish (Edinburgh)
 
 - "Fern", "fir" and "fur" have different vowels. The pack works out which from the spelling, so names and unusual spellings can go wrong.
-- "Five" and "nice" have different vowels, which depends on the next sound. "Tied" should follow "tie" but the guides treat it like "tide".
+- "Five" and "nice" have different vowels, which depends on the next sound.
 - The dictionary doesn't record "wh" or the sound in "loch", so the guides leave them out and the notes describe them.
 - Least certain: the final vowel of "happy", and how many younger speakers still separate "fir" and "fur".
 

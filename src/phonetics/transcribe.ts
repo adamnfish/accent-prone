@@ -1,4 +1,5 @@
 import type { Pack } from '../packs/schema.ts'
+import { findListed } from './inflections.ts'
 import { CODE, R_SETS, SET_OF, SOFT_YOD, WEAK_KIT, WHAT, isVowelCode, type LexicalSet } from './sets.ts'
 
 export type Lexicon = ReadonlyMap<string, string>
@@ -17,7 +18,12 @@ const WEAK_FORMS: Record<string, string> = {
   can: 'k2n', but: 'b2t',
 }
 const WEAK_BEFORE_VOWEL: Record<string, string> = { the: 'ðY', to: 'tO' }
-const TWO_WAYS = new Set('read lead live wind tear bow row close use record present object minute wound tears lives bass sow content desert refuse produce project'.split(' '))
+const TWO_WAYS = new Set('read lead live wind tear bow row close use record present object minute wound tears lives bass sow content desert refuse produce project st'.split(' '))
+
+/** Words that mean something else after an apostrophe: "'cause" is "because", and "'ere" is "here". */
+const CLIPPED: Record<string, string> = { cause: "k'1z", em: '2m', ere: "'Sr", im: "'Am" }
+/** Abbreviations whose full stop isn't a pause. */
+const ABBREVIATIONS = new Set(['dr', 'mr', 'mrs', 'ms', 'st', 'prof'])
 
 export function parseLexicon(source: string): Map<string, string> {
   return new Map(source.split('\n').map((l) => l.split('\t') as [string, string]))
@@ -43,11 +49,35 @@ function lookUp(word: string, lexicon: Lexicon, american: boolean): string | und
   const direct = entry(word, lexicon, american)
   if (direct !== undefined) return direct
   if (word.endsWith("in'")) return entry(word.slice(0, -1) + 'g', lexicon, american)
+  const contraction = word.match(/^(.+)'(ve|d|ll)$/)
+  if (contraction) {
+    const base = lookUp(contraction[1]!, lexicon, american)
+    if (!base) return undefined
+    const afterVowel = isVowelCode(base.at(-1))
+    if (contraction[2] === 'd') return base + (/[td]$/.test(base) ? `${WEAK_KIT}d` : 'd')
+    return base + (afterVowel ? '' : CODE.commA) + (contraction[2] === 've' ? 'v' : 'l')
+  }
+  const inflected = lookUpStem(word, lexicon, american)
+  if (inflected) return inflected
   const possessive = word.match(/^(.+)'s?$/)?.[1]
   const base = possessive && entry(possessive, lexicon, american)
   if (!base) return undefined
   if (!word.endsWith('s')) return base
-  return base + (/[szʃʒʧʤ]$/.test(base) ? WEAK_KIT + 'z' : /[ptkfθ]$/.test(base) ? 's' : 'z')
+  return plural(base)
+}
+
+const plural = (base: string) => base + (/[szʃʒʧʤ]$/.test(base) ? `${WEAK_KIT}z` : /[ptkfθ]$/.test(base) ? 's' : 'z')
+
+/** Regular forms the dictionaries leave out, such as "tunics" from "tunic". */
+function lookUpStem(word: string, lexicon: Lexicon, american: boolean): string | undefined {
+  const [, stem, ending] = word.match(/^([a-z]{3,}?)(ing|ed|es|s)$/) ?? []
+  if (!stem || (ending === 's' && stem.endsWith('s'))) return undefined
+  const stems = ending === 's' ? [stem] : [`${stem}e`, stem, ...(ending !== 'es' && stem.at(-1) === stem.at(-2) ? [stem.slice(0, -1)] : [])]
+  const base = stems.map((s) => entry(s, lexicon, american)).find((code) => code !== undefined)
+  if (!base) return undefined
+  if (ending === 'ing') return `${base}${CODE.KIT}ŋ`
+  if (ending === 'ed') return base + (/[td]$/.test(base) ? `${WEAK_KIT}d` : /[pkfθsʃʧ]$/.test(base) ? 't' : 'd')
+  return plural(base)
 }
 
 function toPhones(code: string, word: number, { rules }: Accent): Phone[] {
@@ -105,11 +135,13 @@ function applyRules(input: Phone[], { vowels, rules }: Accent): Phone[] {
     const sameWord = next?.word === p.word
     if (p.vowel) {
       const v = vowels[p.vowel]
-      const variant = v.variants.find(({ before, spelt, except }) => !except.includes(p.text ?? '') && (spelt
+      // "Tied" keeps the vowel of "tie", because its D is an ending. "Tide" has a D of its own.
+      const beforeEnding = next?.raw === 'd' && input[i + 2]?.word !== p.word && /([iy]|gh|ye)ed$/.test(p.text ?? '')
+      const variant = v.variants.find(({ before, spelt, except }) => !findListed(p.text ?? '', (w) => except.includes(w)) && (spelt
         ? spelt.some((s) => p.spelling?.some((letters) => letters.includes(s)))
         // "The" always runs into the next word, as in "the area".
         : before === 'vowel' ? (sameWord || p.text === 'the') && next?.vowel !== undefined
-        : before === 'open' ? !sameWord || next?.vowel !== undefined || next?.raw === 'r' || VOICED_FRICATIVES.has(next?.raw ?? '')
+        : before === 'open' ? !sameWord || beforeEnding || next?.vowel !== undefined || next?.raw === 'r' || VOICED_FRICATIVES.has(next?.raw ?? '')
         : sameWord && next !== undefined && (before === 'nasal' ? next.raw === 'm' || next.raw === 'n' : before === 'voiceless' ? VOICELESS.has(next.raw) : next.raw === before)))
       out.push({ ...p, ipa: variant?.ipa ?? v.ipa, respell: variant?.respell ?? v.respell })
       return
@@ -182,13 +214,17 @@ function render(phones: Phone[]) {
 export function transcribe(text: string, accent: Accent, lexicon: Lexicon, overrides: Overrides = {}): (Word | Gap)[] {
   const tokens = text.replace(/[‘’]/g, "'").split(/([\p{L}\p{N}]+(?:'[\p{L}]+)*(?:(?<=in)')?)/u).filter((t) => t !== '')
   const isWord = (t: string | undefined) => t !== undefined && /[\p{L}\p{N}]/u.test(t)
-  const codes = tokens.map((t) => (isWord(t) ? lookUp(t.toLowerCase(), lexicon, accent.rules.americanWords) : undefined))
+  const codes = tokens.map((t, i) => {
+    if (!isWord(t)) return undefined
+    const clipped = tokens[i - 1]?.endsWith("'") && !tokens[i + 1]?.startsWith("'") ? CLIPPED[t.toLowerCase()] : undefined
+    return clipped ?? lookUp(t.toLowerCase(), lexicon, accent.rules.americanWords)
+  })
 
   // A phrase is a run of known words with only spaces between them.
   const phrases: number[][] = [[]]
   tokens.forEach((t, i) => {
     if (codes[i] !== undefined) phrases.at(-1)!.push(i)
-    else if (isWord(t) || /[^ \t'"-]/.test(t)) phrases.push([])
+    else if (isWord(t) || /[^ \t'"-]/.test(ABBREVIATIONS.has(tokens[i - 1]?.toLowerCase() ?? '') ? t.replace(/^\.(?= )/, '') : t)) phrases.push([])
   })
 
   const rendered = new Map<number, Pick<Word, 'ipa' | 'respell' | 'vowels'>>()
@@ -198,7 +234,8 @@ export function transcribe(text: string, accent: Accent, lexicon: Lexicon, overr
       const following = codes[phrase[k + 1] ?? -1]?.replace(/^[?]?[',]?/, '')
       const weak = following === undefined ? undefined
         : (isVowelCode(following[0]) && WEAK_BEFORE_VOWEL[word]) || WEAK_FORMS[word]
-      const moved = accent.exceptions[word]
+      const listed = findListed(word, (w) => Object.hasOwn(accent.exceptions, w))
+      const moved = listed && accent.exceptions[listed]
       const code = (weak ?? codes[i]!).replace('?', '')
       return addSpelling(toPhones(moved && !weak ? code.replace(/'[A-Z012]/, `'${CODE[moved]}`) : code, i, accent), word)
     })
