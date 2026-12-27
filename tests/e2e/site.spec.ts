@@ -147,6 +147,26 @@ test('transcribes a pasted script and flags problems @smoke', async ({ page }) =
   await expect(result.getByRole('listitem').filter({ hasText: 'read: can be said two ways' })).toBeVisible()
 })
 
+test('my lines stay when I change my own accent, but not for a new target accent', async ({ page }) => {
+  await page.goto('./#/accent/leeds')
+  const box = page.getByRole('textbox')
+  const result = page.getByRole('region', { name: 'Your lines with pronunciation' })
+  await box.fill('Come home, love.')
+  await page.getByRole('button', { name: 'Show pronunciation' }).click()
+  await expect(result.getByText('hoːm')).toBeVisible()
+  await expect(result.locator('mark')).toHaveCount(0)
+  for (const own of ['rp', 'leeds', 'california', '']) {
+    await page.getByLabel(/My own accent/).selectOption(own)
+    await expect(box).toHaveValue('Come home, love.')
+    await expect(result.getByText('hoːm')).toBeVisible()
+    if (own === 'rp') await expect(result.locator('mark')).not.toHaveCount(0) // compared with the new accent
+  }
+  await page.getByRole('link', { name: 'All accents' }).click()
+  await page.getByRole('link', { name: /^RP/ }).click()
+  await expect(box).toHaveValue('')
+  await expect(result).toHaveCount(0)
+})
+
 test('writes numbers in a script as words', async ({ page }) => {
   await page.goto('./#/accent/rp')
   await page.getByRole('textbox').fill('I was 42 in 1945.')
