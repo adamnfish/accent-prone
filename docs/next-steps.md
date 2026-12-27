@@ -77,6 +77,7 @@ Probably the most useful feature to add. We'd prefer generated audio to recordin
 - Use British English spellings.
 - Full-width lines separate parts of the page. Content-width lines separate sections.
 - Light yellow is for the page header and the pronunciation panel. Stronger yellow marks words that change. Avoid adding other yellow panels.
+- Never store the lines someone pastes in. They stay when the visitor changes their own accent, and go when they leave the page or choose another target accent, which is likely to be for a different role.
 - Only give simple spellings for the target accent. The same spelling can mean different sounds in two accents.
 
 ## If this becomes commercial
